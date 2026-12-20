@@ -35,11 +35,11 @@ tr:nth-child(even) td { background: #f8fafc; }
   <p>
     <strong>Languages:</strong> json, tsx, typescript |
     <strong>Frameworks:</strong> Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation |
-    <strong>Confidence Score:</strong> <strong>65.62%</strong>
+    <strong>Confidence Score:</strong> <strong>91.02%</strong>
   </p>
 
   <h3>Module Architectural Narrative &amp; Runtime</h3>
-  <p>Module `src` comprises 94 source/configuration file(s) written in json, tsx, typescript using Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation. It implements 92 business use case(s), exposes 51 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `bf019700b2bfc5f1ae48c38bd83453c1302d2c1727c57093f42f43d8e0ef7306`.</p>
+  <p>Module `src` comprises 93 source/configuration file(s) written in json, tsx, typescript using Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation. It implements 91 business use case(s), exposes 50 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `88da36bdee1e68e8c9a457f9293b5851277fedf4131538faf29472cfc4537abd`.</p>
   <ul>
     <li><strong>Dependencies:</strong> No external package manifest dependencies declared.</li>
     <li><strong>Contract:</strong> <code>GET /api/admin/content -&gt; GET()</code></li>
@@ -90,7 +90,6 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Contract:</strong> <code>POST /api/admin/users/reset-password -&gt; POST()</code></li>
     <li><strong>Contract:</strong> <code>POST /api/auth/change-password -&gt; POST()</code></li>
     <li><strong>Contract:</strong> <code>POST /api/auth/login -&gt; POST()</code></li>
-    <li><strong>Contract:</strong> <code>POST /api/auth/verify-totp -&gt; POST()</code></li>
     <li><strong>Contract:</strong> <code>POST /api/strangers-camp/inquire -&gt; POST()</code></li>
     <li><strong>Contract:</strong> <code>POST /api/submit-form -&gt; POST()</code></li>
   </ul>
@@ -647,12 +646,6 @@ tr:nth-child(even) td { background: #f8fafc; }
       <td>typescript</td>
       <td>7</td>
       <td>1</td>
-    </tr>
-    <tr>
-      <td><code>src/pages/api/auth/verify-totp.ts</code></td>
-      <td>typescript</td>
-      <td>148</td>
-      <td>21</td>
     </tr>
     <tr>
       <td><code>src/pages/api/health.ts</code></td>
@@ -2478,14 +2471,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.POST` (CC=28)</li><li>Execute `src.toggleDbDesignerWhatsapp` (CC=3)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.initDesignersTable` (CC=7)</li><li>Execute `src.getDbDesignerById` (CC=2)</li><li>Execute `src.mapRowToDesigner` (CC=17)</li><li>Execute `src.parseJsonArray` (CC=7)</li><li>Execute `src.formatWhatsappLink` (CC=5)</li><li>Execute `src.cleanWhatsappNumber` (CC=2)</li><li>Execute `src.toggleDbDesignerActive` (CC=3)</li><li>Execute `src.updateDbDesigner` (CC=33)</li><li>Execute `src.sanitizeString` (CC=2)</li><li>Execute `src.sanitizeHtml` (CC=2)</li><li>Execute `src.slugify` (CC=1)</li><li>Execute `src.reorderDbDesigners` (CC=1)</li><li>Execute `src.createDbDesigner` (CC=28)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>      </ol>
+<li>Execute `src.POST` (CC=28)</li><li>Execute `src.toggleDbDesignerWhatsapp` (CC=3)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.initDesignersTable` (CC=7)</li><li>Execute `src.getDbDesignerById` (CC=2)</li><li>Execute `src.mapRowToDesigner` (CC=17)</li><li>Execute `src.parseJsonArray` (CC=7)</li><li>Execute `src.formatWhatsappLink` (CC=5)</li><li>Execute `src.cleanWhatsappNumber` (CC=2)</li><li>Execute `src.toggleDbDesignerActive` (CC=3)</li><li>Execute `src.updateDbDesigner` (CC=33)</li><li>Execute `src.sanitizeString` (CC=2)</li><li>Execute `src.sanitizeHtml` (CC=2)</li><li>Execute `src.slugify` (CC=1)</li><li>Execute `src.reorderDbDesigners` (CC=1)</li><li>Execute `src.createDbDesigner` (CC=28)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (body.action === &#39;toggle_whatsapp&#39;) {; Branch in `POST`: if (!id || isNaN(id)) {; Branch in `POST`: if (body.action === &#39;toggle_active&#39;) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `toggleDbDesignerWhatsapp`: if (!designer) {; Exception handling in `toggleDbDesignerWhatsapp`: throw new Error(`Designer with ID ${id} not found.`);; Branch in `getDatabase`: if (db) return db;; Branch in `initDesignersTable`: if (!colNames.has(&#39;designation&#39;)) {; Branch in `initDesignersTable`: if (!colNames.has(&#39;whatsapp_number&#39;)) {; Branch in `initDesignersTable`: if (!colNames.has(&#39;whatsapp_link&#39;)) {; Branch in `initDesignersTable`: if (!colNames.has(&#39;whatsapp_available&#39;)) {; Branch in `parseJsonArray`: if (Array.isArray(input)) {; Branch in `parseJsonArray`: if (typeof input === &#39;string&#39;) {; Branch in `parseJsonArray`: if (trimmed.startsWith(&#39;[&#39;) &amp;&amp; trimmed.endsWith(&#39;]&#39;)) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) {; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {}; Branch in `formatWhatsappLink`: if (customLink &amp;&amp; customLink.trim().length &gt; 0) {; Branch in `formatWhatsappLink`: if (!digits) return &#39;&#39;;; Branch in `cleanWhatsappNumber`: if (!phone) return &#39;&#39;;; Branch in `toggleDbDesignerActive`: if (!designer) {; Exception handling in `toggleDbDesignerActive`: throw new Error(`Designer with ID ${id} not found.`);; Branch in `updateDbDesigner`: if (!existing) {; Branch in `updateDbDesigner`: if (!name) {; Branch in `updateDbDesigner`: if (input.whatsapp_link !== undefined) {; Branch in `updateDbDesigner`: if (input.whatsapp_number !== undefined || input.name !== undefined) {; Exception handling in `updateDbDesigner`: throw new Error(`Designer with ID ${id} not found.`);; Exception handling in `updateDbDesigner`: throw new Error(&#39;Designer Name cannot be empty.&#39;);; Exception handling in `updateDbDesigner`: throw new Error(`Slug &#39;${newSlug}&#39; is already taken by another designer.`);; Exception handling in `updateDbDesigner`: throw new Error(&#39;Failed to retrieve updated designer.&#39;);; Branch in `sanitizeString`: if (typeof input !== &#39;string&#39;) {; Branch in `sanitizeHtml`: if (typeof input !== &#39;string&#39;) {; Branch in `createDbDesigner`: if (!name) {; Branch in `createDbDesigner`: if (!baseSlug) baseSlug = `designer-${Date.now()}`;; Branch in `createDbDesigner`: if (sortOrder === undefined || sortOrder === null) {; Branch in `createDbDesigner`: if (!inserted) {; Exception handling in `createDbDesigner`: throw new Error(&#39;Designer Name is required.&#39;);; Exception handling in `createDbDesigner`: throw new Error(&#39;Failed to retrieve newly created designer.&#39;);; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbDesigner` in `POST`; State mutation via `insertStmt.run` in `initDesignersTable`; State mutation via `pending.delete` in `run`; State mutation via `updateDbDesigner` in `POST`; State mutation via `updateMany` in `reorderDbDesigners`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (body.action === &#39;toggle_whatsapp&#39;) {; Branch in `POST`: if (!id || isNaN(id)) {; Branch in `POST`: if (body.action === &#39;toggle_active&#39;) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `toggleDbDesignerWhatsapp`: if (!designer) {; Exception handling in `toggleDbDesignerWhatsapp`: throw new Error(`Designer with ID ${id} not found.`);; Branch in `getDatabase`: if (db) return db;; Branch in `initDesignersTable`: if (!colNames.has(&#39;designation&#39;)) {; Branch in `initDesignersTable`: if (!colNames.has(&#39;whatsapp_number&#39;)) {; Branch in `initDesignersTable`: if (!colNames.has(&#39;whatsapp_link&#39;)) {; Branch in `initDesignersTable`: if (!colNames.has(&#39;whatsapp_available&#39;)) {; Branch in `parseJsonArray`: if (Array.isArray(input)) {; Branch in `parseJsonArray`: if (typeof input === &#39;string&#39;) {; Branch in `parseJsonArray`: if (trimmed.startsWith(&#39;[&#39;) &amp;&amp; trimmed.endsWith(&#39;]&#39;)) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) {; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {}; Branch in `formatWhatsappLink`: if (customLink &amp;&amp; customLink.trim().length &gt; 0) {; Branch in `formatWhatsappLink`: if (!digits) return &#39;&#39;;; Branch in `cleanWhatsappNumber`: if (!phone) return &#39;&#39;;; Branch in `toggleDbDesignerActive`: if (!designer) {; Exception handling in `toggleDbDesignerActive`: throw new Error(`Designer with ID ${id} not found.`);; Branch in `updateDbDesigner`: if (!existing) {; Branch in `updateDbDesigner`: if (!name) {; Branch in `updateDbDesigner`: if (input.whatsapp_link !== undefined) {; Branch in `updateDbDesigner`: if (input.whatsapp_number !== undefined || input.name !== undefined) {; Exception handling in `updateDbDesigner`: throw new Error(`Designer with ID ${id} not found.`);; Exception handling in `updateDbDesigner`: throw new Error(&#39;Designer Name cannot be empty.&#39;);; Exception handling in `updateDbDesigner`: throw new Error(`Slug &#39;${newSlug}&#39; is already taken by another designer.`);; Exception handling in `updateDbDesigner`: throw new Error(&#39;Failed to retrieve updated designer.&#39;);; Branch in `sanitizeString`: if (typeof input !== &#39;string&#39;) {; Branch in `sanitizeHtml`: if (typeof input !== &#39;string&#39;) {; Branch in `createDbDesigner`: if (!name) {; Branch in `createDbDesigner`: if (!baseSlug) baseSlug = `designer-${Date.now()}`;; Branch in `createDbDesigner`: if (sortOrder === undefined || sortOrder === null) {; Branch in `createDbDesigner`: if (!inserted) {; Exception handling in `createDbDesigner`: throw new Error(&#39;Designer Name is required.&#39;);; Exception handling in `createDbDesigner`: throw new Error(&#39;Failed to retrieve newly created designer.&#39;);</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `createDbDesigner` in `POST`; State mutation via `insertStmt.run` in `initDesignersTable`; State mutation via `updateDbDesigner` in `POST`; State mutation via `updateMany` in `reorderDbDesigners`</li>
     <li><strong>Data Entities:</strong> advisors</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (18 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (16 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.POST</code> (Controller / API Layer, <code>src/pages/api/admin/designers.ts:47&ndash;159</code>)
@@ -2673,7 +2666,7 @@ tr:nth-child(even) td { background: #f8fafc; }
       </li>
       <li style="margin-left:18px;">
         <code>src.createDbDesigner</code> (Data Access / Repository Layer, <code>src/lib/designers.ts:365&ndash;451</code>)
-        <ul>
+<strong>[LEAF]</strong>        <ul>
           <li>L366 [<code>assign</code>] Computes/assigns `const db` using `getDatabase`</li>
           <li>L367 [<code>call</code>] Calls `initDesignersTable`</li>
           <li>L369 [<code>assign</code>] Computes/assigns `const name` using `sanitizeString`</li>
@@ -2686,29 +2679,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L381 [<code>assign</code>] Computes/assigns `const whatsappLink` using `input.whatsapp_link.trim`</li>
           <li>L385 [<code>validation</code>] Validates input/precondition: const specializations = parseJsonArray(input.specializations);</li>
           <li>L386 [<code>validation</code>] Validates input/precondition: const languages = parseJsonArray(input.languages);</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
         </ul>
       </li>
     </ul>
@@ -2724,8 +2694,6 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.getDbDesignerById` (CC=2)
     Note over Entry: Execute `src.mapRowToDesigner` (CC=17)
     Entry-&gt;&gt;advisors: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-039: Update Admin Designers</h4>
   <ul>
@@ -3227,14 +3195,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Guard rule in createDbDestination: if (!data.country) throw new Error(&#39;Country is required&#39;);; Guard rule in createDbDestination: if (!data.name) throw new Error(&#39;Destination name is required&#39;);; Guard rule in createDbDestination: if (!data.region) throw new Error(&#39;State/Region is required&#39;);; Guard rule in createDbDestination: if (!slug) throw new Error(&#39;Destination slug is required&#39;);</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.POST` (CC=37)</li><li>Execute `src.createDbDestination` (CC=34)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.getDbDestinationBySlug` (CC=18)</li><li>Execute `src.parseJsonArray` (CC=7)</li><li>Execute `src.getDbDestinations` (CC=14)</li>      </ol>
+<li>Execute `src.POST` (CC=37)</li><li>Execute `src.createDbDestination` (CC=34)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbDestinationBySlug` (CC=18)</li><li>Execute `src.parseJsonArray` (CC=7)</li><li>Execute `src.getDbDestinations` (CC=14)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.name || !body.name.trim()) {; Branch in `POST`: if (!body.country || !body.country.trim()) {; Branch in `POST`: if (!body.region || !body.region.trim()) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `createDbDestination`: if (!slug) throw new Error(&#39;Destination slug is required&#39;);; Branch in `createDbDestination`: if (!data.name) throw new Error(&#39;Destination name is required&#39;);; Branch in `createDbDestination`: if (!data.country) throw new Error(&#39;Country is required&#39;);; Branch in `createDbDestination`: if (!data.region) throw new Error(&#39;State/Region is required&#39;);; Exception handling in `createDbDestination`: throw new Error(&#39;Destination slug is required&#39;);; Exception handling in `createDbDestination`: throw new Error(&#39;Destination name is required&#39;);; Exception handling in `createDbDestination`: throw new Error(&#39;Country is required&#39;);; Exception handling in `createDbDestination`: throw new Error(&#39;State/Region is required&#39;);; Branch in `getDatabase`: if (db) return db;; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `getDbDestinationBySlug`: if (row) {; Exception handling in `getDbDestinationBySlug`: try {; Exception handling in `getDbDestinationBySlug`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === &#39;string&#39;) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(&#39;,&#39;).map((s) =&gt; s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category &amp;&amp; options.category !== &#39;all&#39;) {; Branch in `getDbDestinations`: if (options.category === &#39;foreign&#39; || options.category === &#39;international&#39;) {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbDestination` in `POST`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.name || !body.name.trim()) {; Branch in `POST`: if (!body.country || !body.country.trim()) {; Branch in `POST`: if (!body.region || !body.region.trim()) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `createDbDestination`: if (!slug) throw new Error(&#39;Destination slug is required&#39;);; Branch in `createDbDestination`: if (!data.name) throw new Error(&#39;Destination name is required&#39;);; Branch in `createDbDestination`: if (!data.country) throw new Error(&#39;Country is required&#39;);; Branch in `createDbDestination`: if (!data.region) throw new Error(&#39;State/Region is required&#39;);; Exception handling in `createDbDestination`: throw new Error(&#39;Destination slug is required&#39;);; Exception handling in `createDbDestination`: throw new Error(&#39;Destination name is required&#39;);; Exception handling in `createDbDestination`: throw new Error(&#39;Country is required&#39;);; Exception handling in `createDbDestination`: throw new Error(&#39;State/Region is required&#39;);; Branch in `getDatabase`: if (db) return db;; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbDestinationBySlug`: if (row) {; Exception handling in `getDbDestinationBySlug`: try {; Exception handling in `getDbDestinationBySlug`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === &#39;string&#39;) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(&#39;,&#39;).map((s) =&gt; s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category &amp;&amp; options.category !== &#39;all&#39;) {; Branch in `getDbDestinations`: if (options.category === &#39;foreign&#39; || options.category === &#39;international&#39;) {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `createDbDestination` in `POST`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (9 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (7 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.POST</code> (Controller / API Layer, <code>src/pages/api/admin/destinations.ts:72&ndash;152</code>)
@@ -3299,29 +3267,6 @@ tr:nth-child(even) td { background: #f8fafc; }
         </ul>
       </li>
       <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
         <code>src.getDbDestinationBySlug</code> (Data Access / Repository Layer, <code>src/lib/cms-db.ts:241&ndash;281</code>)
         <ul>
           <li>L242 [<code>try_catch</code>] Enters error-handling boundary</li>
@@ -3376,12 +3321,10 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.createDbDestination` (CC=34)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.ensureDestinationPriceColumn` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.getDbDestinationBySlug` (CC=18)
+    Note over Entry: Execute `src.parseJsonArray` (CC=7)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-043: Update Admin Destinations</h4>
   <ul>
@@ -3390,14 +3333,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Guard rule in updateDbDestination: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.PUT` (CC=42)</li><li>Execute `src.reorderDbDestinations` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbDestinationActive` (CC=7)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.updateDbDestination` (CC=31)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbDestinationBySlug` (CC=18)</li><li>Execute `src.parseJsonArray` (CC=7)</li><li>Execute `src.getDbDestinations` (CC=14)</li>      </ol>
+<li>Execute `src.PUT` (CC=42)</li><li>Execute `src.reorderDbDestinations` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbDestinationActive` (CC=7)</li><li>Execute `src.updateDbDestination` (CC=31)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbDestinationBySlug` (CC=18)</li><li>Execute `src.parseJsonArray` (CC=7)</li><li>Execute `src.getDbDestinations` (CC=14)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === &#39;reorder&#39; &amp;&amp; Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === &#39;toggle&#39; &amp;&amp; body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbDestinationActive`: if (!existing) return false;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `updateDbDestination`: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);; Exception handling in `updateDbDestination`: throw new Error(`Destination not found: ${idOrSlug}`);; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbDestinationBySlug`: if (row) {; Exception handling in `getDbDestinationBySlug`: try {; Exception handling in `getDbDestinationBySlug`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === &#39;string&#39;) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(&#39;,&#39;).map((s) =&gt; s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category &amp;&amp; options.category !== &#39;all&#39;) {; Branch in `getDbDestinations`: if (options.category === &#39;foreign&#39; || options.category === &#39;international&#39;) {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`; State mutation via `updateDbDestination` in `PUT`; State mutation via `updateStmt.run` in `reorderDbDestinations`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === &#39;reorder&#39; &amp;&amp; Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === &#39;toggle&#39; &amp;&amp; body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbDestinationActive`: if (!existing) return false;; Branch in `updateDbDestination`: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);; Exception handling in `updateDbDestination`: throw new Error(`Destination not found: ${idOrSlug}`);; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbDestinationBySlug`: if (row) {; Exception handling in `getDbDestinationBySlug`: try {; Exception handling in `getDbDestinationBySlug`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === &#39;string&#39;) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(&#39;,&#39;).map((s) =&gt; s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category &amp;&amp; options.category !== &#39;all&#39;) {; Branch in `getDbDestinations`: if (options.category === &#39;foreign&#39; || options.category === &#39;international&#39;) {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `updateDbDestination` in `PUT`; State mutation via `updateStmt.run` in `reorderDbDestinations`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (11 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (9 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.PUT</code> (Controller / API Layer, <code>src/pages/api/admin/destinations.ts:154&ndash;249</code>)
@@ -3445,7 +3388,7 @@ tr:nth-child(even) td { background: #f8fafc; }
       </li>
       <li style="margin-left:18px;">
         <code>src.toggleDbDestinationActive</code> (Data Access / Repository Layer, <code>src/lib/cms-db.ts:520&ndash;535</code>)
-        <ul>
+<strong>[LEAF]</strong>        <ul>
           <li>L521 [<code>assign</code>] Computes/assigns `const db` using `getDatabase`</li>
           <li>L522 [<code>db_query</code>] Executes database query/operation on table(s) destinations: const existing = typeof idOrSlug === &#39;number&#39;</li>
           <li>L526 [<code>conditional</code>] Evaluates business branch condition: if (!existing) return false;</li>
@@ -3454,29 +3397,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L529 [<code>db_query</code>] Executes database query/operation on table(s) destinations: const stmt = typeof idOrSlug === &#39;number&#39;</li>
           <li>L533 [<code>call</code>] Calls `stmt.run`</li>
           <li>L534 [<code>return</code>] Returns result to caller: return true;</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
         </ul>
       </li>
       <li style="margin-left:18px;">
@@ -3562,12 +3482,10 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.reorderDbDestinations` (CC=1)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.toggleDbDestinationActive` (CC=7)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.updateDbDestination` (CC=31)
+    Note over Entry: Execute `src.ensureDestinationPriceColumn` (CC=4)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-044: Delete Admin Destinations</h4>
   <ul>
@@ -3576,14 +3494,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbDestination` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>      </ol>
+<li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbDestination` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbDestination` in `DELETE`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `deleteDbDestination` in `DELETE`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (5 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (3 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.DELETE</code> (Controller / API Layer, <code>src/pages/api/admin/destinations.ts:251&ndash;286</code>)
@@ -3628,29 +3546,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L28 [<code>return</code>] Returns result to caller: return db;</li>
         </ul>
       </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
     </ul>
   </details>
   <pre>sequenceDiagram
@@ -3660,12 +3555,8 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.DELETE` (CC=11)
     Note over Entry: Execute `src.deleteDbDestination` (CC=2)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-045: Modify Admin Destinations</h4>
   <ul>
@@ -3674,14 +3565,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.PATCH` (CC=14)</li><li>Execute `src.toggleDbDestinationPrice` (CC=10)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.toggleDbDestinationActive` (CC=7)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>      </ol>
+<li>Execute `src.PATCH` (CC=14)</li><li>Execute `src.toggleDbDestinationPrice` (CC=10)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.toggleDbDestinationActive` (CC=7)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `PATCH`: if (!locals.admin) {; Branch in `PATCH`: if (!id) {; Branch in `PATCH`: if (body.action === &#39;toggle-price&#39;) {; Branch in `PATCH`: if (body.action === &#39;toggle-active&#39;) {; Exception handling in `PATCH`: try {; Exception handling in `PATCH`: catch (err: unknown) {; Branch in `toggleDbDestinationPrice`: if (!existing) return false;; Exception handling in `toggleDbDestinationPrice`: try {; Exception handling in `toggleDbDestinationPrice`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `toggleDbDestinationActive`: if (!existing) return false;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `PATCH`: if (!locals.admin) {; Branch in `PATCH`: if (!id) {; Branch in `PATCH`: if (body.action === &#39;toggle-price&#39;) {; Branch in `PATCH`: if (body.action === &#39;toggle-active&#39;) {; Exception handling in `PATCH`: try {; Exception handling in `PATCH`: catch (err: unknown) {; Branch in `toggleDbDestinationPrice`: if (!existing) return false;; Exception handling in `toggleDbDestinationPrice`: try {; Exception handling in `toggleDbDestinationPrice`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `toggleDbDestinationActive`: if (!existing) return false;</li>
+    <li><strong>Post-Conditions:</strong> Returns deterministic response to caller</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (7 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (5 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.PATCH</code> (Controller / API Layer, <code>src/pages/api/admin/destinations.ts:288&ndash;328</code>)
@@ -3747,7 +3638,7 @@ tr:nth-child(even) td { background: #f8fafc; }
       </li>
       <li style="margin-left:18px;">
         <code>src.toggleDbDestinationActive</code> (Data Access / Repository Layer, <code>src/lib/cms-db.ts:520&ndash;535</code>)
-        <ul>
+<strong>[LEAF]</strong>        <ul>
           <li>L521 [<code>assign</code>] Computes/assigns `const db` using `getDatabase`</li>
           <li>L522 [<code>db_query</code>] Executes database query/operation on table(s) destinations: const existing = typeof idOrSlug === &#39;number&#39;</li>
           <li>L526 [<code>conditional</code>] Evaluates business branch condition: if (!existing) return false;</li>
@@ -3756,29 +3647,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L529 [<code>db_query</code>] Executes database query/operation on table(s) destinations: const stmt = typeof idOrSlug === &#39;number&#39;</li>
           <li>L533 [<code>call</code>] Calls `stmt.run`</li>
           <li>L534 [<code>return</code>] Returns result to caller: return true;</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
         </ul>
       </li>
     </ul>
@@ -3792,11 +3660,8 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.ensureDestinationPriceColumn` (CC=4)
     Note over Entry: Execute `src.toggleDbDestinationActive` (CC=7)
-    Note over Entry: Execute `scripts.run` (CC=9)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-046: Get / List Admin Export</h4>
   <ul>
@@ -4170,14 +4035,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.POST` (CC=39)</li><li>Execute `src.sanitizeString` (CC=2)</li><li>Execute `src.sanitizeHtml` (CC=2)</li><li>Execute `src.createDbReview` (CC=23)</li><li>Execute `src.ensureReviewsSchema` (CC=6)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>      </ol>
+<li>Execute `src.POST` (CC=39)</li><li>Execute `src.sanitizeString` (CC=2)</li><li>Execute `src.sanitizeHtml` (CC=2)</li><li>Execute `src.createDbReview` (CC=23)</li><li>Execute `src.ensureReviewsSchema` (CC=6)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDatabase` (CC=4)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!name) {; Branch in `POST`: if (!content) {; Branch in `POST`: if (rawAvatar) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `sanitizeString`: if (typeof input !== &#39;string&#39;) {; Branch in `sanitizeHtml`: if (typeof input !== &#39;string&#39;) {; Branch in `createDbReview`: if (!input.reviewer_name || input.reviewer_name.trim() === &#39;&#39;) {; Branch in `createDbReview`: if (!input.content || input.content.trim() === &#39;&#39;) {; Exception handling in `createDbReview`: try {; Exception handling in `createDbReview`: catch (err: any) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;journey_name&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;whatsapp_available&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;specialization&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;review_team&#39;)) {; Exception handling in `ensureReviewsSchema`: try {; Exception handling in `ensureReviewsSchema`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbReview` in `POST`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!name) {; Branch in `POST`: if (!content) {; Branch in `POST`: if (rawAvatar) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `sanitizeString`: if (typeof input !== &#39;string&#39;) {; Branch in `sanitizeHtml`: if (typeof input !== &#39;string&#39;) {; Branch in `createDbReview`: if (!input.reviewer_name || input.reviewer_name.trim() === &#39;&#39;) {; Branch in `createDbReview`: if (!input.content || input.content.trim() === &#39;&#39;) {; Exception handling in `createDbReview`: try {; Exception handling in `createDbReview`: catch (err: any) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;journey_name&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;whatsapp_available&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;specialization&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;review_team&#39;)) {; Exception handling in `ensureReviewsSchema`: try {; Exception handling in `ensureReviewsSchema`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `getDatabase`: if (db) return db;</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `createDbReview` in `POST`</li>
     <li><strong>Data Entities:</strong> reviews</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (9 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (7 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.POST</code> (Controller / API Layer, <code>src/pages/api/admin/reviews.ts:62&ndash;138</code>)
@@ -4280,29 +4145,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L28 [<code>return</code>] Returns result to caller: return db;</li>
         </ul>
       </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
     </ul>
   </details>
   <pre>sequenceDiagram
@@ -4316,8 +4158,6 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.ensureReviewsSchema` (CC=6)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Entry-&gt;&gt;reviews: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-050: Update Admin Reviews</h4>
   <ul>
@@ -4326,14 +4166,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.PUT` (CC=53)</li><li>Execute `src.updateDbReview` (CC=26)</li><li>Execute `src.ensureReviewsSchema` (CC=6)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDbReviewById` (CC=10)</li><li>Execute `src.ensureDefaultReviews` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.toggleDbReviewStatus` (CC=4)</li><li>Execute `src.sanitizeString` (CC=2)</li><li>Execute `src.sanitizeHtml` (CC=2)</li>      </ol>
+<li>Execute `src.PUT` (CC=53)</li><li>Execute `src.updateDbReview` (CC=26)</li><li>Execute `src.ensureReviewsSchema` (CC=6)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDbReviewById` (CC=10)</li><li>Execute `src.ensureDefaultReviews` (CC=4)</li><li>Execute `src.toggleDbReviewStatus` (CC=4)</li><li>Execute `src.sanitizeString` (CC=2)</li><li>Execute `src.sanitizeHtml` (CC=2)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (!id || isNaN(id)) {; Branch in `PUT`: if (body.action === &#39;update_avatar&#39; || body.action === &#39;update_photo&#39;) {; Branch in `PUT`: if (!raw) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `updateDbReview`: if (!existing) {; Exception handling in `updateDbReview`: try {; Exception handling in `updateDbReview`: catch (err: any) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;journey_name&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;whatsapp_available&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;specialization&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;review_team&#39;)) {; Exception handling in `ensureReviewsSchema`: try {; Exception handling in `ensureReviewsSchema`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `getDatabase`: if (db) return db;; Branch in `getDbReviewById`: if (!row) return null;; Exception handling in `getDbReviewById`: try {; Exception handling in `getDbReviewById`: catch (err) {; Branch in `ensureDefaultReviews`: if (countRow &amp;&amp; countRow.count &gt; 0) {; Exception handling in `ensureDefaultReviews`: try {; Exception handling in `ensureDefaultReviews`: catch (err) {; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `toggleDbReviewStatus`: if (res.changes === 0) {; Exception handling in `toggleDbReviewStatus`: try {; Exception handling in `toggleDbReviewStatus`: catch (err: any) {; Branch in `sanitizeString`: if (typeof input !== &#39;string&#39;) {; Branch in `sanitizeHtml`: if (typeof input !== &#39;string&#39;) {</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `insertMany` in `ensureDefaultReviews`; State mutation via `insertStmt.run` in `ensureDefaultReviews`; State mutation via `pending.delete` in `run`; State mutation via `updateDbReview` in `PUT`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (!id || isNaN(id)) {; Branch in `PUT`: if (body.action === &#39;update_avatar&#39; || body.action === &#39;update_photo&#39;) {; Branch in `PUT`: if (!raw) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `updateDbReview`: if (!existing) {; Exception handling in `updateDbReview`: try {; Exception handling in `updateDbReview`: catch (err: any) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;journey_name&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;whatsapp_available&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;specialization&#39;)) {; Branch in `ensureReviewsSchema`: if (!colNames.includes(&#39;review_team&#39;)) {; Exception handling in `ensureReviewsSchema`: try {; Exception handling in `ensureReviewsSchema`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `getDatabase`: if (db) return db;; Branch in `getDbReviewById`: if (!row) return null;; Exception handling in `getDbReviewById`: try {; Exception handling in `getDbReviewById`: catch (err) {; Branch in `ensureDefaultReviews`: if (countRow &amp;&amp; countRow.count &gt; 0) {; Exception handling in `ensureDefaultReviews`: try {; Exception handling in `ensureDefaultReviews`: catch (err) {; Branch in `toggleDbReviewStatus`: if (res.changes === 0) {; Exception handling in `toggleDbReviewStatus`: try {; Exception handling in `toggleDbReviewStatus`: catch (err: any) {; Branch in `sanitizeString`: if (typeof input !== &#39;string&#39;) {; Branch in `sanitizeHtml`: if (typeof input !== &#39;string&#39;) {</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `insertMany` in `ensureDefaultReviews`; State mutation via `insertStmt.run` in `ensureDefaultReviews`; State mutation via `updateDbReview` in `PUT`</li>
     <li><strong>Data Entities:</strong> reviews</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (12 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (10 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.PUT</code> (Controller / API Layer, <code>src/pages/api/admin/reviews.ts:140&ndash;257</code>)
@@ -4450,29 +4290,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L242 [<code>call</code>] Calls `console.error`</li>
         </ul>
       </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
       <li style="margin-left:18px;">
         <code>src.toggleDbReviewStatus</code> (Data Access / Repository Layer, <code>src/lib/reviews.ts:479&ndash;496</code>)
 <strong>[LEAF]</strong>        <ul>
@@ -4516,8 +4333,6 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.getDbReviewById` (CC=10)
     Entry-&gt;&gt;reviews: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-051: Delete Admin Reviews</h4>
   <ul>
@@ -4526,14 +4341,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.DELETE` (CC=8)</li><li>Execute `src.deleteDbReview` (CC=3)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>      </ol>
+<li>Execute `src.DELETE` (CC=8)</li><li>Execute `src.deleteDbReview` (CC=3)</li><li>Execute `src.getDatabase` (CC=4)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id || isNaN(id)) {; Branch in `DELETE`: if (!result.success) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `deleteDbReview`: if (res.changes === 0) {; Exception handling in `deleteDbReview`: try {; Exception handling in `deleteDbReview`: catch (err: any) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbReview` in `DELETE`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id || isNaN(id)) {; Branch in `DELETE`: if (!result.success) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `deleteDbReview`: if (res.changes === 0) {; Exception handling in `deleteDbReview`: try {; Exception handling in `deleteDbReview`: catch (err: any) {; Branch in `getDatabase`: if (db) return db;</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `deleteDbReview` in `DELETE`</li>
     <li><strong>Data Entities:</strong> reviews</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (5 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (3 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.DELETE</code> (Controller / API Layer, <code>src/pages/api/admin/reviews.ts:259&ndash;296</code>)
@@ -4583,29 +4398,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L28 [<code>return</code>] Returns result to caller: return db;</li>
         </ul>
       </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
     </ul>
   </details>
   <pre>sequenceDiagram
@@ -4615,11 +4407,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.DELETE` (CC=8)
     Note over Entry: Execute `src.deleteDbReview` (CC=3)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Entry-&gt;&gt;reviews: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-052: Get / List Admin Setup 2fa</h4>
   <ul>
@@ -5669,14 +5457,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Guard rule in createDbTheme: if (!data.name) throw new Error(&#39;Theme name is required&#39;);; Guard rule in createDbTheme: if (!slug) throw new Error(&#39;Theme slug is required&#39;);</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.POST` (CC=13)</li><li>Execute `src.createDbTheme` (CC=14)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.getDbThemeBySlug` (CC=2)</li><li>Execute `src.getDbThemes` (CC=6)</li><li>Execute `src.getDbDestinations` (CC=14)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbTours` (CC=14)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.ensureTourContentSeeded` (CC=21)</li>      </ol>
+<li>Execute `src.POST` (CC=13)</li><li>Execute `src.createDbTheme` (CC=14)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDbThemeBySlug` (CC=2)</li><li>Execute `src.getDbThemes` (CC=6)</li><li>Execute `src.getDbDestinations` (CC=14)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbTours` (CC=14)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.ensureTourContentSeeded` (CC=21)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.name || !body.name.trim()) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `createDbTheme`: if (!slug) throw new Error(&#39;Theme slug is required&#39;);; Branch in `createDbTheme`: if (!data.name) throw new Error(&#39;Theme name is required&#39;);; Exception handling in `createDbTheme`: throw new Error(&#39;Theme slug is required&#39;);; Exception handling in `createDbTheme`: throw new Error(&#39;Theme name is required&#39;);; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `getDbThemes`: if (options?.onlyActive) {; Branch in `getDbThemes`: if (options?.search) {; Branch in `getDbThemes`: if (rows &amp;&amp; rows.length &gt; 0) {; Exception handling in `getDbThemes`: try {; Exception handling in `getDbThemes`: catch (err) {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category &amp;&amp; options.category !== &#39;all&#39;) {; Branch in `getDbDestinations`: if (options.category === &#39;foreign&#39; || options.category === &#39;international&#39;) {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbTours`: if (!tourContentSeeded) {; Branch in `getDbTours`: if (options?.onlyActive) {; Branch in `getDbTours`: if (options?.onlySignature) {; Branch in `getDbTours`: if (options?.theme &amp;&amp; options.theme !== &#39;all&#39;) {; Exception handling in `getDbTours`: try {; Exception handling in `getDbTours`: catch (err) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `ensureTourContentSeeded`: if (!tableExists) return;; Branch in `ensureTourContentSeeded`: if (row) {; Branch in `ensureTourContentSeeded`: if (!ov &amp;&amp; st.overview) {; Branch in `ensureTourContentSeeded`: if ((!hl || hl === &#39;[]&#39;) &amp;&amp; st.highlights?.length) {; Exception handling in `ensureTourContentSeeded`: try {; Exception handling in `ensureTourContentSeeded`: catch (err) {</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbTheme` in `POST`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.name || !body.name.trim()) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `createDbTheme`: if (!slug) throw new Error(&#39;Theme slug is required&#39;);; Branch in `createDbTheme`: if (!data.name) throw new Error(&#39;Theme name is required&#39;);; Exception handling in `createDbTheme`: throw new Error(&#39;Theme slug is required&#39;);; Exception handling in `createDbTheme`: throw new Error(&#39;Theme name is required&#39;);; Branch in `getDatabase`: if (db) return db;; Branch in `getDbThemes`: if (options?.onlyActive) {; Branch in `getDbThemes`: if (options?.search) {; Branch in `getDbThemes`: if (rows &amp;&amp; rows.length &gt; 0) {; Exception handling in `getDbThemes`: try {; Exception handling in `getDbThemes`: catch (err) {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category &amp;&amp; options.category !== &#39;all&#39;) {; Branch in `getDbDestinations`: if (options.category === &#39;foreign&#39; || options.category === &#39;international&#39;) {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbTours`: if (!tourContentSeeded) {; Branch in `getDbTours`: if (options?.onlyActive) {; Branch in `getDbTours`: if (options?.onlySignature) {; Branch in `getDbTours`: if (options?.theme &amp;&amp; options.theme !== &#39;all&#39;) {; Exception handling in `getDbTours`: try {; Exception handling in `getDbTours`: catch (err) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `ensureTourContentSeeded`: if (!tableExists) return;; Branch in `ensureTourContentSeeded`: if (row) {; Branch in `ensureTourContentSeeded`: if (!ov &amp;&amp; st.overview) {; Branch in `ensureTourContentSeeded`: if ((!hl || hl === &#39;[]&#39;) &amp;&amp; st.highlights?.length) {; Exception handling in `ensureTourContentSeeded`: try {; Exception handling in `ensureTourContentSeeded`: catch (err) {</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `createDbTheme` in `POST`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (12 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (10 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.POST</code> (Controller / API Layer, <code>src/pages/api/admin/themes.ts:49&ndash;83</code>)
@@ -5724,29 +5512,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L25 [<code>call</code>] Calls `db.pragma`</li>
           <li>L26 [<code>call</code>] Calls `db.pragma`</li>
           <li>L28 [<code>return</code>] Returns result to caller: return db;</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
         </ul>
       </li>
       <li style="margin-left:36px;">
@@ -5849,13 +5614,11 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.POST` (CC=13)
     Note over Entry: Execute `src.createDbTheme` (CC=14)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Note over Entry: Execute `src.getDbThemeBySlug` (CC=2)
+    Note over Entry: Execute `src.getDbThemes` (CC=6)
+    Note over Entry: Execute `src.getDbDestinations` (CC=14)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-062: Update Admin Themes</h4>
   <ul>
@@ -5864,14 +5627,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Guard rule in updateDbTheme: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.PUT` (CC=18)</li><li>Execute `src.reorderDbThemes` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbThemeActive` (CC=7)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.updateDbTheme` (CC=10)</li><li>Execute `src.getDbThemeBySlug` (CC=2)</li><li>Execute `src.getDbThemes` (CC=6)</li><li>Execute `src.getDbDestinations` (CC=14)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbTours` (CC=14)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.ensureTourContentSeeded` (CC=21)</li>      </ol>
+<li>Execute `src.PUT` (CC=18)</li><li>Execute `src.reorderDbThemes` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbThemeActive` (CC=7)</li><li>Execute `src.updateDbTheme` (CC=10)</li><li>Execute `src.getDbThemeBySlug` (CC=2)</li><li>Execute `src.getDbThemes` (CC=6)</li><li>Execute `src.getDbDestinations` (CC=14)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbTours` (CC=14)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.ensureTourContentSeeded` (CC=21)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === &#39;reorder&#39; &amp;&amp; Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === &#39;toggle&#39; &amp;&amp; body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbThemeActive`: if (!existing) return false;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `updateDbTheme`: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);; Exception handling in `updateDbTheme`: throw new Error(`Theme not found: ${idOrSlug}`);; Branch in `getDbThemes`: if (options?.onlyActive) {; Branch in `getDbThemes`: if (options?.search) {; Branch in `getDbThemes`: if (rows &amp;&amp; rows.length &gt; 0) {; Exception handling in `getDbThemes`: try {; Exception handling in `getDbThemes`: catch (err) {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category &amp;&amp; options.category !== &#39;all&#39;) {; Branch in `getDbDestinations`: if (options.category === &#39;foreign&#39; || options.category === &#39;international&#39;) {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbTours`: if (!tourContentSeeded) {; Branch in `getDbTours`: if (options?.onlyActive) {; Branch in `getDbTours`: if (options?.onlySignature) {; Branch in `getDbTours`: if (options?.theme &amp;&amp; options.theme !== &#39;all&#39;) {; Exception handling in `getDbTours`: try {; Exception handling in `getDbTours`: catch (err) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `ensureTourContentSeeded`: if (!tableExists) return;; Branch in `ensureTourContentSeeded`: if (row) {; Branch in `ensureTourContentSeeded`: if (!ov &amp;&amp; st.overview) {; Branch in `ensureTourContentSeeded`: if ((!hl || hl === &#39;[]&#39;) &amp;&amp; st.highlights?.length) {; Exception handling in `ensureTourContentSeeded`: try {; Exception handling in `ensureTourContentSeeded`: catch (err) {</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`; State mutation via `updateDbTheme` in `PUT`; State mutation via `updateStmt.run` in `reorderDbThemes`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === &#39;reorder&#39; &amp;&amp; Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === &#39;toggle&#39; &amp;&amp; body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbThemeActive`: if (!existing) return false;; Branch in `updateDbTheme`: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);; Exception handling in `updateDbTheme`: throw new Error(`Theme not found: ${idOrSlug}`);; Branch in `getDbThemes`: if (options?.onlyActive) {; Branch in `getDbThemes`: if (options?.search) {; Branch in `getDbThemes`: if (rows &amp;&amp; rows.length &gt; 0) {; Exception handling in `getDbThemes`: try {; Exception handling in `getDbThemes`: catch (err) {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category &amp;&amp; options.category !== &#39;all&#39;) {; Branch in `getDbDestinations`: if (options.category === &#39;foreign&#39; || options.category === &#39;international&#39;) {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;starting_price&#39;)) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbTours`: if (!tourContentSeeded) {; Branch in `getDbTours`: if (options?.onlyActive) {; Branch in `getDbTours`: if (options?.onlySignature) {; Branch in `getDbTours`: if (options?.theme &amp;&amp; options.theme !== &#39;all&#39;) {; Exception handling in `getDbTours`: try {; Exception handling in `getDbTours`: catch (err) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `ensureTourContentSeeded`: if (!tableExists) return;; Branch in `ensureTourContentSeeded`: if (row) {; Branch in `ensureTourContentSeeded`: if (!ov &amp;&amp; st.overview) {; Branch in `ensureTourContentSeeded`: if ((!hl || hl === &#39;[]&#39;) &amp;&amp; st.highlights?.length) {; Exception handling in `ensureTourContentSeeded`: try {; Exception handling in `ensureTourContentSeeded`: catch (err) {</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`; State mutation via `updateDbTheme` in `PUT`; State mutation via `updateStmt.run` in `reorderDbThemes`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (14 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (12 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.PUT</code> (Controller / API Layer, <code>src/pages/api/admin/themes.ts:85&ndash;139</code>)
@@ -5919,7 +5682,7 @@ tr:nth-child(even) td { background: #f8fafc; }
       </li>
       <li style="margin-left:18px;">
         <code>src.toggleDbThemeActive</code> (Data Access / Repository Layer, <code>src/lib/cms-db.ts:1281&ndash;1296</code>)
-        <ul>
+<strong>[LEAF]</strong>        <ul>
           <li>L1282 [<code>assign</code>] Computes/assigns `const db` using `getDatabase`</li>
           <li>L1283 [<code>db_query</code>] Executes database query/operation on table(s) travel_themes: const existing = typeof idOrSlug === &#39;number&#39;</li>
           <li>L1287 [<code>conditional</code>] Evaluates business branch condition: if (!existing) return false;</li>
@@ -5928,29 +5691,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L1290 [<code>db_query</code>] Executes database query/operation on table(s) travel_themes: const stmt = typeof idOrSlug === &#39;number&#39;</li>
           <li>L1294 [<code>call</code>] Calls `stmt.run`</li>
           <li>L1295 [<code>return</code>] Returns result to caller: return true;</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
         </ul>
       </li>
       <li style="margin-left:18px;">
@@ -6071,12 +5811,10 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.reorderDbThemes` (CC=1)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.toggleDbThemeActive` (CC=7)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.updateDbTheme` (CC=10)
+    Note over Entry: Execute `src.getDbThemeBySlug` (CC=2)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-063: Delete Admin Themes</h4>
   <ul>
@@ -6085,14 +5823,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbTheme` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>      </ol>
+<li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbTheme` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbTheme` in `DELETE`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `deleteDbTheme` in `DELETE`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (5 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (3 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.DELETE</code> (Controller / API Layer, <code>src/pages/api/admin/themes.ts:141&ndash;176</code>)
@@ -6137,29 +5875,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L28 [<code>return</code>] Returns result to caller: return db;</li>
         </ul>
       </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
     </ul>
   </details>
   <pre>sequenceDiagram
@@ -6169,12 +5884,8 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.DELETE` (CC=11)
     Note over Entry: Execute `src.deleteDbTheme` (CC=2)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-064: Get / List Admin Tours</h4>
   <ul>
@@ -6362,14 +6073,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Guard rule in createDbTour: if (!data.title) throw new Error(&#39;Tour title is required&#39;);; Guard rule in createDbTour: if (!slug) throw new Error(&#39;Tour slug is required&#39;);</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.POST` (CC=39)</li><li>Execute `src.parseItineraryDays` (CC=2)</li><li>Execute `src.createDbTour` (CC=37)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.saveDbTourItinerary` (CC=1)</li><li>Execute `src.getDbTourById` (CC=12)</li><li>Execute `src.parseJsonArray` (CC=7)</li>      </ol>
+<li>Execute `src.POST` (CC=39)</li><li>Execute `src.parseItineraryDays` (CC=2)</li><li>Execute `src.createDbTour` (CC=37)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.saveDbTourItinerary` (CC=1)</li><li>Execute `src.getDbTourById` (CC=12)</li><li>Execute `src.parseJsonArray` (CC=7)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.title || !body.title.trim()) {; Branch in `POST`: if (isNaN(durationDays) || durationDays &lt; 3 || durationDays &gt; 15) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `parseItineraryDays`: if (!Array.isArray(rawDays)) return [];; Branch in `createDbTour`: if (!slug) throw new Error(&#39;Tour slug is required&#39;);; Branch in `createDbTour`: if (!data.title) throw new Error(&#39;Tour title is required&#39;);; Branch in `createDbTour`: if (newId &amp;&amp; Array.isArray(data.itinerary) &amp;&amp; data.itinerary.length &gt; 0) {; Exception handling in `createDbTour`: throw new Error(&#39;Tour slug is required&#39;);; Exception handling in `createDbTour`: throw new Error(&#39;Tour title is required&#39;);; Branch in `getDatabase`: if (db) return db;; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `getDbTourById`: if (!r) return null;; Exception handling in `getDbTourById`: try {; Exception handling in `getDbTourById`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === &#39;string&#39;) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(&#39;,&#39;).map((s) =&gt; s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbTour` in `POST`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `createDbTour`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.title || !body.title.trim()) {; Branch in `POST`: if (isNaN(durationDays) || durationDays &lt; 3 || durationDays &gt; 15) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `parseItineraryDays`: if (!Array.isArray(rawDays)) return [];; Branch in `createDbTour`: if (!slug) throw new Error(&#39;Tour slug is required&#39;);; Branch in `createDbTour`: if (!data.title) throw new Error(&#39;Tour title is required&#39;);; Branch in `createDbTour`: if (newId &amp;&amp; Array.isArray(data.itinerary) &amp;&amp; data.itinerary.length &gt; 0) {; Exception handling in `createDbTour`: throw new Error(&#39;Tour slug is required&#39;);; Exception handling in `createDbTour`: throw new Error(&#39;Tour title is required&#39;);; Branch in `getDatabase`: if (db) return db;; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `getDbTourById`: if (!r) return null;; Exception handling in `getDbTourById`: try {; Exception handling in `getDbTourById`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === &#39;string&#39;) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(&#39;,&#39;).map((s) =&gt; s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `createDbTour` in `POST`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `saveDbTourItinerary` in `createDbTour`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (10 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (8 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.POST</code> (Controller / API Layer, <code>src/pages/api/admin/tours.ts:92&ndash;188</code>)
@@ -6442,29 +6153,6 @@ tr:nth-child(even) td { background: #f8fafc; }
         </ul>
       </li>
       <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
         <code>src.saveDbTourItinerary</code> (Data Access / Repository Layer, <code>src/lib/cms-db.ts:778&ndash;816</code>)
 <strong>[LEAF]</strong>        <ul>
           <li>L779 [<code>assign</code>] Computes/assigns `const db` using `getDatabase`</li>
@@ -6513,11 +6201,9 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.createDbTour` (CC=37)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.ensureTourColumns` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
+    Note over Entry: Execute `src.saveDbTourItinerary` (CC=1)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-066: Update Admin Tours</h4>
   <ul>
@@ -6526,14 +6212,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Guard rule in updateDbTour: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.PUT` (CC=43)</li><li>Execute `src.reorderDbTours` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbTourActive` (CC=7)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.updateDbTour` (CC=37)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.saveDbTourItinerary` (CC=1)</li><li>Execute `src.getDbTourById` (CC=12)</li><li>Execute `src.parseJsonArray` (CC=7)</li>      </ol>
+<li>Execute `src.PUT` (CC=43)</li><li>Execute `src.reorderDbTours` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbTourActive` (CC=7)</li><li>Execute `src.updateDbTour` (CC=37)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.saveDbTourItinerary` (CC=1)</li><li>Execute `src.getDbTourById` (CC=12)</li><li>Execute `src.parseJsonArray` (CC=7)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === &#39;reorder&#39; &amp;&amp; Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === &#39;toggle&#39; &amp;&amp; body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbTourActive`: if (!existing) return false;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `updateDbTour`: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);; Branch in `updateDbTour`: if (Array.isArray(data.itinerary)) {; Exception handling in `updateDbTour`: throw new Error(`Tour not found: ${idOrSlug}`);; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `getDbTourById`: if (!r) return null;; Exception handling in `getDbTourById`: try {; Exception handling in `getDbTourById`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === &#39;string&#39;) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(&#39;,&#39;).map((s) =&gt; s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `updateDbTour`; State mutation via `updateDbTour` in `PUT`; State mutation via `updateStmt.run` in `reorderDbTours`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === &#39;reorder&#39; &amp;&amp; Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === &#39;toggle&#39; &amp;&amp; body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbTourActive`: if (!existing) return false;; Branch in `updateDbTour`: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);; Branch in `updateDbTour`: if (Array.isArray(data.itinerary)) {; Exception handling in `updateDbTour`: throw new Error(`Tour not found: ${idOrSlug}`);; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `getDbTourById`: if (!r) return null;; Exception handling in `getDbTourById`: try {; Exception handling in `getDbTourById`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === &#39;string&#39;) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(&#39;,&#39;).map((s) =&gt; s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `saveDbTourItinerary` in `updateDbTour`; State mutation via `updateDbTour` in `PUT`; State mutation via `updateStmt.run` in `reorderDbTours`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (11 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (9 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.PUT</code> (Controller / API Layer, <code>src/pages/api/admin/tours.ts:190&ndash;298</code>)
@@ -6581,7 +6267,7 @@ tr:nth-child(even) td { background: #f8fafc; }
       </li>
       <li style="margin-left:18px;">
         <code>src.toggleDbTourActive</code> (Data Access / Repository Layer, <code>src/lib/cms-db.ts:1082&ndash;1097</code>)
-        <ul>
+<strong>[LEAF]</strong>        <ul>
           <li>L1083 [<code>assign</code>] Computes/assigns `const db` using `getDatabase`</li>
           <li>L1084 [<code>db_query</code>] Executes database query/operation on table(s) tours: const existing = typeof idOrSlug === &#39;number&#39;</li>
           <li>L1088 [<code>conditional</code>] Evaluates business branch condition: if (!existing) return false;</li>
@@ -6590,29 +6276,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L1091 [<code>db_query</code>] Executes database query/operation on table(s) tours: const stmt = typeof idOrSlug === &#39;number&#39;</li>
           <li>L1095 [<code>call</code>] Calls `stmt.run`</li>
           <li>L1096 [<code>return</code>] Returns result to caller: return true;</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
         </ul>
       </li>
       <li style="margin-left:18px;">
@@ -6691,12 +6354,10 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.reorderDbTours` (CC=1)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.toggleDbTourActive` (CC=7)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.updateDbTour` (CC=37)
+    Note over Entry: Execute `src.ensureTourColumns` (CC=4)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-067: Delete Admin Tours</h4>
   <ul>
@@ -6705,14 +6366,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbTour` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>      </ol>
+<li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbTour` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbTour` in `DELETE`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;</li>
+    <li><strong>Post-Conditions:</strong> State mutation via `deleteDbTour` in `DELETE`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (5 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (3 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.DELETE</code> (Controller / API Layer, <code>src/pages/api/admin/tours.ts:300&ndash;335</code>)
@@ -6757,29 +6418,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L28 [<code>return</code>] Returns result to caller: return db;</li>
         </ul>
       </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
     </ul>
   </details>
   <pre>sequenceDiagram
@@ -6789,12 +6427,8 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.DELETE` (CC=11)
     Note over Entry: Execute `src.deleteDbTour` (CC=2)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-068: Modify Admin Tours</h4>
   <ul>
@@ -6803,14 +6437,14 @@ tr:nth-child(even) td { background: #f8fafc; }
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.PATCH` (CC=14)</li><li>Execute `src.toggleDbTourPrice` (CC=9)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.toggleDbTourActive` (CC=7)</li>      </ol>
+<li>Execute `src.PATCH` (CC=14)</li><li>Execute `src.toggleDbTourPrice` (CC=9)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.toggleDbTourActive` (CC=7)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `PATCH`: if (!locals.admin) {; Branch in `PATCH`: if (!id) {; Branch in `PATCH`: if (body.action === &#39;toggle-price&#39;) {; Branch in `PATCH`: if (body.action === &#39;toggle-active&#39;) {; Exception handling in `PATCH`: try {; Exception handling in `PATCH`: catch (err: unknown) {; Branch in `toggleDbTourPrice`: if (!existing) return false;; Branch in `getDatabase`: if (db) return db;; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `toggleDbTourActive`: if (!existing) return false;</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `PATCH`: if (!locals.admin) {; Branch in `PATCH`: if (!id) {; Branch in `PATCH`: if (body.action === &#39;toggle-price&#39;) {; Branch in `PATCH`: if (body.action === &#39;toggle-active&#39;) {; Exception handling in `PATCH`: try {; Exception handling in `PATCH`: catch (err: unknown) {; Branch in `toggleDbTourPrice`: if (!existing) return false;; Branch in `getDatabase`: if (db) return db;; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;thumbnail_image&#39;)) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) =&gt; c.name === &#39;show_price&#39;)) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `toggleDbTourActive`: if (!existing) return false;</li>
+    <li><strong>Post-Conditions:</strong> Returns deterministic response to caller</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (7 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (5 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.PATCH</code> (Controller / API Layer, <code>src/pages/api/admin/tours.ts:337&ndash;377</code>)
@@ -6872,29 +6506,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L622 [<code>db_query</code>] Executes database query/operation on table(s) tours: db.prepare(&#34;ALTER TABLE tours ADD COLUMN show_price INTEGER DEFAULT 1&#34;).run();</li>
         </ul>
       </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
       <li style="margin-left:18px;">
         <code>src.toggleDbTourActive</code> (Data Access / Repository Layer, <code>src/lib/cms-db.ts:1082&ndash;1097</code>)
 <strong>[LEAF]</strong>        <ul>
@@ -6918,12 +6529,9 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.toggleDbTourPrice` (CC=9)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.ensureTourColumns` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.toggleDbTourActive` (CC=7)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
-    Entry--&gt;&gt;ws_send: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
   <h4>UC-069: Create / Submit Admin Update Status</h4>
   <ul>
@@ -7777,188 +7385,21 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.verifyPassword` (CC=1)
     Note over Entry: Execute `src.getLockoutTime` (CC=1)
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-079: Create / Submit Auth Verify Totp</h4>
-  <ul>
-    <li><strong>Trigger:</strong> <code>POST /api/auth/verify-totp</code> (<code>src/pages/api/auth/verify-totp.ts</code>)</li>
-    <li><strong>Actors:</strong> External Client / System Caller</li>
-    <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
-    <li><strong>Main Flow:</strong>
-      <ol>
-<li>Execute `src.POST` (CC=21)</li><li>Execute `src.verifyPreAuthJWT` (CC=3)</li><li>Execute `src.getJWTSecret` (CC=10)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.isPasswordExpired` (CC=3)</li><li>Execute `src.getClientIp` (CC=7)</li><li>Execute `src.checkRateLimit` (CC=9)</li><li>Execute `src.verifyTOTP` (CC=2)</li><li>Execute `src.signSessionJWT` (CC=6)</li><li>Execute `src.normalizeRole` (CC=8)</li>      </ol>
-    </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (!preAuthToken) {; Branch in `POST`: if (!preAuthPayload) {; Branch in `POST`: if (!user) {; Branch in `POST`: if (body.skip === true || body.action === &#39;skip&#39;) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `verifyPreAuthJWT`: if ((payload as any).preauth !== true) {; Exception handling in `verifyPreAuthJWT`: try {; Exception handling in `verifyPreAuthJWT`: catch {; Branch in `getJWTSecret`: if (isProd) {; Branch in `getJWTSecret`: if (!secret || secret.length &lt; JWT_SECRET_MIN_LENGTH) {; Branch in `getJWTSecret`: if (secret.includes(&#39;route26_default_secure_jwt_secret&#39;)) {; Branch in `getJWTSecret`: if (!secret) {; Exception handling in `getJWTSecret`: throw new Error(`SECURITY ERROR: JWT_SECRET environment variable is required in production and must be at least ${JWT_SE; Exception handling in `getJWTSecret`: throw new Error(&#39;SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique,; Exception handling in `getJWTSecret`: throw new Error(`JWT_SECRET must be at least ${JWT_SECRET_MIN_LENGTH} characters`);; Branch in `getDatabase`: if (db) return db;; Branch in `isPasswordExpired`: if (!lastPasswordResetAt) {; Branch in `isPasswordExpired`: if (isNaN(resetTime)) return true;; Branch in `getClientIp`: if (cfIp &amp;&amp; cfIp.trim()) return cfIp.trim();; Branch in `getClientIp`: if (realIp &amp;&amp; realIp.trim()) return realIp.trim();; Branch in `getClientIp`: if (forwarded &amp;&amp; forwarded.trim()) {; Branch in `checkRateLimit`: if (maxRequests &lt;= 0 || windowMs &lt;= 0) {; Branch in `checkRateLimit`: if (now - lastPruneAt &gt; 300_000) {; Branch in `checkRateLimit`: if (entry.timestamps.length === 0) buckets.delete(k);; Branch in `checkRateLimit`: if (entry.timestamps.length &gt;= maxRequests) {; Exception handling in `verifyTOTP`: try {; Exception handling in `verifyTOTP`: catch {; Branch in `normalizeRole`: if (!role) return &#39;site_manager&#39;;; Branch in `normalizeRole`: if (r === &#39;super_admin&#39; || r === &#39;admin&#39;) return &#39;super_admin&#39;;; Branch in `normalizeRole`: if (r === &#39;site_admin&#39; || r === &#39;editor&#39;) return &#39;site_admin&#39;;; Branch in `normalizeRole`: if (r === &#39;site_manager&#39; || r === &#39;user&#39;) return &#39;site_manager&#39;;</li>
-    <li><strong>Post-Conditions:</strong> State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `cookies.delete` in `POST`</li>
-    <li><strong>Data Entities:</strong> None</li>
-  </ul>
-  <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (10 frame(s), down to leaf statements)</strong></summary>
-    <ul style="margin-top:8px;">
-      <li style="margin-left:0px;">
-        <code>src.POST</code> (Controller / API Layer, <code>src/pages/api/auth/verify-totp.ts:7&ndash;148</code>)
-        <ul>
-          <li>L8 [<code>try_catch</code>] Enters error-handling boundary</li>
-          <li>L9 [<code>assign</code>] Computes/assigns `const preAuthToken` using `cookies.get`</li>
-          <li>L11 [<code>conditional</code>] Evaluates business branch condition: if (!preAuthToken) {</li>
-          <li>L12 [<code>return</code>] Returns result to caller: return new Response(JSON.stringify({ error: &#39;Session expired. Please log in again.&#39; }), {</li>
-          <li>L18 [<code>validation</code>] Validates input/precondition: const preAuthPayload = await verifyPreAuthJWT(preAuthToken);</li>
-          <li>L19 [<code>conditional</code>] Evaluates business branch condition: if (!preAuthPayload) {</li>
-          <li>L20 [<code>return</code>] Returns result to caller: return new Response(JSON.stringify({ error: &#39;Invalid or expired pre-auth token. Please log in again.</li>
-          <li>L26 [<code>assign</code>] Computes/assigns `const body` using `request.json`</li>
-          <li>L27 [<code>assign</code>] Computes/assigns `const db` using `getDatabase`</li>
-          <li>L28 [<code>db_query</code>] Executes database query/operation on table(s) users: const user = db.prepare(&#39;SELECT id, email, role, totp_secret, totp_enabled, force_password</li>
-          <li>L30 [<code>conditional</code>] Evaluates business branch condition: if (!user) {</li>
-          <li>L31 [<code>return</code>] Returns result to caller: return new Response(JSON.stringify({ error: &#39;User not found.&#39; }), {</li>
-        </ul>
-      </li>
-      <li style="margin-left:18px;">
-        <code>src.verifyPreAuthJWT</code> (Business Service Layer, <code>src/lib/auth.ts:359&ndash;372</code>)
-        <ul>
-          <li>L360 [<code>try_catch</code>] Enters error-handling boundary</li>
-          <li>L361 [<code>assign</code>] Computes/assigns `const secret` using `getJWTSecret`</li>
-          <li>L362 [<code>validation</code>] Validates input/precondition: const { payload } = await jwtVerify(token, secret, {</li>
-          <li>L365 [<code>conditional</code>] Evaluates business branch condition: if ((payload as any).preauth !== true) {</li>
-          <li>L366 [<code>return</code>] Returns result to caller: return null;</li>
-          <li>L368 [<code>return</code>] Returns result to caller: return payload as unknown as SessionPayload;</li>
-          <li>L370 [<code>return</code>] Returns result to caller: return null;</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
-        <code>src.getJWTSecret</code> (Business Service Layer, <code>src/lib/auth.ts:205&ndash;226</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L206 [<code>assign</code>] Computes/assigns `const isProd`</li>
-          <li>L207 [<code>assign</code>] Computes/assigns `let secret`</li>
-          <li>L209 [<code>validation</code>] Validates input/precondition: if (isProd) {</li>
-          <li>L210 [<code>validation</code>] Validates input/precondition: if (!secret || secret.length &lt; JWT_SECRET_MIN_LENGTH) {</li>
-          <li>L211 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(`SECURITY ERROR: JWT_SECRET environment variable is required in production and must </li>
-          <li>L213 [<code>validation</code>] Validates input/precondition: if (secret.includes(&#39;route26_default_secure_jwt_secret&#39;)) {</li>
-          <li>L214 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please</li>
-          <li>L216 [<code>conditional</code>] Evaluates business branch condition: if (!secret) {</li>
-          <li>L217 [<code>expression</code>] Executes statement: secret = !process.env.VITEST &amp;&amp; process.env.NODE_ENV !== &#39;test&#39;</li>
-          <li>L222 [<code>validation</code>] Validates input/precondition: if (!secret || secret.length &lt; JWT_SECRET_MIN_LENGTH) {</li>
-          <li>L223 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(`JWT_SECRET must be at least ${JWT_SECRET_MIN_LENGTH} characters`);</li>
-          <li>L225 [<code>return</code>] Returns result to caller: return new TextEncoder().encode(secret);</li>
-        </ul>
-      </li>
-      <li style="margin-left:18px;">
-        <code>src.getDatabase</code> (Data Access / Repository Layer, <code>src/lib/db.ts:10&ndash;29</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L11 [<code>conditional</code>] Evaluates business branch condition: if (db) return db;</li>
-          <li>L11 [<code>return</code>] Returns result to caller: return db;</li>
-          <li>L13 [<code>assign</code>] Computes/assigns `const dbPath` using `join`</li>
-          <li>L15 [<code>expression</code>] Executes statement: db = new Database(dbPath, {</li>
-          <li>L20 [<code>call</code>] Calls `db.pragma`</li>
-          <li>L21 [<code>call</code>] Calls `db.pragma`</li>
-          <li>L22 [<code>call</code>] Calls `db.pragma`</li>
-          <li>L23 [<code>call</code>] Calls `db.pragma`</li>
-          <li>L24 [<code>call</code>] Calls `db.pragma`</li>
-          <li>L25 [<code>call</code>] Calls `db.pragma`</li>
-          <li>L26 [<code>call</code>] Calls `db.pragma`</li>
-          <li>L28 [<code>return</code>] Returns result to caller: return db;</li>
-        </ul>
-      </li>
-      <li style="margin-left:18px;">
-        <code>src.isPasswordExpired</code> (Business Service Layer, <code>src/lib/auth.ts:150&ndash;158</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L151 [<code>conditional</code>] Evaluates business branch condition: if (!lastPasswordResetAt) {</li>
-          <li>L152 [<code>return</code>] Returns result to caller: return true;</li>
-          <li>L154 [<code>assign</code>] Computes/assigns `const resetTime` using `new Date`</li>
-          <li>L155 [<code>conditional</code>] Evaluates business branch condition: if (isNaN(resetTime)) return true;</li>
-          <li>L155 [<code>return</code>] Returns result to caller: return true;</li>
-          <li>L156 [<code>assign</code>] Computes/assigns `const thirtyDaysMs`</li>
-          <li>L157 [<code>return</code>] Returns result to caller: return Date.now() - resetTime &gt; thirtyDaysMs;</li>
-        </ul>
-      </li>
-      <li style="margin-left:18px;">
-        <code>src.getClientIp</code> (Business Service Layer, <code>src/lib/rate-limit.ts:22&ndash;35</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L23 [<code>assign</code>] Computes/assigns `const cfIp` using `request.headers.get`</li>
-          <li>L24 [<code>conditional</code>] Evaluates business branch condition: if (cfIp &amp;&amp; cfIp.trim()) return cfIp.trim();</li>
-          <li>L24 [<code>return</code>] Returns result to caller: return cfIp.trim();</li>
-          <li>L26 [<code>assign</code>] Computes/assigns `const realIp` using `request.headers.get`</li>
-          <li>L27 [<code>conditional</code>] Evaluates business branch condition: if (realIp &amp;&amp; realIp.trim()) return realIp.trim();</li>
-          <li>L27 [<code>return</code>] Returns result to caller: return realIp.trim();</li>
-          <li>L29 [<code>assign</code>] Computes/assigns `const forwarded` using `request.headers.get`</li>
-          <li>L30 [<code>conditional</code>] Evaluates business branch condition: if (forwarded &amp;&amp; forwarded.trim()) {</li>
-          <li>L31 [<code>return</code>] Returns result to caller: return forwarded.split(&#39;,&#39;)[0].trim();</li>
-          <li>L34 [<code>return</code>] Returns result to caller: return &#39;127.0.0.1&#39;;</li>
-        </ul>
-      </li>
-      <li style="margin-left:18px;">
-        <code>src.checkRateLimit</code> (Business Service Layer, <code>src/lib/rate-limit.ts:40&ndash;81</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L46 [<code>conditional</code>] Evaluates business branch condition: if (maxRequests &lt;= 0 || windowMs &lt;= 0) {</li>
-          <li>L47 [<code>return</code>] Returns result to caller: return { allowed: true, remaining: 999, retryAfterSeconds: 0 };</li>
-          <li>L51 [<code>conditional</code>] Evaluates business branch condition: if (now - lastPruneAt &gt; 300_000) {</li>
-          <li>L56 [<code>expression</code>] Executes statement: lastPruneAt = now;</li>
-          <li>L59 [<code>assign</code>] Computes/assigns `const entry` using `buckets.get`</li>
-          <li>L60 [<code>call</code>] Calls `entry.timestamps.filter`</li>
-          <li>L62 [<code>conditional</code>] Evaluates business branch condition: if (entry.timestamps.length &gt;= maxRequests) {</li>
-          <li>L63 [<code>assign</code>] Computes/assigns `const oldest`</li>
-          <li>L64 [<code>assign</code>] Computes/assigns `const retryAfterMs` using `Math.max`</li>
-          <li>L65 [<code>call</code>] Calls `buckets.set`</li>
-          <li>L66 [<code>return</code>] Returns result to caller: return {</li>
-          <li>L73 [<code>call</code>] Calls `entry.timestamps.push`</li>
-        </ul>
-      </li>
-      <li style="margin-left:18px;">
-        <code>src.verifyTOTP</code> (Business Service Layer, <code>src/lib/totp.ts:68&ndash;74</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L69 [<code>try_catch</code>] Enters error-handling boundary</li>
-          <li>L70 [<code>return</code>] Returns result to caller: return authenticator.verify({ token, secret });</li>
-          <li>L72 [<code>return</code>] Returns result to caller: return false;</li>
-        </ul>
-      </li>
-      <li style="margin-left:18px;">
-        <code>src.signSessionJWT</code> (Business Service Layer, <code>src/lib/auth.ts:314&ndash;330</code>)
-        <ul>
-          <li>L315 [<code>assign</code>] Computes/assigns `const secret` using `getJWTSecret`</li>
-          <li>L316 [<code>assign</code>] Computes/assigns `const effectiveRole` using `normalizeRole`</li>
-          <li>L317 [<code>return</code>] Returns result to caller: return new SignJWT({</li>
-        </ul>
-      </li>
-      <li style="margin-left:36px;">
-        <code>src.normalizeRole</code> (Business Service Layer, <code>src/lib/auth.ts:30&ndash;37</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L31 [<code>conditional</code>] Evaluates business branch condition: if (!role) return &#39;site_manager&#39;;</li>
-          <li>L31 [<code>return</code>] Returns result to caller: return &#39;site_manager&#39;;</li>
-          <li>L32 [<code>assign</code>] Computes/assigns `const r` using `role.toLowerCase`</li>
-          <li>L33 [<code>conditional</code>] Evaluates business branch condition: if (r === &#39;super_admin&#39; || r === &#39;admin&#39;) return &#39;super_admin&#39;;</li>
-          <li>L33 [<code>return</code>] Returns result to caller: return &#39;super_admin&#39;;</li>
-          <li>L34 [<code>conditional</code>] Evaluates business branch condition: if (r === &#39;site_admin&#39; || r === &#39;editor&#39;) return &#39;site_admin&#39;;</li>
-          <li>L34 [<code>return</code>] Returns result to caller: return &#39;site_admin&#39;;</li>
-          <li>L35 [<code>conditional</code>] Evaluates business branch condition: if (r === &#39;site_manager&#39; || r === &#39;user&#39;) return &#39;site_manager&#39;;</li>
-          <li>L35 [<code>return</code>] Returns result to caller: return &#39;site_manager&#39;;</li>
-          <li>L36 [<code>return</code>] Returns result to caller: return &#39;site_manager&#39;;</li>
-        </ul>
-      </li>
-    </ul>
-  </details>
-  <pre>sequenceDiagram
-    participant Actor as External Client / System Caller
-    participant Entry as src
-    Actor-&gt;&gt;Entry: POST /api/auth/verify-totp
-    Note over Entry: Execute `src.POST` (CC=21)
-    Note over Entry: Execute `src.verifyPreAuthJWT` (CC=3)
-    Note over Entry: Execute `src.getJWTSecret` (CC=10)
-    Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `src.isPasswordExpired` (CC=3)
-    Note over Entry: Execute `src.getClientIp` (CC=7)
-    Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-080: Create / Submit Strangers Camp Inquire</h4>
+  <h4>UC-079: Create / Submit Strangers Camp Inquire</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>POST /api/strangers-camp/inquire</code> (<code>src/pages/api/strangers-camp/inquire.ts</code>)</li>
     <li><strong>Actors:</strong> External Client / System Caller</li>
     <li><strong>Pre-Conditions:</strong> Caller reaches entry trigger with valid payload/context</li>
     <li><strong>Main Flow:</strong>
       <ol>
-<li>Execute `src.POST` (CC=21)</li><li>Execute `src.getClientIp` (CC=7)</li><li>Execute `src.checkRateLimit` (CC=9)</li><li>Execute `src.createStrangersCampInquiry` (CC=7)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.initStrangersCampTables` (CC=2)</li><li>Execute `src.ensureInquiryRetentionSchema` (CC=1)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.sendInquiryEmails` (CC=11)</li><li>Execute `src.getSmtpConfig` (CC=11)</li><li>Execute `src.createTransporter` (CC=1)</li><li>Execute `src.getLogoAttachment` (CC=3)</li>      </ol>
+<li>Execute `src.POST` (CC=21)</li><li>Execute `src.getClientIp` (CC=7)</li><li>Execute `src.checkRateLimit` (CC=9)</li><li>Execute `src.createStrangersCampInquiry` (CC=7)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.initStrangersCampTables` (CC=2)</li><li>Execute `src.ensureInquiryRetentionSchema` (CC=1)</li><li>Execute `src.sendInquiryEmails` (CC=11)</li><li>Execute `src.getSmtpConfig` (CC=11)</li><li>Execute `src.createTransporter` (CC=1)</li><li>Execute `src.getLogoAttachment` (CC=3)</li>      </ol>
     </li>
-    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (contentType.includes(&#39;application/json&#39;)) {; Branch in `POST`: if (; Branch in `POST`: if (isHoneypotTriggered(rawData)) {; Branch in `POST`: if (!rateCheck.allowed) {; Exception handling in `POST`: try {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: any) {; Exception handling in `POST`: try {; Branch in `getClientIp`: if (cfIp &amp;&amp; cfIp.trim()) return cfIp.trim();; Branch in `getClientIp`: if (realIp &amp;&amp; realIp.trim()) return realIp.trim();; Branch in `getClientIp`: if (forwarded &amp;&amp; forwarded.trim()) {; Branch in `checkRateLimit`: if (maxRequests &lt;= 0 || windowMs &lt;= 0) {; Branch in `checkRateLimit`: if (now - lastPruneAt &gt; 300_000) {; Branch in `checkRateLimit`: if (entry.timestamps.length === 0) buckets.delete(k);; Branch in `checkRateLimit`: if (entry.timestamps.length &gt;= maxRequests) {; Branch in `createStrangersCampInquiry`: if (result &amp;&amp; result.lastInsertRowid) {; Exception handling in `createStrangersCampInquiry`: try {; Exception handling in `createStrangersCampInquiry`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget &amp;&amp; pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error(&#39;Self password change should reject incorrect current password&#39;);; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `sendInquiryEmails`: if (!isSmtpConfigured()) {; Branch in `sendInquiryEmails`: if (!recipientCheck.allowed) {; Branch in `sendInquiryEmails`: if (!globalCheck.allowed) {; Branch in `sendInquiryEmails`: if (adminResult.status === &#39;rejected&#39;) {; Branch in `getLogoAttachment`: if (existsSync(logoPath)) {</li>
-    <li><strong>Post-Conditions:</strong> Domain event published via `sendInquiryEmails` in `POST`; Domain event published via `send` in `run`; Domain event published via `transporter.sendMail` in `sendInquiryEmails`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `createStrangersCampInquiry` in `POST`; State mutation via `createTransporter` in `sendInquiryEmails`; State mutation via `nodemailer.createTransport` in `createTransporter`; State mutation via `pending.delete` in `run`</li>
+    <li><strong>Alternate / Exception Flows:</strong> Branch in `POST`: if (contentType.includes(&#39;application/json&#39;)) {; Branch in `POST`: if (; Branch in `POST`: if (isHoneypotTriggered(rawData)) {; Branch in `POST`: if (!rateCheck.allowed) {; Exception handling in `POST`: try {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: any) {; Exception handling in `POST`: try {; Branch in `getClientIp`: if (cfIp &amp;&amp; cfIp.trim()) return cfIp.trim();; Branch in `getClientIp`: if (realIp &amp;&amp; realIp.trim()) return realIp.trim();; Branch in `getClientIp`: if (forwarded &amp;&amp; forwarded.trim()) {; Branch in `checkRateLimit`: if (maxRequests &lt;= 0 || windowMs &lt;= 0) {; Branch in `checkRateLimit`: if (now - lastPruneAt &gt; 300_000) {; Branch in `checkRateLimit`: if (entry.timestamps.length === 0) buckets.delete(k);; Branch in `checkRateLimit`: if (entry.timestamps.length &gt;= maxRequests) {; Branch in `createStrangersCampInquiry`: if (result &amp;&amp; result.lastInsertRowid) {; Exception handling in `createStrangersCampInquiry`: try {; Exception handling in `createStrangersCampInquiry`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `sendInquiryEmails`: if (!isSmtpConfigured()) {; Branch in `sendInquiryEmails`: if (!recipientCheck.allowed) {; Branch in `sendInquiryEmails`: if (!globalCheck.allowed) {; Branch in `sendInquiryEmails`: if (adminResult.status === &#39;rejected&#39;) {; Branch in `getLogoAttachment`: if (existsSync(logoPath)) {</li>
+    <li><strong>Post-Conditions:</strong> Domain event published via `sendInquiryEmails` in `POST`; Domain event published via `transporter.sendMail` in `sendInquiryEmails`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `createStrangersCampInquiry` in `POST`; State mutation via `createTransporter` in `sendInquiryEmails`; State mutation via `nodemailer.createTransport` in `createTransporter`</li>
     <li><strong>Data Entities:</strong> strangers_camp_details, strangers_camp_inquiries</li>
   </ul>
   <details style="margin:8px 0 12px 0; padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f8fafc;">
-    <summary><strong>End-to-End Call Trace (13 frame(s), down to leaf statements)</strong></summary>
+    <summary><strong>End-to-End Call Trace (11 frame(s), down to leaf statements)</strong></summary>
     <ul style="margin-top:8px;">
       <li style="margin-left:0px;">
         <code>src.POST</code> (Controller / API Layer, <code>src/pages/api/strangers-camp/inquire.ts:10&ndash;131</code>)
@@ -8058,29 +7499,6 @@ tr:nth-child(even) td { background: #f8fafc; }
           <li>L54 [<code>validation</code>] Validates input/precondition: _ensure(db);</li>
         </ul>
       </li>
-      <li style="margin-left:36px;">
-        <code>scripts.run</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:12&ndash;162</code>)
-        <ul>
-          <li>L13 [<code>call</code>] Calls `console.log`</li>
-          <li>L14 [<code>assign</code>] Computes/assigns `const token` using `new SignJWT`</li>
-          <li>L27 [<code>call</code>] Calls `console.log`</li>
-          <li>L29 [<code>http_call</code>] Invokes external/downstream HTTP endpoint via `fetch`</li>
-          <li>L41 [<code>call</code>] Calls `console.log`</li>
-          <li>L42 [<code>assign</code>] Computes/assigns `const badChangeData` using `badChangeRes.json`</li>
-          <li>L43 [<code>call</code>] Calls `console.log`</li>
-          <li>L44 [<code>validation</code>] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {</li>
-          <li>L45 [<code>throw</code>] Raises error/exception to abort flow: throw new Error(&#39;Self password change should reject incorrect current password&#39;);</li>
-          <li>L48 [<code>call</code>] Calls `console.log`</li>
-          <li>L49 [<code>assign</code>] Computes/assigns `const chromeProc` using `spawn`</li>
-          <li>L58 [<code>assign</code>] Computes/assigns `let wsUrl`</li>
-        </ul>
-      </li>
-      <li style="margin-left:54px;">
-        <code>scripts.send</code> (Application / Domain Logic, <code>scripts/verify-phase5.mjs:94&ndash;100</code>)
-<strong>[LEAF]</strong>        <ul>
-          <li>L95 [<code>return</code>] Returns result to caller: return new Promise((resolve, reject) =&gt; {</li>
-        </ul>
-      </li>
       <li style="margin-left:18px;">
         <code>src.sendInquiryEmails</code> (Business Service Layer, <code>src/lib/mailer.ts:172&ndash;233</code>)
         <ul>
@@ -8141,11 +7559,10 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.initStrangersCampTables` (CC=2)
     Entry-&gt;&gt;strangers_camp_details: Persist / Query
     Entry-&gt;&gt;strangers_camp_inquiries: Persist / Query
-    Entry--&gt;&gt;send: Publish Event
     Entry--&gt;&gt;sendInquiryEmails: Publish Event
     Entry--&gt;&gt;transporter_sendMail: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-081: Create / Submit Submit Form</h4>
+  <h4>UC-080: Create / Submit Submit Form</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>POST /api/submit-form</code> (<code>src/pages/api/submit-form.ts</code>)</li>
     <li><strong>Actors:</strong> External Client / System Caller</li>
@@ -8221,7 +7638,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Note over Entry: Execute `src.checkRateLimit` (CC=9)
     Entry--&gt;&gt;sendInquiryEmails: Publish Event
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-082: UI Workflow: Contact</h4>
+  <h4>UC-081: UI Workflow: Contact</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `contact.astro`</code> (<code>src/pages/contact.astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8248,7 +7665,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `contact.astro`
     Note over Entry: Render UI component `contact.astro` and invoke backend APIs
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-083: UI Workflow: [slug]</h4>
+  <h4>UC-082: UI Workflow: [slug]</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `[slug].astro`</code> (<code>src/pages/destinations/[slug].astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8275,7 +7692,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `[slug].astro`
     Note over Entry: Render UI component `[slug].astro` and invoke backend APIs
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-084: UI Workflow: Health</h4>
+  <h4>UC-083: UI Workflow: Health</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `health.ts`</code> (<code>src/pages/health.ts</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8326,7 +7743,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `health.ts`
     Note over Entry: Render UI component `health.ts` and invoke backend APIs
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-085: UI Workflow: [...path]</h4>
+  <h4>UC-084: UI Workflow: [...path]</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `[...path].ts`</code> (<code>src/pages/images/[...path].ts</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8361,7 +7778,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `[...path].ts`
     Note over Entry: Render UI component `[...path].ts` and invoke backend APIs
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-086: UI Workflow: Index</h4>
+  <h4>UC-085: UI Workflow: Index</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `index.astro`</code> (<code>src/pages/index.astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8392,7 +7809,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `index.astro`
     Note over Entry: Render UI component `index.astro` and invoke backend APIs
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-087: UI Workflow: Privacy Policy</h4>
+  <h4>UC-086: UI Workflow: Privacy Policy</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `privacy-policy.astro`</code> (<code>src/pages/privacy-policy.astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8422,7 +7839,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `privacy-policy.astro`
     Note over Entry: Render UI component `privacy-policy.astro` and invoke backen
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-088: UI Workflow: Responsible Travel</h4>
+  <h4>UC-087: UI Workflow: Responsible Travel</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `responsible-travel.astro`</code> (<code>src/pages/responsible-travel.astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8449,7 +7866,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `responsible-travel.astro`
     Note over Entry: Render UI component `responsible-travel.astro` and invoke ba
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-089: UI Workflow: [slug]</h4>
+  <h4>UC-088: UI Workflow: [slug]</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `[slug].astro`</code> (<code>src/pages/strangers-camp/[slug].astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8476,7 +7893,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `[slug].astro`
     Note over Entry: Render UI component `[slug].astro` and invoke backend APIs
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-090: UI Workflow: Index</h4>
+  <h4>UC-089: UI Workflow: Index</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `index.astro`</code> (<code>src/pages/strangers-camp/index.astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8578,7 +7995,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `index.astro`
     Note over Entry: Render UI component `index.astro` and invoke backend APIs
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-091: UI Workflow: [slug]</h4>
+  <h4>UC-090: UI Workflow: [slug]</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `[slug].astro`</code> (<code>src/pages/tours/[slug].astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -8605,7 +8022,7 @@ tr:nth-child(even) td { background: #f8fafc; }
     Actor-&gt;&gt;Entry: Frontend Component `[slug].astro`
     Note over Entry: Render UI component `[slug].astro` and invoke backend APIs
     Entry--&gt;&gt;Actor: Response</pre>
-  <h4>UC-092: UI Workflow: Index</h4>
+  <h4>UC-091: UI Workflow: Index</h4>
   <ul>
     <li><strong>Trigger:</strong> <code>Frontend Component `index.astro`</code> (<code>src/pages/tours/index.astro</code>)</li>
     <li><strong>Actors:</strong> End User (Browser)</li>
@@ -34855,70 +34272,6 @@ tr:nth-child(even) td { background: #f8fafc; }
    5 |   cookies.delete(&#39;r26_preauth_token&#39;, { path: &#39;/&#39; });
    6 |   return redirect(&#39;/admin/login&#39;, 302);
    7 | };</pre>
-    </details>
-    </div>
-
-  </div>
-  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
-    <h4>File: <code>src/pages/api/auth/verify-totp.ts</code> (typescript)</h4>
-    <p>`src/pages/api/auth/verify-totp.ts` is a 148-line `typescript` file belonging to module `src`. It uses Astro, SQLite (better-sqlite3) and fulfills the architectural role(s) of API_Controller, ORM_Entity. It defines 0 class(es)/type(s), 1 function(s)/method(s), 1 HTTP endpoint(s), and 0 messaging binding(s).</p>
-    <p><em>Imports/dependencies: `import type { APIRoute } from &#39;astro&#39;;`, `import { checkRateLimit, getClientIp } from &#39;../../../lib/rate-limit.js&#39;;`, `import { getDatabase } from &#39;../../../lib/db.js&#39;;`, `import { verifyPreAuthJWT, signSessionJWT, isPasswordExpired } from &#39;../../../lib/auth.js&#39;;`, `import { verifyTOTP, TOTPVerifySchema } from &#39;../../../lib/totp.js&#39;;`</em></p>
-
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
-      <h4 style="margin-top:0;"><code>src.POST</code> (Lines 7&ndash;148, CC=21)</h4>
-      <ul>
-        <li><strong>Business &amp; Architectural Role:</strong> Middle-Tier API Handler for `POST /api/auth/verify-totp` (Astro/Next.js API)</li>
-        <li><strong>Purpose:</strong> Implements **Post** by orchestrating `JSON.stringify`, `Math.max`, `String`, `TOTPVerifySchema.safeParse`.</li>
-        <li><strong>Signature &amp; Contract:</strong> Public asynchronous `typescript` routine `POST` (lines 7–148, CC=21) taking `none`.</li>
-<li><strong>Control Flow &amp; Calls:</strong> Branches on 10 condition(s): `if (!preAuthToken) {`; `if (!preAuthPayload) {`; `if (!user) {`; `if (body.skip === true || body.action === &#39;skip&#39;) {`. Invokes: `JSON.stringify`, `Math.max`, `String`, `TOTPVerifySchema.safeParse`, `checkRateLimit`, `cookies.delete`.</li><li><strong>Error Handling:</strong> Handles errors/exceptions via: `try {`; `catch (err: unknown) {`.</li><li><strong>Side Effects &amp; Post-Conditions:</strong> Persists/mutates state via `cookies.delete`.</li>      </ul>
-    <details style="margin-top:8px;">
-      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 7&ndash;148)</summary>
-      <pre>   7 | export const POST: APIRoute = async ({ request, cookies }) =&gt; {
-   8 |   try {
-   9 |     const preAuthToken = cookies.get(&#39;r26_preauth_token&#39;)?.value;
-  10 | 
-  11 |     if (!preAuthToken) {
-  12 |       return new Response(JSON.stringify({ error: &#39;Session expired. Please log in again.&#39; }), {
-  13 |         status: 401,
-  14 |         headers: { &#39;Content-Type&#39;: &#39;application/json&#39; }
-  15 |       });
-  16 |     }
-  17 | 
-  18 |     const preAuthPayload = await verifyPreAuthJWT(preAuthToken);
-  19 |     if (!preAuthPayload) {
-  20 |       return new Response(JSON.stringify({ error: &#39;Invalid or expired pre-auth token. Please log in again.&#39; }), {
-  21 |         status: 401,
-  22 |         headers: { &#39;Content-Type&#39;: &#39;application/json&#39; }
-  23 |       });
-  24 |     }
-  25 | 
-  26 |     const body = await request.json();
-  27 |     const db = getDatabase();
-  28 |     const user = db.prepare(&#39;SELECT id, email, role, totp_secret, totp_enabled, force_password_reset, last_password_reset_at, created_at FROM users WHERE id = ?&#39;).get(preAuthPayload.sub) as any;
-  29 | 
-  30 |     if (!user) {
-  31 |       return new Response(JSON.stringify({ error: &#39;User not found.&#39; }), {
-  32 |         status: 404,
-  33 |         headers: { &#39;Content-Type&#39;: &#39;application/json&#39; }
-  34 |       });
-  35 |     }
-  36 | 
-  37 |     const passwordExpired = user.force_password_reset === 1 || isPasswordExpired(user.last_password_reset_at, user.created_at);
-  38 | 
-  39 |     // Strictly forbid skipping or self-resetting 2FA once enrolled
-  40 |     if (body.skip === true || body.action === &#39;skip&#39;) {
-  41 |       return new Response(
-  42 |         JSON.stringify({ error: &#39;Skipping 2FA is not permitted once Two-Factor Authentication is enabled.&#39; }),
-  43 |         { status: 403, headers: { &#39;Content-Type&#39;: &#39;application/json&#39; } }
-  44 |       );
-  45 |     }
-  46 | 
-  47 |     if (body.action === &#39;reset&#39; || body.reset === true) {
-  48 |       return new Response(
-  49 |         JSON.stringify({ error: &#39;Self-service 2FA reset during sign-in is disabled. Contact a Super Admin.&#39; }),
-  50 |         { status: 403, headers: { &#39;Content-Type&#39;: &#39;application/json&#39; } }
-  51 |       );
-  52 | ... (97 more lines truncated)</pre>
     </details>
     </div>
 

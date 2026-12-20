@@ -7,7 +7,7 @@
 ## Module: `root`
 - **Languages:** docker_compose, dockerfile, env, javascript, json, python
 - **Frameworks:** Astro, Config (ENV), Config (JSON), Docker, Docker Compose
-- **Confidence Score:** **90.84%**
+- **Confidence Score:** **94.53%**
 
 ### Module Architectural Narrative & Runtime
 Module `root` comprises 8 source/configuration file(s) written in docker_compose, dockerfile, env, javascript, json, python using Astro, Config (ENV), Config (JSON), Docker, Docker Compose. It implements 1 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `7c350e30310f6e0f25d3fa15078a28ca50ea1e505176d2c72ead511a715307bf`.
@@ -32,7 +32,7 @@ Module `root` comprises 8 source/configuration file(s) written in docker_compose
 | `tsconfig.json` | json | 14 | 1 |
 
 ### Detailed Business Use Cases
-#### UC-093: Container Runtime: Root
+#### UC-092: Container Runtime: Root
 - **Trigger:** `Docker ENTRYPOINT/CMD `["/sbin/tini", "--"]`` (`Dockerfile`)
 - **Actors:** Container Orchestrator / Runtime
 - **Pre-Conditions:** Base image `node:22-alpine` built and healthy

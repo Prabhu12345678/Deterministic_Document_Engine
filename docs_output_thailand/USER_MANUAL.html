@@ -21,9 +21,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
 <div class="container">
   <h1>End-User Manual: ThailandHolidays_Codex</h1>
   <p>
-    <span class="badge">92 User Workflows</span>
+    <span class="badge">91 User Workflows</span>
     <span class="badge">2 Roles</span>
-    <span class="badge">27 Validation Rules</span>
+    <span class="badge">21 Validation Rules</span>
     &nbsp; <a href="index.html">&larr; Back to Documentation Portal</a>
   </p>
 
@@ -34,7 +34,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   <table>
     <tr><th>Role / Actor</th><th>Workflows</th><th>Example Actions</th></tr>
     
-    <tr><td><strong>External Client / System Caller</strong></td><td>51</td><td>Get / List Admin Content, Create / Submit Admin Content, Get / List Admin Currencies, Create / Submit Admin Currencies</td></tr>
+    <tr><td><strong>External Client / System Caller</strong></td><td>50</td><td>Get / List Admin Content, Create / Submit Admin Content, Get / List Admin Currencies, Create / Submit Admin Currencies</td></tr>
     
     <tr><td><strong>End User (Browser)</strong></td><td>41</td><td>UI Workflow: Destination Card, UI Workflow: Destination Grid, UI Workflow: Header, UI Workflow: Journey Wizard</td></tr>
     
@@ -43,7 +43,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   <h2>3. Getting Started &amp; Environment Setup</h2>
   
   <p><strong>Environment Variables (names only; values managed securely outside docs):</strong></p>
-  <p><code>ADMIN_EMAIL</code> <code>ADMIN_PASSWORD</code> <code>ARTIFACT_DIR</code> <code>DATABASE_PATH</code> <code>DEV</code> <code>EMAIL_HOURLY_CAP</code> <code>EMAIL_RECIPIENT_COOLDOWN_MS</code> <code>INQUIRY_RATE_LIMIT_MAX</code> <code>JWT_EXPIRY</code> <code>JWT_SECRET</code> <code>LOGIN_RATE_LIMIT_MAX</code> <code>NODE_ENV</code> <code>SITE_URL</code> <code>SMTP_FROM</code> <code>SMTP_HOST</code> <code>SMTP_PASS</code> <code>SMTP_PORT</code> <code>SMTP_TO</code> <code>SMTP_USER</code> <code>TOTP_RATE_LIMIT_MAX</code> <code>VITEST</code> </p>
+  <p><code>ADMIN_EMAIL</code> <code>ADMIN_PASSWORD</code> <code>DATABASE_PATH</code> <code>DEV</code> <code>EMAIL_HOURLY_CAP</code> <code>EMAIL_RECIPIENT_COOLDOWN_MS</code> <code>INQUIRY_RATE_LIMIT_MAX</code> <code>JWT_EXPIRY</code> <code>JWT_SECRET</code> <code>LOGIN_RATE_LIMIT_MAX</code> <code>NODE_ENV</code> <code>SITE_URL</code> <code>SMTP_FROM</code> <code>SMTP_HOST</code> <code>SMTP_PASS</code> <code>SMTP_PORT</code> <code>SMTP_TO</code> <code>SMTP_USER</code> <code>VITEST</code> </p>
   
   
 
@@ -490,7 +490,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <ol>
       <li>Execute `src.POST` (CC=28)</li><li>Execute `src.toggleDbDesignerWhatsapp` (CC=3)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.initDesignersTable` (CC=7)</li><li>Execute `src.getDbDesignerById` (CC=2)</li><li>Execute `src.mapRowToDesigner` (CC=17)</li><li>Execute `src.parseJsonArray` (CC=7)</li><li>Execute `src.formatWhatsappLink` (CC=5)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbDesigner` in `POST`; State mutation via `insertStmt.run` in `initDesignersTable`; State mutation via `pending.delete` in `run`; State mutation via `updateDbDesigner` in `POST`; State mutation via `updateMany` in `reorderDbDesigners`</p>
+    <p><strong>Expected result:</strong> State mutation via `createDbDesigner` in `POST`; State mutation via `insertStmt.run` in `initDesignersTable`; State mutation via `updateDbDesigner` in `POST`; State mutation via `updateMany` in `reorderDbDesigners`</p>
     
   </div>
   
@@ -532,9 +532,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/admin/destinations</code></p>
     <p><strong>Before you begin:</strong> Guard rule in createDbDestination: if (!data.country) throw new Error(&#39;Country is required&#39;);; Guard rule in createDbDestination: if (!data.name) throw new Error(&#39;Destination name is required&#39;);; Guard rule in createDbDestination: if (!data.region) throw new Error(&#39;State/Region is required&#39;);; Guard rule in createDbDestination: if (!slug) throw new Error(&#39;Destination slug is required&#39;);</p>
     <ol>
-      <li>Execute `src.POST` (CC=37)</li><li>Execute `src.createDbDestination` (CC=34)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.getDbDestinationBySlug` (CC=18)</li><li>Execute `src.parseJsonArray` (CC=7)</li>
+      <li>Execute `src.POST` (CC=37)</li><li>Execute `src.createDbDestination` (CC=34)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbDestinationBySlug` (CC=18)</li><li>Execute `src.parseJsonArray` (CC=7)</li><li>Execute `src.getDbDestinations` (CC=14)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbDestination` in `POST`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> State mutation via `createDbDestination` in `POST`</p>
     
   </div>
   
@@ -543,9 +543,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>PUT /api/admin/destinations</code></p>
     <p><strong>Before you begin:</strong> Guard rule in updateDbDestination: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);</p>
     <ol>
-      <li>Execute `src.PUT` (CC=42)</li><li>Execute `src.reorderDbDestinations` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbDestinationActive` (CC=7)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.updateDbDestination` (CC=31)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li>
+      <li>Execute `src.PUT` (CC=42)</li><li>Execute `src.reorderDbDestinations` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbDestinationActive` (CC=7)</li><li>Execute `src.updateDbDestination` (CC=31)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbDestinationBySlug` (CC=18)</li><li>Execute `src.parseJsonArray` (CC=7)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`; State mutation via `updateDbDestination` in `PUT`; State mutation via `updateStmt.run` in `reorderDbDestinations`</p>
+    <p><strong>Expected result:</strong> State mutation via `updateDbDestination` in `PUT`; State mutation via `updateStmt.run` in `reorderDbDestinations`</p>
     
   </div>
   
@@ -554,9 +554,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>DELETE /api/admin/destinations</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbDestination` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>
+      <li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbDestination` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbDestination` in `DELETE`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> State mutation via `deleteDbDestination` in `DELETE`</p>
     
   </div>
   
@@ -565,9 +565,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>PATCH /api/admin/destinations</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.PATCH` (CC=14)</li><li>Execute `src.toggleDbDestinationPrice` (CC=10)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.toggleDbDestinationActive` (CC=7)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>
+      <li>Execute `src.PATCH` (CC=14)</li><li>Execute `src.toggleDbDestinationPrice` (CC=10)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.toggleDbDestinationActive` (CC=7)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> Returns deterministic response to caller</p>
     
   </div>
   
@@ -609,9 +609,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/admin/reviews</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.POST` (CC=39)</li><li>Execute `src.sanitizeString` (CC=2)</li><li>Execute `src.sanitizeHtml` (CC=2)</li><li>Execute `src.createDbReview` (CC=23)</li><li>Execute `src.ensureReviewsSchema` (CC=6)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li>
+      <li>Execute `src.POST` (CC=39)</li><li>Execute `src.sanitizeString` (CC=2)</li><li>Execute `src.sanitizeHtml` (CC=2)</li><li>Execute `src.createDbReview` (CC=23)</li><li>Execute `src.ensureReviewsSchema` (CC=6)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDatabase` (CC=4)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbReview` in `POST`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> State mutation via `createDbReview` in `POST`</p>
     
   </div>
   
@@ -620,9 +620,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>PUT /api/admin/reviews</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.PUT` (CC=53)</li><li>Execute `src.updateDbReview` (CC=26)</li><li>Execute `src.ensureReviewsSchema` (CC=6)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDbReviewById` (CC=10)</li><li>Execute `src.ensureDefaultReviews` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li>
+      <li>Execute `src.PUT` (CC=53)</li><li>Execute `src.updateDbReview` (CC=26)</li><li>Execute `src.ensureReviewsSchema` (CC=6)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDbReviewById` (CC=10)</li><li>Execute `src.ensureDefaultReviews` (CC=4)</li><li>Execute `src.toggleDbReviewStatus` (CC=4)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `insertMany` in `ensureDefaultReviews`; State mutation via `insertStmt.run` in `ensureDefaultReviews`; State mutation via `pending.delete` in `run`; State mutation via `updateDbReview` in `PUT`</p>
+    <p><strong>Expected result:</strong> State mutation via `insertMany` in `ensureDefaultReviews`; State mutation via `insertStmt.run` in `ensureDefaultReviews`; State mutation via `updateDbReview` in `PUT`</p>
     
   </div>
   
@@ -631,9 +631,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>DELETE /api/admin/reviews</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.DELETE` (CC=8)</li><li>Execute `src.deleteDbReview` (CC=3)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>
+      <li>Execute `src.DELETE` (CC=8)</li><li>Execute `src.deleteDbReview` (CC=3)</li><li>Execute `src.getDatabase` (CC=4)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbReview` in `DELETE`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> State mutation via `deleteDbReview` in `DELETE`</p>
     
   </div>
   
@@ -741,9 +741,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/admin/themes</code></p>
     <p><strong>Before you begin:</strong> Guard rule in createDbTheme: if (!data.name) throw new Error(&#39;Theme name is required&#39;);; Guard rule in createDbTheme: if (!slug) throw new Error(&#39;Theme slug is required&#39;);</p>
     <ol>
-      <li>Execute `src.POST` (CC=13)</li><li>Execute `src.createDbTheme` (CC=14)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.getDbThemeBySlug` (CC=2)</li><li>Execute `src.getDbThemes` (CC=6)</li><li>Execute `src.getDbDestinations` (CC=14)</li>
+      <li>Execute `src.POST` (CC=13)</li><li>Execute `src.createDbTheme` (CC=14)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.getDbThemeBySlug` (CC=2)</li><li>Execute `src.getDbThemes` (CC=6)</li><li>Execute `src.getDbDestinations` (CC=14)</li><li>Execute `src.ensureDestinationPriceColumn` (CC=4)</li><li>Execute `src.getDbTours` (CC=14)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbTheme` in `POST`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`</p>
+    <p><strong>Expected result:</strong> State mutation via `createDbTheme` in `POST`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`</p>
     
   </div>
   
@@ -752,9 +752,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>PUT /api/admin/themes</code></p>
     <p><strong>Before you begin:</strong> Guard rule in updateDbTheme: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);</p>
     <ol>
-      <li>Execute `src.PUT` (CC=18)</li><li>Execute `src.reorderDbThemes` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbThemeActive` (CC=7)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.updateDbTheme` (CC=10)</li><li>Execute `src.getDbThemeBySlug` (CC=2)</li>
+      <li>Execute `src.PUT` (CC=18)</li><li>Execute `src.reorderDbThemes` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbThemeActive` (CC=7)</li><li>Execute `src.updateDbTheme` (CC=10)</li><li>Execute `src.getDbThemeBySlug` (CC=2)</li><li>Execute `src.getDbThemes` (CC=6)</li><li>Execute `src.getDbDestinations` (CC=14)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`; State mutation via `updateDbTheme` in `PUT`; State mutation via `updateStmt.run` in `reorderDbThemes`</p>
+    <p><strong>Expected result:</strong> State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`; State mutation via `updateDbTheme` in `PUT`; State mutation via `updateStmt.run` in `reorderDbThemes`</p>
     
   </div>
   
@@ -763,9 +763,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>DELETE /api/admin/themes</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbTheme` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>
+      <li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbTheme` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbTheme` in `DELETE`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> State mutation via `deleteDbTheme` in `DELETE`</p>
     
   </div>
   
@@ -785,9 +785,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/admin/tours</code></p>
     <p><strong>Before you begin:</strong> Guard rule in createDbTour: if (!data.title) throw new Error(&#39;Tour title is required&#39;);; Guard rule in createDbTour: if (!slug) throw new Error(&#39;Tour slug is required&#39;);</p>
     <ol>
-      <li>Execute `src.POST` (CC=39)</li><li>Execute `src.parseItineraryDays` (CC=2)</li><li>Execute `src.createDbTour` (CC=37)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.saveDbTourItinerary` (CC=1)</li>
+      <li>Execute `src.POST` (CC=39)</li><li>Execute `src.parseItineraryDays` (CC=2)</li><li>Execute `src.createDbTour` (CC=37)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.saveDbTourItinerary` (CC=1)</li><li>Execute `src.getDbTourById` (CC=12)</li><li>Execute `src.parseJsonArray` (CC=7)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbTour` in `POST`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `createDbTour`</p>
+    <p><strong>Expected result:</strong> State mutation via `createDbTour` in `POST`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `saveDbTourItinerary` in `createDbTour`</p>
     
   </div>
   
@@ -796,9 +796,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>PUT /api/admin/tours</code></p>
     <p><strong>Before you begin:</strong> Guard rule in updateDbTour: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);</p>
     <ol>
-      <li>Execute `src.PUT` (CC=43)</li><li>Execute `src.reorderDbTours` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbTourActive` (CC=7)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.updateDbTour` (CC=37)</li><li>Execute `src.ensureTourColumns` (CC=4)</li>
+      <li>Execute `src.PUT` (CC=43)</li><li>Execute `src.reorderDbTours` (CC=1)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.toggleDbTourActive` (CC=7)</li><li>Execute `src.updateDbTour` (CC=37)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.saveDbTourItinerary` (CC=1)</li><li>Execute `src.getDbTourById` (CC=12)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `updateDbTour`; State mutation via `updateDbTour` in `PUT`; State mutation via `updateStmt.run` in `reorderDbTours`</p>
+    <p><strong>Expected result:</strong> State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `saveDbTourItinerary` in `updateDbTour`; State mutation via `updateDbTour` in `PUT`; State mutation via `updateStmt.run` in `reorderDbTours`</p>
     
   </div>
   
@@ -807,9 +807,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>DELETE /api/admin/tours</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbTour` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li>
+      <li>Execute `src.DELETE` (CC=11)</li><li>Execute `src.deleteDbTour` (CC=2)</li><li>Execute `src.getDatabase` (CC=4)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbTour` in `DELETE`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> State mutation via `deleteDbTour` in `DELETE`</p>
     
   </div>
   
@@ -818,9 +818,9 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>PATCH /api/admin/tours</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.PATCH` (CC=14)</li><li>Execute `src.toggleDbTourPrice` (CC=9)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `scripts.run` (CC=9)</li><li>Execute `scripts.send` (CC=2)</li><li>Execute `src.toggleDbTourActive` (CC=7)</li>
+      <li>Execute `src.PATCH` (CC=14)</li><li>Execute `src.toggleDbTourPrice` (CC=9)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.ensureTourColumns` (CC=4)</li><li>Execute `src.toggleDbTourActive` (CC=7)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> Returns deterministic response to caller</p>
     
   </div>
   
@@ -935,29 +935,18 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-079: Create / Submit Auth Verify Totp</h3>
-    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/auth/verify-totp</code></p>
-    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
-    <ol>
-      <li>Execute `src.POST` (CC=21)</li><li>Execute `src.verifyPreAuthJWT` (CC=3)</li><li>Execute `src.getJWTSecret` (CC=10)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.isPasswordExpired` (CC=3)</li><li>Execute `src.getClientIp` (CC=7)</li><li>Execute `src.checkRateLimit` (CC=9)</li><li>Execute `src.verifyTOTP` (CC=2)</li>
-    </ol>
-    <p><strong>Expected result:</strong> State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `cookies.delete` in `POST`</p>
-    
-  </div>
-  
-  <div class="card">
-    <h3>UC-080: Create / Submit Strangers Camp Inquire</h3>
+    <h3>UC-079: Create / Submit Strangers Camp Inquire</h3>
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/strangers-camp/inquire</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
-      <li>Execute `src.POST` (CC=21)</li><li>Execute `src.getClientIp` (CC=7)</li><li>Execute `src.checkRateLimit` (CC=9)</li><li>Execute `src.createStrangersCampInquiry` (CC=7)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.initStrangersCampTables` (CC=2)</li><li>Execute `src.ensureInquiryRetentionSchema` (CC=1)</li><li>Execute `scripts.run` (CC=9)</li>
+      <li>Execute `src.POST` (CC=21)</li><li>Execute `src.getClientIp` (CC=7)</li><li>Execute `src.checkRateLimit` (CC=9)</li><li>Execute `src.createStrangersCampInquiry` (CC=7)</li><li>Execute `src.getDatabase` (CC=4)</li><li>Execute `src.initStrangersCampTables` (CC=2)</li><li>Execute `src.ensureInquiryRetentionSchema` (CC=1)</li><li>Execute `src.sendInquiryEmails` (CC=11)</li>
     </ol>
-    <p><strong>Expected result:</strong> Domain event published via `sendInquiryEmails` in `POST`; Domain event published via `send` in `run`; Domain event published via `transporter.sendMail` in `sendInquiryEmails`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `createStrangersCampInquiry` in `POST`; State mutation via `createTransporter` in `sendInquiryEmails`; State mutation via `nodemailer.createTransport` in `createTransporter`; State mutation via `pending.delete` in `run`</p>
+    <p><strong>Expected result:</strong> Domain event published via `sendInquiryEmails` in `POST`; Domain event published via `transporter.sendMail` in `sendInquiryEmails`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `createStrangersCampInquiry` in `POST`; State mutation via `createTransporter` in `sendInquiryEmails`; State mutation via `nodemailer.createTransport` in `createTransporter`</p>
     
   </div>
   
   <div class="card">
-    <h3>UC-081: Create / Submit Submit Form</h3>
+    <h3>UC-080: Create / Submit Submit Form</h3>
     <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/submit-form</code></p>
     <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
     <ol>
@@ -968,7 +957,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-082: UI Workflow: Contact</h3>
+    <h3>UC-081: UI Workflow: Contact</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `contact.astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -979,7 +968,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-083: UI Workflow: [slug]</h3>
+    <h3>UC-082: UI Workflow: [slug]</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `[slug].astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -990,7 +979,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-084: UI Workflow: Health</h3>
+    <h3>UC-083: UI Workflow: Health</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `health.ts`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1001,7 +990,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-085: UI Workflow: [...path]</h3>
+    <h3>UC-084: UI Workflow: [...path]</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `[...path].ts`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1015,7 +1004,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-086: UI Workflow: Index</h3>
+    <h3>UC-085: UI Workflow: Index</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `index.astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1026,7 +1015,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-087: UI Workflow: Privacy Policy</h3>
+    <h3>UC-086: UI Workflow: Privacy Policy</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `privacy-policy.astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1037,7 +1026,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-088: UI Workflow: Responsible Travel</h3>
+    <h3>UC-087: UI Workflow: Responsible Travel</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `responsible-travel.astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1048,7 +1037,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-089: UI Workflow: [slug]</h3>
+    <h3>UC-088: UI Workflow: [slug]</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `[slug].astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1062,7 +1051,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-090: UI Workflow: Index</h3>
+    <h3>UC-089: UI Workflow: Index</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `index.astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1073,7 +1062,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-091: UI Workflow: [slug]</h3>
+    <h3>UC-090: UI Workflow: [slug]</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `[slug].astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1084,7 +1073,7 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   </div>
   
   <div class="card">
-    <h3>UC-092: UI Workflow: Index</h3>
+    <h3>UC-091: UI Workflow: Index</h3>
     <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `index.astro`</code></p>
     <p><strong>Before you begin:</strong> User session active in Web Portal</p>
     <ol>
@@ -1112,59 +1101,47 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   <table>
     <tr><th>Rule ID</th><th>Rule Description</th><th>Message / Outcome</th><th>Module</th></tr>
     
-    <tr><td><code>BR-001</code></td><td>Reject request when loginData.redirect !== &#39;/admin/force-password-reset?first_login=1&#39; — Error: &#34;Expected redirect to /admin/force-password-reset?first_login=1&#34;.</td><td><code>Expected redirect to /admin/force-password-reset?first_login=1</code></td><td><code>scripts</code></td></tr>
+    <tr><td><code>BR-001</code></td><td>Reject request when secret.includes(&#39;route26_default_secure_jwt_secret&#39;) — Error: &#34;SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.&#34;.</td><td><code>SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-002</code></td><td>Reject request when dashRes.status !== 302 || !dashRes.headers.get(&#39;location&#39;)?.includes(&#39;/admin/force-password-reset&#39;) — Error: &#34;Middleware failed to intercept unreset user navigating to dashboard&#34;.</td><td><code>Middleware failed to intercept unreset user navigating to dashboard</code></td><td><code>scripts</code></td></tr>
+    <tr><td><code>BR-002</code></td><td>Reject request when code.trim().toUpperCase() === &#39;INR&#39; — Error: &#34;Cannot delete base currency&#34;.</td><td><code>Cannot delete base currency</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-003</code></td><td>Reject request when !changeData.requires_2fa_setup || changeData.next_url !== &#39;/admin/setup-2fa?mandatory=1&#39; — Error: &#34;Expected change password to require 2FA next&#34;.</td><td><code>Expected change password to require 2FA next</code></td><td><code>scripts</code></td></tr>
+    <tr><td><code>BR-003</code></td><td>Reject request when existing?.is_base — Error: &#34;Cannot delete base currency&#34;.</td><td><code>Cannot delete base currency</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-004</code></td><td>Reject request when badChangeRes.status !== 400 || !badChangeData.error — Error: &#34;Self password change should reject incorrect current password&#34;.</td><td><code>Self password change should reject incorrect current password</code></td><td><code>scripts</code></td></tr>
+    <tr><td><code>BR-004</code></td><td>Reject request when !name — Error: &#34;Designer Name is required.&#34;.</td><td><code>Designer Name is required.</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-005</code></td><td>Reject request when sadUsersRes.status !== 302 || !sadUsersRes.headers.get(&#39;location&#39;)?.includes(&#39;forbidden=1&#39;) — Error: &#34;Site Admin should be redirected from /admin/users&#34;.</td><td><code>Site Admin should be redirected from /admin/users</code></td><td><code>scripts</code></td></tr>
+    <tr><td><code>BR-005</code></td><td>Reject request when !inserted — Error: &#34;Failed to retrieve newly created designer.&#34;.</td><td><code>Failed to retrieve newly created designer.</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-006</code></td><td>Reject request when smContentRes.status !== 302 || !smContentRes.headers.get(&#39;location&#39;)?.includes(&#39;forbidden=1&#39;) — Error: &#34;Site Manager should be redirected from /admin/content&#34;.</td><td><code>Site Manager should be redirected from /admin/content</code></td><td><code>scripts</code></td></tr>
+    <tr><td><code>BR-006</code></td><td>Reject request when !name — Error: &#34;Designer Name cannot be empty.&#34;.</td><td><code>Designer Name cannot be empty.</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-007</code></td><td>Reject request when secret.includes(&#39;route26_default_secure_jwt_secret&#39;) — Error: &#34;SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.&#34;.</td><td><code>SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-007</code></td><td>Reject request when !updated — Error: &#34;Failed to retrieve updated designer.&#34;.</td><td><code>Failed to retrieve updated designer.</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-008</code></td><td>Reject request when code.trim().toUpperCase() === &#39;INR&#39; — Error: &#34;Cannot delete base currency&#34;.</td><td><code>Cannot delete base currency</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-008</code></td><td>Reject request when !sessionCookie — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-009</code></td><td>Reject request when existing?.is_base — Error: &#34;Cannot delete base currency&#34;.</td><td><code>Cannot delete base currency</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-009</code></td><td>Reject request when !payload — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-010</code></td><td>Reject request when !name — Error: &#34;Designer Name is required.&#34;.</td><td><code>Designer Name is required.</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-010</code></td><td>Reject request when pathname === &#39;/admin/force-password-reset&#39; — Error: &#34;/admin/dashboard&#34;.</td><td><code>/admin/dashboard</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-011</code></td><td>Reject request when !inserted — Error: &#34;Failed to retrieve newly created designer.&#34;.</td><td><code>Failed to retrieve newly created designer.</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-011</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-012</code></td><td>Reject request when !name — Error: &#34;Designer Name cannot be empty.&#34;.</td><td><code>Designer Name cannot be empty.</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-012</code></td><td>Reject request when adminRole !== &#39;super_admin&#39; — Error: &#34;/admin/dashboard?forbidden=1&#34;.</td><td><code>/admin/dashboard?forbidden=1</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-013</code></td><td>Reject request when !updated — Error: &#34;Failed to retrieve updated designer.&#34;.</td><td><code>Failed to retrieve updated designer.</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-013</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
     <tr><td><code>BR-014</code></td><td>Reject request when !sessionCookie — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-015</code></td><td>Reject request when !payload — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-015</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-016</code></td><td>Reject request when pathname === &#39;/admin/force-password-reset&#39; — Error: &#34;/admin/dashboard&#34;.</td><td><code>/admin/dashboard</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-016</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
     <tr><td><code>BR-017</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-018</code></td><td>Reject request when adminRole !== &#39;super_admin&#39; — Error: &#34;/admin/dashboard?forbidden=1&#34;.</td><td><code>/admin/dashboard?forbidden=1</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-018</code></td><td>Reject request when effectiveRole !== &#39;super_admin&#39; — Error: &#34;/admin/dashboard?forbidden=1&#34;.</td><td><code>/admin/dashboard?forbidden=1</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-019</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-019</code></td><td>Reject request when !preAuthCookie — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-020</code></td><td>Reject request when !sessionCookie — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-020</code></td><td>Reject request when !imagePath — Error: &#34;Image not found&#34;.</td><td><code>Image not found</code></td><td><code>src</code></td></tr>
     
-    <tr><td><code>BR-021</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
-    
-    <tr><td><code>BR-022</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
-    
-    <tr><td><code>BR-023</code></td><td>Reject request when !admin — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
-    
-    <tr><td><code>BR-024</code></td><td>Reject request when effectiveRole !== &#39;super_admin&#39; — Error: &#34;/admin/dashboard?forbidden=1&#34;.</td><td><code>/admin/dashboard?forbidden=1</code></td><td><code>src</code></td></tr>
-    
-    <tr><td><code>BR-025</code></td><td>Reject request when !preAuthCookie — Error: &#34;/admin/login&#34;.</td><td><code>/admin/login</code></td><td><code>src</code></td></tr>
-    
-    <tr><td><code>BR-026</code></td><td>Reject request when !imagePath — Error: &#34;Image not found&#34;.</td><td><code>Image not found</code></td><td><code>src</code></td></tr>
-    
-    <tr><td><code>BR-027</code></td><td>Reject request when !camp — Error: &#34;/strangers-camp&#34;.</td><td><code>/strangers-camp</code></td><td><code>src</code></td></tr>
+    <tr><td><code>BR-021</code></td><td>Reject request when !camp — Error: &#34;/strangers-camp&#34;.</td><td><code>/strangers-camp</code></td><td><code>src</code></td></tr>
     
   </table>
   
@@ -1173,27 +1150,27 @@ td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
   
   <div class="card">
     <strong>Q: Why might startup or external integrations fail?</strong>
-    <p>A: Verify all required environment variables are configured: ADMIN_EMAIL, ADMIN_PASSWORD, ARTIFACT_DIR, DATABASE_PATH, DEV, EMAIL_HOURLY_CAP, EMAIL_RECIPIENT_COOLDOWN_MS, INQUIRY_RATE_LIMIT_MAX, JWT_EXPIRY, JWT_SECRET.</p>
+    <p>A: Verify all required environment variables are configured: ADMIN_EMAIL, ADMIN_PASSWORD, DATABASE_PATH, DEV, EMAIL_HOURLY_CAP, EMAIL_RECIPIENT_COOLDOWN_MS, INQUIRY_RATE_LIMIT_MAX, JWT_EXPIRY, JWT_SECRET, LOGIN_RATE_LIMIT_MAX.</p>
   </div>
   
   <div class="card">
-    <strong>Q: Why did I receive &#39;Expected redirect to /admin/force-password-reset?first_login=1&#39;?</strong>
-    <p>A: This is enforced by business rule BR-001: Reject request when loginData.redirect !== &#39;/admin/force-password-reset?first_login=1&#39; — Error: &#34;Expected redirect to /admin/force-password-reset?first_login=1&#34;.</p>
+    <strong>Q: Why did I receive &#39;SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.&#39;?</strong>
+    <p>A: This is enforced by business rule BR-001: Reject request when secret.includes(&#39;route26_default_secure_jwt_secret&#39;) — Error: &#34;SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.&#34;.</p>
   </div>
   
   <div class="card">
-    <strong>Q: Why did I receive &#39;Middleware failed to intercept unreset user navigating to dashboard&#39;?</strong>
-    <p>A: This is enforced by business rule BR-002: Reject request when dashRes.status !== 302 || !dashRes.headers.get(&#39;location&#39;)?.includes(&#39;/admin/force-password-reset&#39;) — Error: &#34;Middleware failed to intercept unreset user navigating to dashboard&#34;.</p>
+    <strong>Q: Why did I receive &#39;Cannot delete base currency&#39;?</strong>
+    <p>A: This is enforced by business rule BR-002: Reject request when code.trim().toUpperCase() === &#39;INR&#39; — Error: &#34;Cannot delete base currency&#34;.</p>
   </div>
   
   <div class="card">
-    <strong>Q: Why did I receive &#39;Expected change password to require 2FA next&#39;?</strong>
-    <p>A: This is enforced by business rule BR-003: Reject request when !changeData.requires_2fa_setup || changeData.next_url !== &#39;/admin/setup-2fa?mandatory=1&#39; — Error: &#34;Expected change password to require 2FA next&#34;.</p>
+    <strong>Q: Why did I receive &#39;Cannot delete base currency&#39;?</strong>
+    <p>A: This is enforced by business rule BR-003: Reject request when existing?.is_base — Error: &#34;Cannot delete base currency&#34;.</p>
   </div>
   
   <div class="card">
-    <strong>Q: Why did I receive &#39;Self password change should reject incorrect current password&#39;?</strong>
-    <p>A: This is enforced by business rule BR-004: Reject request when badChangeRes.status !== 400 || !badChangeData.error — Error: &#34;Self password change should reject incorrect current password&#34;.</p>
+    <strong>Q: Why did I receive &#39;Designer Name is required.&#39;?</strong>
+    <p>A: This is enforced by business rule BR-004: Reject request when !name — Error: &#34;Designer Name is required.&#34;.</p>
   </div>
   
 </div>

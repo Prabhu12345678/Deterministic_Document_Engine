@@ -7,7 +7,7 @@
 ## Module: `root`
 - **Languages:** docker_compose, dockerfile, env, javascript, json, python
 - **Frameworks:** Astro, Config (ENV), Config (JSON), Docker, Docker Compose
-- **Confidence Score:** **90.84%**
+- **Confidence Score:** **94.53%**
 
 ### Module Architectural Narrative & Runtime
 Module `root` comprises 8 source/configuration file(s) written in docker_compose, dockerfile, env, javascript, json, python using Astro, Config (ENV), Config (JSON), Docker, Docker Compose. It implements 1 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `7c350e30310f6e0f25d3fa15078a28ca50ea1e505176d2c72ead511a715307bf`.
@@ -32,7 +32,7 @@ Module `root` comprises 8 source/configuration file(s) written in docker_compose
 | `tsconfig.json` | json | 14 | 1 |
 
 ### Detailed Business Use Cases
-#### UC-093: Container Runtime: Root
+#### UC-092: Container Runtime: Root
 - **Trigger:** `Docker ENTRYPOINT/CMD `["/sbin/tini", "--"]`` (`Dockerfile`)
 - **Actors:** Container Orchestrator / Runtime
 - **Pre-Conditions:** Base image `node:22-alpine` built and healthy
@@ -636,7 +636,7 @@ include = src, scripts, tests
 ## Module: `schema`
 - **Languages:** sql
 - **Frameworks:** Standard
-- **Confidence Score:** **90.9%**
+- **Confidence Score:** **94.12%**
 
 ### Module Architectural Narrative & Runtime
 Module `schema` comprises 1 source/configuration file(s) written in sql using standard libraries. It implements 0 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `04a58082682d0672a84537ea618ce1244a2a5963f2d765c236036aa686920fef`.
@@ -804,10 +804,10 @@ classDiagram
 ## Module: `scripts`
 - **Languages:** bash, javascript
 - **Frameworks:** Astro, Auth/Security (JWT/OTP/SMTP), React/Next.js, SQLite (better-sqlite3)
-- **Confidence Score:** **65.75%**
+- **Confidence Score:** **63.77%**
 
 ### Module Architectural Narrative & Runtime
-Module `scripts` comprises 35 source/configuration file(s) written in bash, javascript using Astro, Auth/Security (JWT/OTP/SMTP), React/Next.js, SQLite (better-sqlite3). It implements 0 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `3173f88103979f3dd53379a3b8c136cf4405eeb3de64ce88dcc9abdb68b106a2`.
+Module `scripts` comprises 18 source/configuration file(s) written in bash, javascript using Astro, Auth/Security (JWT/OTP/SMTP), React/Next.js, SQLite (better-sqlite3). It implements 0 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `ea5eeca97bdfdde4561d7b66497905018e20d2aa8d6be41bc6c67e2a69b38b09`.
 
 - **Dependencies:** No external package manifest dependencies declared.
 
@@ -815,15 +815,6 @@ Module `scripts` comprises 35 source/configuration file(s) written in bash, java
 ### File Inventory
 | File | Language | LOC | Max CC |
 | :--- | :--- | :---: | :---: |
-| `scripts/capture-about-us.mjs` | javascript | 179 | 4 |
-| `scripts/capture-camps.mjs` | javascript | 174 | 4 |
-| `scripts/capture-contact-floating.mjs` | javascript | 107 | 4 |
-| `scripts/capture-currencies.mjs` | javascript | 198 | 4 |
-| `scripts/capture-custom-trip-designer.mjs` | javascript | 122 | 4 |
-| `scripts/capture-designers.mjs` | javascript | 162 | 4 |
-| `scripts/capture-destinations-configure.mjs` | javascript | 165 | 4 |
-| `scripts/capture-tours-photos.mjs` | javascript | 158 | 4 |
-| `scripts/capture-verification.mjs` | javascript | 108 | 4 |
 | `scripts/convert-manual-to-pdf.js` | javascript | 86 | 2 |
 | `scripts/db-sync.sh` | bash | 361 | 1 |
 | `scripts/generate-admin-360-pdf.js` | javascript | 162 | 3 |
@@ -842,14 +833,6 @@ Module `scripts` comprises 35 source/configuration file(s) written in bash, java
 | `scripts/run-retention-maintenance.js` | javascript | 27 | 1 |
 | `scripts/seed.js` | javascript | 3607 | 2 |
 | `scripts/sync-prod-data.js` | javascript | 169 | 10 |
-| `scripts/verify-2fa-fix.mjs` | javascript | 176 | 4 |
-| `scripts/verify-about-toggles.mjs` | javascript | 186 | 4 |
-| `scripts/verify-currency-dropdown.mjs` | javascript | 118 | 4 |
-| `scripts/verify-designer-upload-fix.mjs` | javascript | 256 | 4 |
-| `scripts/verify-password-expiry-2fa.mjs` | javascript | 247 | 17 |
-| `scripts/verify-phase5.mjs` | javascript | 167 | 9 |
-| `scripts/verify-rbac-redesign.mjs` | javascript | 281 | 19 |
-| `scripts/verify-sticky-form.mjs` | javascript | 126 | 4 |
 
 
 ### SQL & Data Layer Table Lineage
@@ -907,1143 +890,6 @@ Module `scripts` comprises 35 source/configuration file(s) written in bash, java
 | `strangers_camp_inquiries` | `SELECT` | `scripts/retention-core.mjs` | 295 |
 
 ### End-to-End Source Code & Snippet Walkthroughs
-#### File: `scripts/capture-about-us.mjs` (javascript)
-`scripts/capture-about-us.mjs` is a 179-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 13 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync, copyFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 42–42, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 42–42, CC=1) taking `none`.
-
-```javascript
-  42 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 49–49, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 49–49, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  49 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 62–70, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 62–70, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  62 | ws.onmessage = (event) => {
-  63 |   const msg = JSON.parse(event.data);
-  64 |   if (msg.id && pendingPromises.has(msg.id)) {
-  65 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  66 |     pendingPromises.delete(msg.id);
-  67 |     if (msg.error) reject(msg.error);
-  68 |     else resolve(msg.result);
-  69 |   }
-  70 | };
-```
-##### Function/Method: `scripts.send` (Lines 72–78, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 72–78, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  72 | function send(method, params = {}) {
-  73 |   const id = messageId++;
-  74 |   return new Promise((resolve, reject) => {
-  75 |     pendingPromises.set(id, { resolve, reject });
-  76 |     ws.send(JSON.stringify({ id, method, params }));
-  77 |   });
-  78 | }
-```
-##### Function/Method: `scripts.anon_74` (Lines 74–77, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 74** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_74` (lines 74–77, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  74 |   return new Promise((resolve, reject) => {
-  75 |     pendingPromises.set(id, { resolve, reject });
-  76 |     ws.send(JSON.stringify({ id, method, params }));
-  77 |   });
-```
-##### Function/Method: `scripts.r` (Lines 80–80, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 80–80, CC=1) taking `none`.
-
-```javascript
-  80 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.capture` (Lines 95–128, CC=4)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture** by orchestrating `Buffer.from`, `console.log`, `copyFileSync`, `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture` (lines 95–128, CC=4) taking `filename, width, height`.
-- **Control Flow & Calls:** Branches on 1 condition(s): `if (scrollSelector) {`. Invokes: `Buffer.from`, `console.log`, `copyFileSync`, `send`, `setTimeout`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  95 | async function capture(filename, width, height, scrollSelector = null, waitMs = 1200) {
-  96 |   await send('Emulation.setDeviceMetricsOverride', {
-  97 |     width,
-  98 |     height,
-  99 |     deviceScaleFactor: 2,
- 100 |     mobile: width < 768
- 101 |   });
- 102 |   await new Promise(r => setTimeout(r, 400));
- 103 | 
- 104 |   if (scrollSelector) {
- 105 |     const res = await send('Runtime.evaluate', {
- 106 |       expression: `(() => {
- 107 |         const el = document.querySelector('${scrollSelector}');
- 108 |         if (el) {
- 109 |           const rect = el.getBoundingClientRect();
- 110 |           const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
- 111 |           window.scrollTo({ top: rect.top + scrollTop - 20, behavior: 'instant' });
- 112 |           return { found: true, top: rect.top + scrollTop };
- 113 |         }
- 114 |         return { found: false };
- 115 |       })()`
- 116 |     });
- 117 |     console.log('Scroll to', scrollSelector, res?.result?.value);
- 118 |   }
- 119 |   await new Promise(r => setTimeout(r, waitMs));
- 120 | 
- 121 |   const screenshot = await send('Page.captureScreenshot', { format: 'png' });
- 122 |   const buffer = Buffer.from(screenshot.data, 'base64');
- 123 |   
- 124 |   const localPath = `./${filename}`;
- 125 |   writeFileSync(localPath, buffer);
- 126 |   copyFileSync(localPath, `${artifactDir}/${filename}`);
- 127 |   console.log(`Saved screenshot: ${filename} (${width}x${height})`);
- 128 | }
-```
-##### Function/Method: `scripts.r` (Lines 102–102, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 102–102, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 102 |   await new Promise(r => setTimeout(r, 400));
-```
-##### Function/Method: `scripts.r` (Lines 119–119, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 119–119, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 119 |   await new Promise(r => setTimeout(r, waitMs));
-```
-##### Function/Method: `scripts.r` (Lines 133–133, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 133–133, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 133 |   await new Promise(r => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.r` (Lines 149–149, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 149–149, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 149 |   await new Promise(r => setTimeout(r, 2500));
-```
-##### Function/Method: `scripts.r` (Lines 157–157, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 157–157, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 157 |   await new Promise(r => setTimeout(r, 1200));
-```
-##### Function/Method: `scripts.r` (Lines 169–169, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 169–169, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 169 |   await new Promise(r => setTimeout(r, 1200));
-```
-
-#### File: `scripts/capture-camps.mjs` (javascript)
-`scripts/capture-camps.mjs` is a 174-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 12 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 41–41, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 41–41, CC=1) taking `none`.
-
-```javascript
-  41 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 51–51, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 51–51, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  51 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 65–73, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 65–73, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  65 | ws.onmessage = (event) => {
-  66 |   const msg = JSON.parse(event.data);
-  67 |   if (msg.id && pendingPromises.has(msg.id)) {
-  68 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  69 |     pendingPromises.delete(msg.id);
-  70 |     if (msg.error) reject(msg.error);
-  71 |     else resolve(msg.result);
-  72 |   }
-  73 | };
-```
-##### Function/Method: `scripts.send` (Lines 75–81, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 75–81, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  75 | function send(method, params = {}) {
-  76 |   const id = messageId++;
-  77 |   return new Promise((resolve, reject) => {
-  78 |     pendingPromises.set(id, { resolve, reject });
-  79 |     ws.send(JSON.stringify({ id, method, params }));
-  80 |   });
-  81 | }
-```
-##### Function/Method: `scripts.anon_77` (Lines 77–80, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 77** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_77` (lines 77–80, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  77 |   return new Promise((resolve, reject) => {
-  78 |     pendingPromises.set(id, { resolve, reject });
-  79 |     ws.send(JSON.stringify({ id, method, params }));
-  80 |   });
-```
-##### Function/Method: `scripts.r` (Lines 83–83, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 83–83, CC=1) taking `none`.
-
-```javascript
-  83 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.capture` (Lines 101–114, CC=3)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture** by orchestrating `Buffer.from`, `actions`, `console.log`, `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture` (lines 101–114, CC=3) taking `url, outPath`.
-- **Control Flow & Calls:** Branches on 1 condition(s): `if (actions) {`. Invokes: `Buffer.from`, `actions`, `console.log`, `send`, `setTimeout`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
- 101 | async function capture(url, outPath, actions = null) {
- 102 |   console.log(`Navigating to ${url}...`);
- 103 |   await send('Page.navigate', { url });
- 104 |   await new Promise(r => setTimeout(r, 1200));
- 105 | 
- 106 |   if (actions) {
- 107 |     await actions();
- 108 |     await new Promise(r => setTimeout(r, 400));
- 109 |   }
- 110 | 
- 111 |   const { data } = await send('Page.captureScreenshot', { format: 'png' });
- 112 |   writeFileSync(outPath, Buffer.from(data, 'base64'));
- 113 |   console.log(`Saved screenshot to ${outPath}`);
- 114 | }
-```
-##### Function/Method: `scripts.r` (Lines 104–104, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 104–104, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 104 |   await new Promise(r => setTimeout(r, 1200));
-```
-##### Function/Method: `scripts.r` (Lines 108–108, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 108–108, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 108 |     await new Promise(r => setTimeout(r, 400));
-```
-##### Function/Method: `scripts.capture_cb_135` (Lines 135–139, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture Cb 135** by orchestrating `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture_cb_135` (lines 135–139, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `send`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
- 135 |     async () => {
- 136 |       await send('Runtime.evaluate', {
- 137 |         expression: `document.querySelector('[data-tab="tab-highlights"]').click()`
- 138 |       });
- 139 |     }
-```
-##### Function/Method: `scripts.capture_cb_146` (Lines 146–150, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture Cb 146** by orchestrating `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture_cb_146` (lines 146–150, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `send`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
- 146 |     async () => {
- 147 |       await send('Runtime.evaluate', {
- 148 |         expression: `document.querySelector('[data-tab="tab-itinerary"]').click()`
- 149 |       });
- 150 |     }
-```
-##### Function/Method: `scripts.capture_cb_157` (Lines 157–161, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture Cb 157** by orchestrating `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture_cb_157` (lines 157–161, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `send`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
- 157 |     async () => {
- 158 |       await send('Runtime.evaluate', {
- 159 |         expression: `document.querySelector('[data-tab="tab-inclusions"]').click()`
- 160 |       });
- 161 |     }
-```
-
-#### File: `scripts/capture-contact-floating.mjs` (javascript)
-`scripts/capture-contact-floating.mjs` is a 107-line `javascript` file belonging to module `scripts`. It uses standard language runtime and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 11 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 20–20, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 20–20, CC=1) taking `none`.
-
-```javascript
-  20 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 27–27, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 27–27, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  27 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 40–48, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 40–48, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  40 | ws.onmessage = (event) => {
-  41 |   const msg = JSON.parse(event.data);
-  42 |   if (msg.id && pendingPromises.has(msg.id)) {
-  43 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  44 |     pendingPromises.delete(msg.id);
-  45 |     if (msg.error) reject(msg.error);
-  46 |     else resolve(msg.result);
-  47 |   }
-  48 | };
-```
-##### Function/Method: `scripts.send` (Lines 50–56, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 50–56, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  50 | function send(method, params = {}) {
-  51 |   const id = messageId++;
-  52 |   return new Promise((resolve, reject) => {
-  53 |     pendingPromises.set(id, { resolve, reject });
-  54 |     ws.send(JSON.stringify({ id, method, params }));
-  55 |   });
-  56 | }
-```
-##### Function/Method: `scripts.anon_52` (Lines 52–55, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 52** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_52` (lines 52–55, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  52 |   return new Promise((resolve, reject) => {
-  53 |     pendingPromises.set(id, { resolve, reject });
-  54 |     ws.send(JSON.stringify({ id, method, params }));
-  55 |   });
-```
-##### Function/Method: `scripts.r` (Lines 58–58, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 58–58, CC=1) taking `none`.
-
-```javascript
-  58 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.evalCode` (Lines 64–66, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Eval Code** by orchestrating `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `evalCode` (lines 64–66, CC=1) taking `expression`.
-- **Control Flow & Calls:** Invokes: `send`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  64 | async function evalCode(expression) {
-  65 |   return await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-  66 | }
-```
-##### Function/Method: `scripts.capture` (Lines 68–72, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture** by orchestrating `Buffer.from`, `console.log`, `send`, `writeFileSync`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture` (lines 68–72, CC=1) taking `outPath`.
-- **Control Flow & Calls:** Invokes: `Buffer.from`, `console.log`, `send`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  68 | async function capture(outPath) {
-  69 |   const { data } = await send('Page.captureScreenshot', { format: 'png' });
-  70 |   writeFileSync(outPath, Buffer.from(data, 'base64'));
-  71 |   console.log(`Saved screenshot to ${outPath}`);
-  72 | }
-```
-##### Function/Method: `scripts.r` (Lines 77–77, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 77–77, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  77 |   await new Promise(r => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.r` (Lines 86–86, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 86–86, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  86 |   await new Promise(r => setTimeout(r, 600));
-```
-##### Function/Method: `scripts.r` (Lines 98–98, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 98–98, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  98 |   await new Promise(r => setTimeout(r, 400));
-```
-
-#### File: `scripts/capture-currencies.mjs` (javascript)
-`scripts/capture-currencies.mjs` is a 198-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 10 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 41–41, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 41–41, CC=1) taking `none`.
-
-```javascript
-  41 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 51–51, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 51–51, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  51 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 65–73, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 65–73, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  65 | ws.onmessage = (event) => {
-  66 |   const msg = JSON.parse(event.data);
-  67 |   if (msg.id && pendingPromises.has(msg.id)) {
-  68 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  69 |     pendingPromises.delete(msg.id);
-  70 |     if (msg.error) reject(msg.error);
-  71 |     else resolve(msg.result);
-  72 |   }
-  73 | };
-```
-##### Function/Method: `scripts.send` (Lines 75–81, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 75–81, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  75 | function send(method, params = {}) {
-  76 |   const id = messageId++;
-  77 |   return new Promise((resolve, reject) => {
-  78 |     pendingPromises.set(id, { resolve, reject });
-  79 |     ws.send(JSON.stringify({ id, method, params }));
-  80 |   });
-  81 | }
-```
-##### Function/Method: `scripts.anon_77` (Lines 77–80, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 77** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_77` (lines 77–80, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  77 |   return new Promise((resolve, reject) => {
-  78 |     pendingPromises.set(id, { resolve, reject });
-  79 |     ws.send(JSON.stringify({ id, method, params }));
-  80 |   });
-```
-##### Function/Method: `scripts.r` (Lines 83–83, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 83–83, CC=1) taking `none`.
-
-```javascript
-  83 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.capture` (Lines 101–114, CC=3)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture** by orchestrating `Buffer.from`, `actions`, `console.log`, `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture` (lines 101–114, CC=3) taking `url, outPath`.
-- **Control Flow & Calls:** Branches on 1 condition(s): `if (actions) {`. Invokes: `Buffer.from`, `actions`, `console.log`, `send`, `setTimeout`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
- 101 | async function capture(url, outPath, actions = null) {
- 102 |   console.log(`Navigating to ${url}...`);
- 103 |   await send('Page.navigate', { url });
- 104 |   await new Promise(r => setTimeout(r, 1400));
- 105 | 
- 106 |   if (actions) {
- 107 |     await actions();
- 108 |     await new Promise(r => setTimeout(r, 500));
- 109 |   }
- 110 | 
- 111 |   const { data } = await send('Page.captureScreenshot', { format: 'png' });
- 112 |   writeFileSync(outPath, Buffer.from(data, 'base64'));
- 113 |   console.log(`Saved screenshot to ${outPath}`);
- 114 | }
-```
-##### Function/Method: `scripts.r` (Lines 104–104, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 104–104, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 104 |   await new Promise(r => setTimeout(r, 1400));
-```
-##### Function/Method: `scripts.r` (Lines 108–108, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 108–108, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 108 |     await new Promise(r => setTimeout(r, 500));
-```
-##### Function/Method: `scripts.capture_cb_129` (Lines 129–133, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture Cb 129** by orchestrating `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture_cb_129` (lines 129–133, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `send`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
- 129 |     async () => {
- 130 |       await send('Runtime.evaluate', {
- 131 |         expression: `document.querySelector('.btn-edit')?.click()`
- 132 |       });
- 133 |     }
-```
-
-#### File: `scripts/capture-custom-trip-designer.mjs` (javascript)
-`scripts/capture-custom-trip-designer.mjs` is a 122-line `javascript` file belonging to module `scripts`. It uses standard language runtime and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 13 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 20–20, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 20–20, CC=1) taking `none`.
-
-```javascript
-  20 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 27–27, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 27–27, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  27 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 40–48, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 40–48, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  40 | ws.onmessage = (event) => {
-  41 |   const msg = JSON.parse(event.data);
-  42 |   if (msg.id && pendingPromises.has(msg.id)) {
-  43 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  44 |     pendingPromises.delete(msg.id);
-  45 |     if (msg.error) reject(msg.error);
-  46 |     else resolve(msg.result);
-  47 |   }
-  48 | };
-```
-##### Function/Method: `scripts.send` (Lines 50–56, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 50–56, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  50 | function send(method, params = {}) {
-  51 |   const id = messageId++;
-  52 |   return new Promise((resolve, reject) => {
-  53 |     pendingPromises.set(id, { resolve, reject });
-  54 |     ws.send(JSON.stringify({ id, method, params }));
-  55 |   });
-  56 | }
-```
-##### Function/Method: `scripts.anon_52` (Lines 52–55, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 52** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_52` (lines 52–55, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  52 |   return new Promise((resolve, reject) => {
-  53 |     pendingPromises.set(id, { resolve, reject });
-  54 |     ws.send(JSON.stringify({ id, method, params }));
-  55 |   });
-```
-##### Function/Method: `scripts.r` (Lines 58–58, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 58–58, CC=1) taking `none`.
-
-```javascript
-  58 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.evalCode` (Lines 64–66, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Eval Code** by orchestrating `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `evalCode` (lines 64–66, CC=1) taking `expression`.
-- **Control Flow & Calls:** Invokes: `send`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  64 | async function evalCode(expression) {
-  65 |   return await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-  66 | }
-```
-##### Function/Method: `scripts.capture` (Lines 68–72, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture** by orchestrating `Buffer.from`, `console.log`, `send`, `writeFileSync`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture` (lines 68–72, CC=1) taking `outPath`.
-- **Control Flow & Calls:** Invokes: `Buffer.from`, `console.log`, `send`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  68 | async function capture(outPath) {
-  69 |   const { data } = await send('Page.captureScreenshot', { format: 'png' });
-  70 |   writeFileSync(outPath, Buffer.from(data, 'base64'));
-  71 |   console.log(`Saved screenshot to ${outPath}`);
-  72 | }
-```
-##### Function/Method: `scripts.r` (Lines 77–77, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 77–77, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  77 |   await new Promise(r => setTimeout(r, 2200));
-```
-##### Function/Method: `scripts.r` (Lines 87–87, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 87–87, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  87 |   await new Promise(r => setTimeout(r, 800));
-```
-##### Function/Method: `scripts.r` (Lines 97–97, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 97–97, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  97 |   await new Promise(r => setTimeout(r, 600));
-```
-##### Function/Method: `scripts.r` (Lines 105–105, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 105–105, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 105 |   await new Promise(r => setTimeout(r, 600));
-```
-##### Function/Method: `scripts.r` (Lines 113–113, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 113–113, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 113 |   await new Promise(r => setTimeout(r, 600));
-```
-
-#### File: `scripts/capture-designers.mjs` (javascript)
-`scripts/capture-designers.mjs` is a 162-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 13 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.find_cb_41` (Lines 41–41, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Find Cb 41** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `find_cb_41` (lines 41–41, CC=1) taking `t`.
-
-```javascript
-  41 |       const pageTarget = targets.find((t) => t.type === 'page');
-```
-##### Function/Method: `scripts.anon_49` (Lines 49–49, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 49** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_49` (lines 49–49, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  49 |   await new Promise((r) => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 62–70, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 62–70, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pending.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`.
-```javascript
-  62 | ws.onmessage = (event) => {
-  63 |   const msg = JSON.parse(event.data);
-  64 |   if (msg.id && pending.has(msg.id)) {
-  65 |     const { resolve, reject } = pending.get(msg.id);
-  66 |     pending.delete(msg.id);
-  67 |     if (msg.error) reject(msg.error);
-  68 |     else resolve(msg.result);
-  69 |   }
-  70 | };
-```
-##### Function/Method: `scripts.send` (Lines 72–78, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 72–78, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  72 | function send(method, params = {}) {
-  73 |   const id = idCounter++;
-  74 |   return new Promise((resolve, reject) => {
-  75 |     pending.set(id, { resolve, reject });
-  76 |     ws.send(JSON.stringify({ id, method, params }));
-  77 |   });
-  78 | }
-```
-##### Function/Method: `scripts.anon_74` (Lines 74–77, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 74** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_74` (lines 74–77, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  74 |   return new Promise((resolve, reject) => {
-  75 |     pending.set(id, { resolve, reject });
-  76 |     ws.send(JSON.stringify({ id, method, params }));
-  77 |   });
-```
-##### Function/Method: `scripts.anon_80` (Lines 80–80, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 80** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `anon_80` (lines 80–80, CC=1) taking `r`.
-
-```javascript
-  80 | await new Promise((r) => (ws.onopen = r));
-```
-##### Function/Method: `scripts.anon_102` (Lines 102–102, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 102** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_102` (lines 102–102, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 102 |   await new Promise((r) => setTimeout(r, 1500));
-```
-##### Function/Method: `scripts.anon_113` (Lines 113–113, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 113** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_113` (lines 113–113, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 113 |   await new Promise((r) => setTimeout(r, 600));
-```
-##### Function/Method: `scripts.anon_119` (Lines 119–119, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 119** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_119` (lines 119–119, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 119 |   await new Promise((r) => setTimeout(r, 400));
-```
-##### Function/Method: `scripts.anon_129` (Lines 129–129, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 129** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_129` (lines 129–129, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 129 |   await new Promise((r) => setTimeout(r, 400));
-```
-##### Function/Method: `scripts.anon_138` (Lines 138–138, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 138** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_138` (lines 138–138, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 138 |   await new Promise((r) => setTimeout(r, 500));
-```
-##### Function/Method: `scripts.anon_146` (Lines 146–146, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 146** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_146` (lines 146–146, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 146 |   await new Promise((r) => setTimeout(r, 1500));
-```
-##### Function/Method: `scripts.anon_151` (Lines 151–151, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 151** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_151` (lines 151–151, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 151 |   await new Promise((r) => setTimeout(r, 600));
-```
-
-#### File: `scripts/capture-destinations-configure.mjs` (javascript)
-`scripts/capture-destinations-configure.mjs` is a 165-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 11 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.find_cb_41` (Lines 41–41, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Find Cb 41** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `find_cb_41` (lines 41–41, CC=1) taking `t`.
-
-```javascript
-  41 |       const pageTarget = targets.find((t) => t.type === 'page');
-```
-##### Function/Method: `scripts.anon_49` (Lines 49–49, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 49** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_49` (lines 49–49, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  49 |   await new Promise((r) => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 62–70, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 62–70, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pending.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`.
-```javascript
-  62 | ws.onmessage = (event) => {
-  63 |   const msg = JSON.parse(event.data);
-  64 |   if (msg.id && pending.has(msg.id)) {
-  65 |     const { resolve, reject } = pending.get(msg.id);
-  66 |     pending.delete(msg.id);
-  67 |     if (msg.error) reject(msg.error);
-  68 |     else resolve(msg.result);
-  69 |   }
-  70 | };
-```
-##### Function/Method: `scripts.send` (Lines 72–78, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 72–78, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  72 | function send(method, params = {}) {
-  73 |   const id = idCounter++;
-  74 |   return new Promise((resolve, reject) => {
-  75 |     pending.set(id, { resolve, reject });
-  76 |     ws.send(JSON.stringify({ id, method, params }));
-  77 |   });
-  78 | }
-```
-##### Function/Method: `scripts.anon_74` (Lines 74–77, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 74** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_74` (lines 74–77, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  74 |   return new Promise((resolve, reject) => {
-  75 |     pending.set(id, { resolve, reject });
-  76 |     ws.send(JSON.stringify({ id, method, params }));
-  77 |   });
-```
-##### Function/Method: `scripts.anon_80` (Lines 80–80, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 80** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `anon_80` (lines 80–80, CC=1) taking `r`.
-
-```javascript
-  80 | await new Promise((r) => (ws.onopen = r));
-```
-##### Function/Method: `scripts.anon_102` (Lines 102–102, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 102** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_102` (lines 102–102, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 102 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.anon_116` (Lines 116–116, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 116** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_116` (lines 116–116, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 116 |   await new Promise((r) => setTimeout(r, 800));
-```
-##### Function/Method: `scripts.anon_125` (Lines 125–125, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 125** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_125` (lines 125–125, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 125 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.anon_139` (Lines 139–139, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 139** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_139` (lines 139–139, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 139 |   await new Promise((r) => setTimeout(r, 1000));
-```
-##### Function/Method: `scripts.anon_153` (Lines 153–153, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 153** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_153` (lines 153–153, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 153 |   await new Promise((r) => setTimeout(r, 1000));
-```
-
-#### File: `scripts/capture-tours-photos.mjs` (javascript)
-`scripts/capture-tours-photos.mjs` is a 158-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 10 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.find_cb_41` (Lines 41–41, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Find Cb 41** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `find_cb_41` (lines 41–41, CC=1) taking `t`.
-
-```javascript
-  41 |       const pageTarget = targets.find((t) => t.type === 'page');
-```
-##### Function/Method: `scripts.anon_49` (Lines 49–49, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 49** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_49` (lines 49–49, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  49 |   await new Promise((r) => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 62–70, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 62–70, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pending.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`.
-```javascript
-  62 | ws.onmessage = (event) => {
-  63 |   const msg = JSON.parse(event.data);
-  64 |   if (msg.id && pending.has(msg.id)) {
-  65 |     const { resolve, reject } = pending.get(msg.id);
-  66 |     pending.delete(msg.id);
-  67 |     if (msg.error) reject(msg.error);
-  68 |     else resolve(msg.result);
-  69 |   }
-  70 | };
-```
-##### Function/Method: `scripts.send` (Lines 72–78, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 72–78, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  72 | function send(method, params = {}) {
-  73 |   const id = idCounter++;
-  74 |   return new Promise((resolve, reject) => {
-  75 |     pending.set(id, { resolve, reject });
-  76 |     ws.send(JSON.stringify({ id, method, params }));
-  77 |   });
-  78 | }
-```
-##### Function/Method: `scripts.anon_74` (Lines 74–77, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 74** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_74` (lines 74–77, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  74 |   return new Promise((resolve, reject) => {
-  75 |     pending.set(id, { resolve, reject });
-  76 |     ws.send(JSON.stringify({ id, method, params }));
-  77 |   });
-```
-##### Function/Method: `scripts.anon_80` (Lines 80–80, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 80** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `anon_80` (lines 80–80, CC=1) taking `r`.
-
-```javascript
-  80 | await new Promise((r) => (ws.onopen = r));
-```
-##### Function/Method: `scripts.anon_102` (Lines 102–102, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 102** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_102` (lines 102–102, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 102 |   await new Promise((r) => setTimeout(r, 1800));
-```
-##### Function/Method: `scripts.anon_116` (Lines 116–116, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 116** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_116` (lines 116–116, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 116 |   await new Promise((r) => setTimeout(r, 1000));
-```
-##### Function/Method: `scripts.anon_129` (Lines 129–129, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 129** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_129` (lines 129–129, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 129 |   await new Promise((r) => setTimeout(r, 800));
-```
-##### Function/Method: `scripts.anon_146` (Lines 146–146, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 146** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_146` (lines 146–146, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 146 |   await new Promise((r) => setTimeout(r, 1000));
-```
-
-#### File: `scripts/capture-verification.mjs` (javascript)
-`scripts/capture-verification.mjs` is a 108-line `javascript` file belonging to module `scripts`. It uses standard language runtime and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 9 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { spawn } from 'child_process';`, `import { writeFileSync, copyFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 19–19, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 19–19, CC=1) taking `none`.
-
-```javascript
-  19 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 26–26, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 26–26, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  26 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 39–47, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 39–47, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  39 | ws.onmessage = (event) => {
-  40 |   const msg = JSON.parse(event.data);
-  41 |   if (msg.id && pendingPromises.has(msg.id)) {
-  42 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  43 |     pendingPromises.delete(msg.id);
-  44 |     if (msg.error) reject(msg.error);
-  45 |     else resolve(msg.result);
-  46 |   }
-  47 | };
-```
-##### Function/Method: `scripts.send` (Lines 49–55, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 49–55, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  49 | function send(method, params = {}) {
-  50 |   const id = messageId++;
-  51 |   return new Promise((resolve, reject) => {
-  52 |     pendingPromises.set(id, { resolve, reject });
-  53 |     ws.send(JSON.stringify({ id, method, params }));
-  54 |   });
-  55 | }
-```
-##### Function/Method: `scripts.anon_51` (Lines 51–54, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 51** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_51` (lines 51–54, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  51 |   return new Promise((resolve, reject) => {
-  52 |     pendingPromises.set(id, { resolve, reject });
-  53 |     ws.send(JSON.stringify({ id, method, params }));
-  54 |   });
-```
-##### Function/Method: `scripts.r` (Lines 57–57, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 57–57, CC=1) taking `none`.
-
-```javascript
-  57 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.captureDevice` (Lines 63–90, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Capture Device** by orchestrating `Buffer.from`, `console.log`, `copyFileSync`, `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `captureDevice` (lines 63–90, CC=2) taking `url, width, height, isMobile, scrollSelector, localOut, brainArtifactName`.
-- **Control Flow & Calls:** Branches on 1 condition(s): `if (scrollSelector) {`. Invokes: `Buffer.from`, `console.log`, `copyFileSync`, `send`, `setTimeout`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  63 | async function captureDevice(url, width, height, isMobile, scrollSelector, localOut, brainArtifactName) {
-  64 |   await send('Emulation.setDeviceMetricsOverride', {
-  65 |     width,
-  66 |     height,
-  67 |     deviceScaleFactor: 2,
-  68 |     mobile: isMobile
-  69 |   });
-  70 |   await send('Page.navigate', { url });
-  71 |   await new Promise(r => setTimeout(r, 2000));
-  72 |   if (scrollSelector) {
-  73 |     await send('Runtime.evaluate', {
-  74 |       expression: `
-  75 |         (() => {
-  76 |           const el = document.querySelector('${scrollSelector}');
-  77 |           if (el) {
-  78 |             const rect = el.getBoundingClientRect();
-  79 |             window.scrollTo({ top: window.scrollY + rect.top - 60, behavior: 'instant' });
-  80 |           }
-  81 |         })()
-  82 |       `
-  83 |     });
-  84 |     await new Promise(r => setTimeout(r, 800));
-  85 |   }
-  86 |   const { data } = await send('Page.captureScreenshot', { format: 'png' });
-  87 |   writeFileSync(localOut, Buffer.from(data, 'base64'));
-  88 |   copyFileSync(localOut, `${brainDir}/${brainArtifactName}`);
-  89 |   console.log(`Captured ${brainArtifactName}`);
-  90 | }
-```
-##### Function/Method: `scripts.r` (Lines 71–71, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 71–71, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  71 |   await new Promise(r => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.r` (Lines 84–84, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 84–84, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  84 |     await new Promise(r => setTimeout(r, 800));
-```
-
 #### File: `scripts/convert-manual-to-pdf.js` (javascript)
 `scripts/convert-manual-to-pdf.js` is a 86-line `javascript` file belonging to module `scripts`. It uses standard language runtime and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 2 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
 
@@ -3692,1163 +2538,15 @@ Module `scripts` comprises 35 source/configuration file(s) written in bash, java
  147 |     const colNames = commonCols.map(c => `"${c}"`).join(', ');
 ```
 
-#### File: `scripts/verify-2fa-fix.mjs` (javascript)
-`scripts/verify-2fa-fix.mjs` is a 176-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP), SQLite (better-sqlite3) and fulfills the architectural role(s) of CLI_Script, ORM_Entity. It defines 0 class(es)/type(s), 11 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import Database from 'better-sqlite3';`, `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync, copyFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 45–45, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 45–45, CC=1) taking `none`.
-
-```javascript
-  45 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 52–52, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 52–52, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  52 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 65–73, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 65–73, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  65 | ws.onmessage = (event) => {
-  66 |   const msg = JSON.parse(event.data);
-  67 |   if (msg.id && pendingPromises.has(msg.id)) {
-  68 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  69 |     pendingPromises.delete(msg.id);
-  70 |     if (msg.error) reject(msg.error);
-  71 |     else resolve(msg.result);
-  72 |   }
-  73 | };
-```
-##### Function/Method: `scripts.send` (Lines 75–81, CC=2)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 75–81, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  75 | function send(method, params = {}) {
-  76 |   const id = messageId++;
-  77 |   return new Promise((resolve, reject) => {
-  78 |     pendingPromises.set(id, { resolve, reject });
-  79 |     ws.send(JSON.stringify({ id, method, params }));
-  80 |   });
-  81 | }
-```
-##### Function/Method: `scripts.anon_77` (Lines 77–80, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 77** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_77` (lines 77–80, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  77 |   return new Promise((resolve, reject) => {
-  78 |     pendingPromises.set(id, { resolve, reject });
-  79 |     ws.send(JSON.stringify({ id, method, params }));
-  80 |   });
-```
-##### Function/Method: `scripts.r` (Lines 83–83, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 83–83, CC=1) taking `none`.
-
-```javascript
-  83 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.capture` (Lines 89–105, CC=2)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Capture** by orchestrating `Buffer.from`, `console.log`, `copyFileSync`, `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture` (lines 89–105, CC=2) taking `filename, width, height`.
-- **Control Flow & Calls:** Invokes: `Buffer.from`, `console.log`, `copyFileSync`, `send`, `setTimeout`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  89 | async function capture(filename, width, height, waitMs = 1200) {
-  90 |   await send('Emulation.setDeviceMetricsOverride', {
-  91 |     width,
-  92 |     height,
-  93 |     deviceScaleFactor: 2,
-  94 |     mobile: width < 768
-  95 |   });
-  96 |   await new Promise(r => setTimeout(r, waitMs));
-  97 | 
-  98 |   const screenshot = await send('Page.captureScreenshot', { format: 'png' });
-  99 |   const buffer = Buffer.from(screenshot.data, 'base64');
- 100 |   
- 101 |   const localPath = `./${filename}`;
- 102 |   writeFileSync(localPath, buffer);
- 103 |   copyFileSync(localPath, `${artifactDir}/${filename}`);
- 104 |   console.log(`Saved screenshot: ${filename} (${width}x${height})`);
- 105 | }
-```
-##### Function/Method: `scripts.r` (Lines 96–96, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 96–96, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  96 |   await new Promise(r => setTimeout(r, waitMs));
-```
-##### Function/Method: `scripts.r` (Lines 119–119, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 119–119, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 119 |   await new Promise(r => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.r` (Lines 132–132, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 132–132, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 132 |   await new Promise(r => setTimeout(r, 400));
-```
-##### Function/Method: `scripts.r` (Lines 166–166, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 166–166, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 166 |   await new Promise(r => setTimeout(r, 2000));
-```
-
-#### File: `scripts/verify-about-toggles.mjs` (javascript)
-`scripts/verify-about-toggles.mjs` is a 186-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP), SQLite (better-sqlite3) and fulfills the architectural role(s) of CLI_Script, ORM_Entity. It defines 0 class(es)/type(s), 13 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import Database from 'better-sqlite3';`, `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync, copyFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 47–47, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 47–47, CC=1) taking `none`.
-
-```javascript
-  47 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 54–54, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 54–54, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  54 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 67–75, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 67–75, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  67 | ws.onmessage = (event) => {
-  68 |   const msg = JSON.parse(event.data);
-  69 |   if (msg.id && pendingPromises.has(msg.id)) {
-  70 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  71 |     pendingPromises.delete(msg.id);
-  72 |     if (msg.error) reject(msg.error);
-  73 |     else resolve(msg.result);
-  74 |   }
-  75 | };
-```
-##### Function/Method: `scripts.send` (Lines 77–83, CC=2)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 77–83, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  77 | function send(method, params = {}) {
-  78 |   const id = messageId++;
-  79 |   return new Promise((resolve, reject) => {
-  80 |     pendingPromises.set(id, { resolve, reject });
-  81 |     ws.send(JSON.stringify({ id, method, params }));
-  82 |   });
-  83 | }
-```
-##### Function/Method: `scripts.anon_79` (Lines 79–82, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 79** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_79` (lines 79–82, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  79 |   return new Promise((resolve, reject) => {
-  80 |     pendingPromises.set(id, { resolve, reject });
-  81 |     ws.send(JSON.stringify({ id, method, params }));
-  82 |   });
-```
-##### Function/Method: `scripts.r` (Lines 85–85, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 85–85, CC=1) taking `none`.
-
-```javascript
-  85 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.capture` (Lines 100–137, CC=4)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Capture** by orchestrating `Buffer.from`, `console.log`, `copyFileSync`, `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `capture` (lines 100–137, CC=4) taking `filename, width, height`.
-- **Control Flow & Calls:** Branches on 1 condition(s): `if (scrollSelector) {`. Invokes: `Buffer.from`, `console.log`, `copyFileSync`, `send`, `setTimeout`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
- 100 | async function capture(filename, width, height, scrollSelector = null, waitMs = 1200) {
- 101 |   await send('Emulation.setDeviceMetricsOverride', {
- 102 |     width,
- 103 |     height,
- 104 |     deviceScaleFactor: 2,
- 105 |     mobile: width < 768
- 106 |   });
- 107 |   await new Promise(r => setTimeout(r, 400));
- 108 | 
- 109 |   if (scrollSelector) {
- 110 |     const res = await send('Runtime.evaluate', {
- 111 |       expression: `(() => {
- 112 |         const el = document.querySelector('${scrollSelector}');
- 113 |         if (el) {
- 114 |           const rect = el.getBoundingClientRect();
- 115 |           const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
- 116 |           window.scrollTo({ top: rect.top + scrollTop - 20, behavior: 'instant' });
- 117 |           return { found: true, top: rect.top + scrollTop };
- 118 |         }
- 119 |         return { found: false };
- 120 |       })()`
- 121 |     });
- 122 |     console.log('Scroll to', scrollSelector, res?.result?.value);
- 123 |   } else {
- 124 |     await send('Runtime.evaluate', {
- 125 |       expression: 'window.scrollTo({ top: 0, behavior: "instant" })'
- 126 |     });
- 127 |   }
- 128 |   await new Promise(r => setTimeout(r, waitMs));
- 129 | 
- 130 |   const screenshot = await send('Page.captureScreenshot', { format: 'png' });
- 131 |   const buffer = Buffer.from(screenshot.data, 'base64');
- 132 |   
- 133 |   const localPath = `./${filename}`;
- 134 |   writeFileSync(localPath, buffer);
- 135 |   copyFileSync(localPath, `${artifactDir}/${filename}`);
- 136 |   console.log(`Saved screenshot: ${filename} (${width}x${height})`);
- 137 | }
-```
-##### Function/Method: `scripts.r` (Lines 107–107, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 107–107, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 107 |   await new Promise(r => setTimeout(r, 400));
-```
-##### Function/Method: `scripts.r` (Lines 128–128, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 128–128, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 128 |   await new Promise(r => setTimeout(r, waitMs));
-```
-##### Function/Method: `scripts.r` (Lines 142–142, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 142–142, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 142 |   await new Promise(r => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.r` (Lines 153–153, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 153–153, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 153 |   await new Promise(r => setTimeout(r, 2500));
-```
-##### Function/Method: `scripts.r` (Lines 164–164, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 164–164, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 164 |   await new Promise(r => setTimeout(r, 1000));
-```
-##### Function/Method: `scripts.r` (Lines 172–172, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 172–172, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 172 |   await new Promise(r => setTimeout(r, 2000));
-```
-
-#### File: `scripts/verify-currency-dropdown.mjs` (javascript)
-`scripts/verify-currency-dropdown.mjs` is a 118-line `javascript` file belonging to module `scripts`. It uses standard language runtime and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 11 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 19–19, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 19–19, CC=1) taking `none`.
-
-```javascript
-  19 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 26–26, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 26–26, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  26 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 39–47, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 39–47, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  39 | ws.onmessage = (event) => {
-  40 |   const msg = JSON.parse(event.data);
-  41 |   if (msg.id && pendingPromises.has(msg.id)) {
-  42 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  43 |     pendingPromises.delete(msg.id);
-  44 |     if (msg.error) reject(msg.error);
-  45 |     else resolve(msg.result);
-  46 |   }
-  47 | };
-```
-##### Function/Method: `scripts.send` (Lines 49–55, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 49–55, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  49 | function send(method, params = {}) {
-  50 |   const id = messageId++;
-  51 |   return new Promise((resolve, reject) => {
-  52 |     pendingPromises.set(id, { resolve, reject });
-  53 |     ws.send(JSON.stringify({ id, method, params }));
-  54 |   });
-  55 | }
-```
-##### Function/Method: `scripts.anon_51` (Lines 51–54, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 51** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_51` (lines 51–54, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  51 |   return new Promise((resolve, reject) => {
-  52 |     pendingPromises.set(id, { resolve, reject });
-  53 |     ws.send(JSON.stringify({ id, method, params }));
-  54 |   });
-```
-##### Function/Method: `scripts.r` (Lines 57–57, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 57–57, CC=1) taking `none`.
-
-```javascript
-  57 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.evaluate` (Lines 66–69, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Evaluate** by orchestrating `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `evaluate` (lines 66–69, CC=1) taking `expression`.
-- **Control Flow & Calls:** Invokes: `send`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  66 | async function evaluate(expression) {
-  67 |   const res = await send('Runtime.evaluate', { expression, returnByValue: true });
-  68 |   return res.result?.value;
-  69 | }
-```
-##### Function/Method: `scripts.r` (Lines 74–74, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 74–74, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  74 |   await new Promise(r => setTimeout(r, 1400));
-```
-##### Function/Method: `scripts.r` (Lines 78–78, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 78–78, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  78 |   await new Promise(r => setTimeout(r, 300));
-```
-##### Function/Method: `scripts.testSwitch` (Lines 80–97, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Test Switch** by orchestrating `Buffer.from`, `console.log`, `evaluate`, `send`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `testSwitch` (lines 80–97, CC=1) taking `code, filename`.
-- **Control Flow & Calls:** Invokes: `Buffer.from`, `console.log`, `evaluate`, `send`, `setTimeout`, `writeFileSync`.- **Side Effects & Post-Conditions:** Publishes events via `send`.
-```javascript
-  80 |   const testSwitch = async (code, filename) => {
-  81 |     const result = await evaluate(`
-  82 |       (() => {
-  83 |         const sel = document.getElementById('header-currency-select');
-  84 |         sel.value = '${code}';
-  85 |         sel.dispatchEvent(new Event('change'));
-  86 |         return {
-  87 |           code: sel.value,
-  88 |           samplePrices: Array.from(document.querySelectorAll('.currency-price')).slice(0, 3).map(el => el.textContent.trim())
-  89 |         };
-  90 |       })()
-  91 |     `);
-  92 |     console.log(`Switched to ${code}:`, result);
-  93 |     await new Promise(r => setTimeout(r, 400));
-  94 |     const { data } = await send('Page.captureScreenshot', { format: 'png' });
-  95 |     writeFileSync(`${brainDir}/${filename}`, Buffer.from(data, 'base64'));
-  96 |     console.log(`Saved screenshot ${filename}`);
-  97 |   };
-```
-##### Function/Method: `scripts.r` (Lines 93–93, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 93–93, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  93 |     await new Promise(r => setTimeout(r, 400));
-```
-
-#### File: `scripts/verify-designer-upload-fix.mjs` (javascript)
-`scripts/verify-designer-upload-fix.mjs` is a 256-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 11 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { spawn } from 'child_process';`, `import { writeFileSync, existsSync, readFileSync } from 'fs';`
-
-##### Function/Method: `scripts.find_cb_72` (Lines 72–72, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Find Cb 72** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `find_cb_72` (lines 72–72, CC=1) taking `t`.
-
-```javascript
-  72 |       const pageTarget = targets.find((t) => t.type === 'page');
-```
-##### Function/Method: `scripts.anon_79` (Lines 79–79, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 79** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_79` (lines 79–79, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  79 |   await new Promise((r) => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 92–100, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 92–100, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pending.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`.
-```javascript
-  92 | ws.onmessage = (event) => {
-  93 |   const msg = JSON.parse(event.data);
-  94 |   if (msg.id && pending.has(msg.id)) {
-  95 |     const { resolve, reject } = pending.get(msg.id);
-  96 |     pending.delete(msg.id);
-  97 |     if (msg.error) reject(msg.error);
-  98 |     else resolve(msg.result);
-  99 |   }
- 100 | };
-```
-##### Function/Method: `scripts.send` (Lines 102–108, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 102–108, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
- 102 | function send(method, params = {}) {
- 103 |   const id = idCounter++;
- 104 |   return new Promise((resolve, reject) => {
- 105 |     pending.set(id, { resolve, reject });
- 106 |     ws.send(JSON.stringify({ id, method, params }));
- 107 |   });
- 108 | }
-```
-##### Function/Method: `scripts.anon_104` (Lines 104–107, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 104** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_104` (lines 104–107, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
- 104 |   return new Promise((resolve, reject) => {
- 105 |     pending.set(id, { resolve, reject });
- 106 |     ws.send(JSON.stringify({ id, method, params }));
- 107 |   });
-```
-##### Function/Method: `scripts.anon_110` (Lines 110–110, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 110** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `anon_110` (lines 110–110, CC=1) taking `r`.
-
-```javascript
- 110 | await new Promise((r) => (ws.onopen = r));
-```
-##### Function/Method: `scripts.anon_132` (Lines 132–132, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 132** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_132` (lines 132–132, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 132 |   await new Promise((r) => setTimeout(r, 1500));
-```
-##### Function/Method: `scripts.anon_141` (Lines 141–141, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 141** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_141` (lines 141–141, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 141 |   await new Promise((r) => setTimeout(r, 600));
-```
-##### Function/Method: `scripts.anon_198` (Lines 198–198, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 198** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_198` (lines 198–198, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 198 |   await new Promise((r) => setTimeout(r, 1800));
-```
-##### Function/Method: `scripts.anon_202` (Lines 202–202, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 202** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_202` (lines 202–202, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 202 |   await new Promise((r) => setTimeout(r, 1500));
-```
-##### Function/Method: `scripts.anon_227` (Lines 227–227, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 227** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_227` (lines 227–227, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 227 |   await new Promise((r) => setTimeout(r, 800));
-```
-
-#### File: `scripts/verify-password-expiry-2fa.mjs` (javascript)
-`scripts/verify-password-expiry-2fa.mjs` is a 247-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP), SQLite (better-sqlite3) and fulfills the architectural role(s) of CLI_Script, ORM_Entity. It defines 0 class(es)/type(s), 12 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import Database from 'better-sqlite3';`, `import { authenticator } from 'otplib';`, `import { join } from 'path';`, `import { spawn } from 'child_process';`, `import { writeFileSync, mkdirSync } from 'fs';`
-
-##### Function/Method: `scripts.main` (Lines 12–242, CC=17)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Main** by orchestrating `Buffer.from`, `JSON.parse`, `JSON.stringify`, `authenticator.generate`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `main` (lines 12–242, CC=17) taking `none`.
-- **Control Flow & Calls:** Branches on 9 condition(s): `if (loginData.redirect !== '/admin/force-password-reset?first_login=1') {`; `if (dashRes.status !== 302 || !dashRes.headers.get('location')?.includes('/admin/force-password-reset')) {`; `if (res.ok) {`; `if (pageTarget && pageTarget.webSocketDebuggerUrl) {`. Invokes: `Buffer.from`, `JSON.parse`, `JSON.stringify`, `authenticator.generate`, `changeRes.headers.get`, `changeRes.json`.- **Error Handling:** Handles errors/exceptions via: `throw new Error('Expected redirect to /admin/force-password-reset?first_login=1');`; `throw new Error('Middleware failed to intercept unreset user navigating to dashboard');`; `try {`; `catch (e) {}`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`; calls external apis via `fetch`; publishes events via `send`, `ws.send`.
-```javascript
-  12 | async function main() {
-  13 |   console.log('=== ROUTE 26 PASSWORD EXPIRY & MANDATORY 2FA E2E VERIFICATION ===');
-  14 | 
-  15 |   // Step 1: Ensure User 1 is in First Login / Reset Required State
-  16 |   db.prepare(`
-  17 |     UPDATE users 
-  18 |     SET force_password_reset = 1, last_password_reset_at = NULL, totp_enabled = 0, totp_secret = NULL
-  19 |     WHERE id = 1
-  20 |   `).run();
-  21 |   console.log('1. User 1 reset to initial first-login state (totp_enabled=0, force_password_reset=1, last_password_reset_at=NULL).');
-  22 | 
-  23 |   // Step 2: Attempt Login via API
-  24 |   const loginRes = await fetch('http://localhost:4321/api/auth/login', {
-  25 |     method: 'POST',
-  26 |     headers: { 'Content-Type': 'application/json' },
-  27 |     body: JSON.stringify({
-  28 |       username: 'admin@route26holidays.com',
-  29 |       password: 'AdminPassword123!'
-  30 |     })
-  31 |   });
-  32 | 
-  33 |   const loginData = await loginRes.json();
-  34 |   const setCookie = loginRes.headers.get('set-cookie');
-  35 |   console.log('2. Login response status:', loginRes.status);
-  36 |   console.log('   Response body:', JSON.stringify(loginData));
-  37 |   if (loginData.redirect !== '/admin/force-password-reset?first_login=1') {
-  38 |     throw new Error('Expected redirect to /admin/force-password-reset?first_login=1');
-  39 |   }
-  40 |   console.log('   ✓ Login API correctly forces redirect to password reset with requires_first_login_setup: true.');
-  41 | 
-  42 |   // Extract session cookie
-  43 |   const sessionCookieMatch = setCookie?.match(/r26_admin_session=([^;]+)/);
-  44 |   const sessionCookie = sessionCookieMatch ? sessionCookieMatch[1] : '';
-  45 | 
-  46 |   // Step 3: Verify Middleware Protection against Direct Navigation
-  47 |   const dashRes = await fetch('http://localhost:4321/admin/dashboard', {
-  48 |     headers: { Cookie: `r26_admin_session=${sessionCookie}` },
-  49 |     redirect: 'manual'
-  50 |   });
-  51 |   console.log('3. Direct GET /admin/dashboard with restricted session:', dashRes.status, dashRes.headers.get('location'));
-  52 |   if (dashRes.status !== 302 || !dashRes.headers.get('location')?.includes('/admin/force-password-reset')) {
-  53 |     throw new Error('Middleware failed to intercept unreset user navigating to dashboard');
-  54 |   }
-  55 |   console.log('   ✓ Middleware successfully intercepted and redirected unauthorized dashboard access.');
-  56 | 
-  57 | ... (186 more lines truncated)
-```
-##### Function/Method: `scripts.find_cb_74` (Lines 74–74, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Find Cb 74** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `find_cb_74` (lines 74–74, CC=1) taking `t`.
-
-```javascript
-  74 |         const pageTarget = targets.find((t) => t.type === 'page');
-```
-##### Function/Method: `scripts.anon_81` (Lines 81–81, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 81** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_81` (lines 81–81, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  81 |     await new Promise((r) => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 93–101, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 93–101, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (data.id && pending.has(data.id)) {`; `if (data.error) reject(data.error);`. Invokes: `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`.
-```javascript
-  93 |   ws.onmessage = (event) => {
-  94 |     const data = JSON.parse(event.data);
-  95 |     if (data.id && pending.has(data.id)) {
-  96 |       const { resolve, reject } = pending.get(data.id);
-  97 |       pending.delete(data.id);
-  98 |       if (data.error) reject(data.error);
-  99 |       else resolve(data.result);
- 100 |     }
- 101 |   };
-```
-##### Function/Method: `scripts.send` (Lines 103–109, CC=2)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 103–109, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
- 103 |   function send(method, params = {}) {
- 104 |     return new Promise((resolve, reject) => {
- 105 |       const id = idCounter++;
- 106 |       pending.set(id, { resolve, reject });
- 107 |       ws.send(JSON.stringify({ id, method, params }));
- 108 |     });
- 109 |   }
-```
-##### Function/Method: `scripts.anon_104` (Lines 104–108, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 104** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_104` (lines 104–108, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
- 104 |     return new Promise((resolve, reject) => {
- 105 |       const id = idCounter++;
- 106 |       pending.set(id, { resolve, reject });
- 107 |       ws.send(JSON.stringify({ id, method, params }));
- 108 |     });
-```
-##### Function/Method: `scripts.anon_111` (Lines 111–111, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 111** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `anon_111` (lines 111–111, CC=1) taking `r`.
-
-```javascript
- 111 |   await new Promise((r) => (ws.onopen = r));
-```
-##### Function/Method: `scripts.anon_125` (Lines 125–125, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 125** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_125` (lines 125–125, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 125 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.anon_163` (Lines 163–163, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 163** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_163` (lines 163–163, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 163 |   await new Promise((r) => setTimeout(r, 2500));
-```
-##### Function/Method: `scripts.anon_200` (Lines 200–200, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 200** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_200` (lines 200–200, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 200 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.anon_226` (Lines 226–226, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Anon 226** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_226` (lines 226–226, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 226 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.main_cb_244` (Lines 244–247, CC=1)
-- **Business & Architectural Role:** Data Persistence / Repository Operation
-- **Purpose:** Implements **Main Cb 244** by orchestrating `console.error`, `process.exit`.
-- **Signature & Contract:** Public `javascript` routine `main_cb_244` (lines 244–247, CC=1) taking `err`.
-- **Control Flow & Calls:** Invokes: `console.error`, `process.exit`.
-```javascript
- 244 | main().catch((err) => {
- 245 |   console.error('VERIFICATION ERROR:', err);
- 246 |   process.exit(1);
- 247 | });
-```
-
-#### File: `scripts/verify-phase5.mjs` (javascript)
-`scripts/verify-phase5.mjs` is a 167-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 13 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { join } from 'path';`, `import { spawn } from 'child_process';`, `import { writeFileSync, existsSync } from 'fs';`
-
-##### Function/Method: `scripts.run` (Lines 12–162, CC=9)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Run** by orchestrating `Buffer.from`, `JSON.parse`, `JSON.stringify`, `badChangeRes.json`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `run` (lines 12–162, CC=9) taking `none`.
-- **Control Flow & Calls:** Branches on 6 condition(s): `if (badChangeRes.status !== 400 || !badChangeData.error) {`; `if (res.ok) {`; `if (pageTarget && pageTarget.webSocketDebuggerUrl) {`; `if (!wsUrl) {`. Invokes: `Buffer.from`, `JSON.parse`, `JSON.stringify`, `badChangeRes.json`, `chromeProc.kill`, `console.error`.- **Error Handling:** Handles errors/exceptions via: `throw new Error('Self password change should reject incorrect current password');`; `try {`; `catch (e) {}`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`; calls external apis via `fetch`; publishes events via `send`, `ws.send`.
-```javascript
-  12 | async function run() {
-  13 |   console.log('1. Generating Super Admin session token...');
-  14 |   const token = await new SignJWT({
-  15 |     sub: '1',
-  16 |     email: 'admin@route26holidays.com',
-  17 |     username: 'admin',
-  18 |     role: 'super_admin',
-  19 |     mfa_verified: true
-  20 |   })
-  21 |     .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
-  22 |     .setIssuedAt()
-  23 |     .setIssuer('route26-holidays')
-  24 |     .setExpirationTime('2h')
-  25 |     .sign(secret);
-  26 | 
-  27 |   console.log('2. Testing Self Password Change API...');
-  28 |   // Attempt with invalid current password -> expect 400
-  29 |   const badChangeRes = await fetch('http://localhost:4321/api/auth/change-password', {
-  30 |     method: 'POST',
-  31 |     headers: {
-  32 |       'Content-Type': 'application/json',
-  33 |       Cookie: `r26_admin_session=${token}`
-  34 |     },
-  35 |     body: JSON.stringify({
-  36 |       current_password: 'WrongCurrentPassword!',
-  37 |       new_password: 'BrandNewPassword2026!',
-  38 |       confirm_password: 'BrandNewPassword2026!'
-  39 |     })
-  40 |   });
-  41 |   console.log('Bad password change response status:', badChangeRes.status);
-  42 |   const badChangeData = await badChangeRes.json();
-  43 |   console.log('Bad password error message:', badChangeData.error);
-  44 |   if (badChangeRes.status !== 400 || !badChangeData.error) {
-  45 |     throw new Error('Self password change should reject incorrect current password');
-  46 |   }
-  47 | 
-  48 |   console.log('3. Launching Chromium CDP to capture slide-over dossier drawer...');
-  49 |   const chromeProc = spawn('/snap/bin/chromium', [
-  50 |     '--headless',
-  51 |     '--remote-debugging-port=9228',
-  52 |     '--no-sandbox',
-  53 |     '--window-size=1440,1100',
-  54 |     '--disable-gpu',
-  55 |     'about:blank'
-  56 |   ], { stdio: 'ignore' });
-  57 | ... (106 more lines truncated)
-```
-##### Function/Method: `scripts.find_cb_64` (Lines 64–64, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Find Cb 64** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `find_cb_64` (lines 64–64, CC=1) taking `t`.
-
-```javascript
-  64 |         const pageTarget = targets.find((t) => t.type === 'page');
-```
-##### Function/Method: `scripts.anon_71` (Lines 71–71, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 71** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_71` (lines 71–71, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  71 |     await new Promise((r) => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 84–92, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 84–92, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (data.id && pending.has(data.id)) {`; `if (data.error) reject(data.error);`. Invokes: `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`.
-```javascript
-  84 |   ws.onmessage = (event) => {
-  85 |     const data = JSON.parse(event.data);
-  86 |     if (data.id && pending.has(data.id)) {
-  87 |       const { resolve, reject } = pending.get(data.id);
-  88 |       pending.delete(data.id);
-  89 |       if (data.error) reject(data.error);
-  90 |       else resolve(data.result);
-  91 |     }
-  92 |   };
-```
-##### Function/Method: `scripts.send` (Lines 94–100, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 94–100, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  94 |   function send(method, params = {}) {
-  95 |     return new Promise((resolve, reject) => {
-  96 |       const id = idCounter++;
-  97 |       pending.set(id, { resolve, reject });
-  98 |       ws.send(JSON.stringify({ id, method, params }));
-  99 |     });
- 100 |   }
-```
-##### Function/Method: `scripts.anon_95` (Lines 95–99, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 95** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_95` (lines 95–99, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  95 |     return new Promise((resolve, reject) => {
-  96 |       const id = idCounter++;
-  97 |       pending.set(id, { resolve, reject });
-  98 |       ws.send(JSON.stringify({ id, method, params }));
-  99 |     });
-```
-##### Function/Method: `scripts.anon_102` (Lines 102–102, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 102** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `anon_102` (lines 102–102, CC=1) taking `r`.
-
-```javascript
- 102 |   await new Promise((r) => (ws.onopen = r));
-```
-##### Function/Method: `scripts.anon_117` (Lines 117–117, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 117** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_117` (lines 117–117, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 117 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.anon_124` (Lines 124–124, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 124** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_124` (lines 124–124, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 124 |   await new Promise((r) => setTimeout(r, 800));
-```
-##### Function/Method: `scripts.anon_134` (Lines 134–134, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 134** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_134` (lines 134–134, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 134 |   await new Promise((r) => setTimeout(r, 400));
-```
-##### Function/Method: `scripts.anon_141` (Lines 141–141, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 141** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_141` (lines 141–141, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 141 |   await new Promise((r) => setTimeout(r, 500));
-```
-##### Function/Method: `scripts.anon_152` (Lines 152–152, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 152** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_152` (lines 152–152, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 152 |   await new Promise((r) => setTimeout(r, 500));
-```
-##### Function/Method: `scripts.run_cb_164` (Lines 164–167, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Run Cb 164** by orchestrating `console.error`, `process.exit`.
-- **Signature & Contract:** Public `javascript` routine `run_cb_164` (lines 164–167, CC=1) taking `err`.
-- **Control Flow & Calls:** Invokes: `console.error`, `process.exit`.
-```javascript
- 164 | run().catch((err) => {
- 165 |   console.error('Verification failed:', err);
- 166 |   process.exit(1);
- 167 | });
-```
-
-#### File: `scripts/verify-rbac-redesign.mjs` (javascript)
-`scripts/verify-rbac-redesign.mjs` is a 281-line `javascript` file belonging to module `scripts`. It uses Auth/Security (JWT/OTP/SMTP) and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 13 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { SignJWT } from 'jose';`, `import { join } from 'path';`, `import { spawn } from 'child_process';`, `import { writeFileSync, readFileSync } from 'fs';`
-
-##### Function/Method: `scripts.run` (Lines 12–276, CC=19)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Run** by orchestrating `Buffer.from`, `JSON.parse`, `JSON.stringify`, `chromeProc.kill`.
-- **Signature & Contract:** Public asynchronous `javascript` routine `run` (lines 12–276, CC=19) taking `none`.
-- **Input Validation & Guards:** Validates business pre-conditions via: `if (saUsersRes.status !== 200) throw new Error(`Super Admin should access /admin/users, got ${saUsersRes.status}`);`; `if (sadContentRes.status !== 200) throw new Error(`Site Admin should access /admin/content, got ${sadContentRes.status}``; `if (smDashboardRes.status !== 200) throw new Error(`Site Manager should access /admin/dashboard, got ${smDashboardRes.st`; `if (!createRes.ok || !createData.user?.id) throw new Error('Failed to create user');`; `if (!resetRes.ok) throw new Error('Failed to reset password');`; `if (!updateRes.ok || updateData.user?.role !== 'site_admin') throw new Error('Failed to update user');`.- **Control Flow & Calls:** Branches on 13 condition(s): `if (saUsersRes.status !== 200) throw new Error(`Super Admin should access /admin/users, got ${saUsersRes.status}`);`; `if (sadUsersRes.status !== 302 || !sadUsersRes.headers.get('location')?.includes('forbidden=1')) {`; `if (sadContentRes.status !== 200) throw new Error(`Site Admin should access /admin/content, got ${sadContentRes.status}``; `if (smContentRes.status !== 302 || !smContentRes.headers.get('location')?.includes('forbidden=1')) {`. Invokes: `Buffer.from`, `JSON.parse`, `JSON.stringify`, `chromeProc.kill`, `console.error`, `console.log`.- **Error Handling:** Handles errors/exceptions via: `throw new Error(`Super Admin should access /admin/users, got ${saUsersRes.status}`);`; `throw new Error('Site Admin should be redirected from /admin/users');`; `throw new Error(`Site Admin should access /admin/content, got ${sadContentRes.status}`);`; `throw new Error('Site Manager should be redirected from /admin/content');`.- **Side Effects & Post-Conditions:** Persists/mutates state via `createres.json`, `pending.delete`, `updateres.json`; calls external apis via `fetch`; publishes events via `send`, `ws.send`.
-```javascript
-  12 | async function run() {
-  13 |   console.log('1. Generating tokens for test roles...');
-  14 |   const superAdminToken = await new SignJWT({
-  15 |     sub: '1',
-  16 |     email: 'admin@route26holidays.com',
-  17 |     username: 'admin',
-  18 |     role: 'super_admin',
-  19 |     mfa_verified: true
-  20 |   })
-  21 |     .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
-  22 |     .setIssuedAt()
-  23 |     .setIssuer('route26-holidays')
-  24 |     .setExpirationTime('2h')
-  25 |     .sign(secret);
-  26 | 
-  27 |   const siteAdminToken = await new SignJWT({
-  28 |     sub: '100',
-  29 |     email: 'siteadmin@route26.com',
-  30 |     username: 'siteadmin',
-  31 |     role: 'site_admin',
-  32 |     mfa_verified: true
-  33 |   })
-  34 |     .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
-  35 |     .setIssuedAt()
-  36 |     .setIssuer('route26-holidays')
-  37 |     .setExpirationTime('2h')
-  38 |     .sign(secret);
-  39 | 
-  40 |   const siteManagerToken = await new SignJWT({
-  41 |     sub: '101',
-  42 |     email: 'sitemanager@route26.com',
-  43 |     username: 'sitemanager',
-  44 |     role: 'site_manager',
-  45 |     mfa_verified: true
-  46 |   })
-  47 |     .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
-  48 |     .setIssuedAt()
-  49 |     .setIssuer('route26-holidays')
-  50 |     .setExpirationTime('2h')
-  51 |     .sign(secret);
-  52 | 
-  53 |   console.log('2. Testing route access control via HTTP fetch...');
-  54 | 
-  55 |   // Test 1: Super Admin accessing /admin/users -> 200
-  56 |   const saUsersRes = await fetch('http://localhost:4321/admin/users', {
-  57 | ... (220 more lines truncated)
-```
-##### Function/Method: `scripts.find_cb_166` (Lines 166–166, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Find Cb 166** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `find_cb_166` (lines 166–166, CC=1) taking `t`.
-
-```javascript
- 166 |         const pageTarget = targets.find((t) => t.type === 'page');
-```
-##### Function/Method: `scripts.anon_173` (Lines 173–173, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 173** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_173` (lines 173–173, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 173 |     await new Promise((r) => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 186–194, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 186–194, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (data.id && pending.has(data.id)) {`; `if (data.error) reject(data.error);`. Invokes: `JSON.parse`, `pending.delete`, `pending.get`, `pending.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pending.delete`.
-```javascript
- 186 |   ws.onmessage = (event) => {
- 187 |     const data = JSON.parse(event.data);
- 188 |     if (data.id && pending.has(data.id)) {
- 189 |       const { resolve, reject } = pending.get(data.id);
- 190 |       pending.delete(data.id);
- 191 |       if (data.error) reject(data.error);
- 192 |       else resolve(data.result);
- 193 |     }
- 194 |   };
-```
-##### Function/Method: `scripts.send` (Lines 196–202, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 196–202, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
- 196 |   function send(method, params = {}) {
- 197 |     return new Promise((resolve, reject) => {
- 198 |       const id = idCounter++;
- 199 |       pending.set(id, { resolve, reject });
- 200 |       ws.send(JSON.stringify({ id, method, params }));
- 201 |     });
- 202 |   }
-```
-##### Function/Method: `scripts.anon_197` (Lines 197–201, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 197** by orchestrating `JSON.stringify`, `pending.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_197` (lines 197–201, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pending.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
- 197 |     return new Promise((resolve, reject) => {
- 198 |       const id = idCounter++;
- 199 |       pending.set(id, { resolve, reject });
- 200 |       ws.send(JSON.stringify({ id, method, params }));
- 201 |     });
-```
-##### Function/Method: `scripts.anon_204` (Lines 204–204, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 204** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `anon_204` (lines 204–204, CC=1) taking `r`.
-
-```javascript
- 204 |   await new Promise((r) => (ws.onopen = r));
-```
-##### Function/Method: `scripts.anon_221` (Lines 221–221, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 221** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_221` (lines 221–221, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 221 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.anon_231` (Lines 231–231, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 231** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_231` (lines 231–231, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 231 |   await new Promise((r) => setTimeout(r, 600));
-```
-##### Function/Method: `scripts.anon_240` (Lines 240–240, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 240** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_240` (lines 240–240, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 240 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.anon_250` (Lines 250–250, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 250** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_250` (lines 250–250, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 250 |   await new Promise((r) => setTimeout(r, 600));
-```
-##### Function/Method: `scripts.anon_259` (Lines 259–259, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 259** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `anon_259` (lines 259–259, CC=1) taking `r`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 259 |   await new Promise((r) => setTimeout(r, 2000));
-```
-##### Function/Method: `scripts.run_cb_278` (Lines 278–281, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Run Cb 278** by orchestrating `console.error`, `process.exit`.
-- **Signature & Contract:** Public `javascript` routine `run_cb_278` (lines 278–281, CC=1) taking `err`.
-- **Control Flow & Calls:** Invokes: `console.error`, `process.exit`.
-```javascript
- 278 | run().catch((err) => {
- 279 |   console.error('Verification failed:', err);
- 280 |   process.exit(1);
- 281 | });
-```
-
-#### File: `scripts/verify-sticky-form.mjs` (javascript)
-`scripts/verify-sticky-form.mjs` is a 126-line `javascript` file belonging to module `scripts`. It uses standard language runtime and fulfills the architectural role(s) of CLI_Script. It defines 0 class(es)/type(s), 9 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import { spawn } from 'child_process';`, `import { writeFileSync } from 'fs';`
-
-##### Function/Method: `scripts.t` (Lines 20–20, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **T** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `t` (lines 20–20, CC=1) taking `none`.
-
-```javascript
-  20 |       const pageTarget = targets.find(t => t.type === 'page');
-```
-##### Function/Method: `scripts.r` (Lines 27–27, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 27–27, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  27 |   await new Promise(r => setTimeout(r, 200));
-```
-##### Function/Method: `scripts.onmessage` (Lines 40–48, CC=4)
-- **Business & Architectural Role:** Business Logic & Domain Service Operation
-- **Purpose:** Implements **Onmessage** by orchestrating `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`.
-- **Signature & Contract:** Public `javascript` routine `onmessage` (lines 40–48, CC=4) taking `event`.
-- **Control Flow & Calls:** Branches on 2 condition(s): `if (msg.id && pendingPromises.has(msg.id)) {`; `if (msg.error) reject(msg.error);`. Invokes: `JSON.parse`, `pendingPromises.delete`, `pendingPromises.get`, `pendingPromises.has`, `reject`, `resolve`.- **Side Effects & Post-Conditions:** Persists/mutates state via `pendingpromises.delete`.
-```javascript
-  40 | ws.onmessage = (event) => {
-  41 |   const msg = JSON.parse(event.data);
-  42 |   if (msg.id && pendingPromises.has(msg.id)) {
-  43 |     const { resolve, reject } = pendingPromises.get(msg.id);
-  44 |     pendingPromises.delete(msg.id);
-  45 |     if (msg.error) reject(msg.error);
-  46 |     else resolve(msg.result);
-  47 |   }
-  48 | };
-```
-##### Function/Method: `scripts.send` (Lines 50–56, CC=2)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Send** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `send` (lines 50–56, CC=2) taking `method`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  50 | function send(method, params = {}) {
-  51 |   const id = messageId++;
-  52 |   return new Promise((resolve, reject) => {
-  53 |     pendingPromises.set(id, { resolve, reject });
-  54 |     ws.send(JSON.stringify({ id, method, params }));
-  55 |   });
-  56 | }
-```
-##### Function/Method: `scripts.anon_52` (Lines 52–55, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **Anon 52** by orchestrating `JSON.stringify`, `pendingPromises.set`, `ws.send`.
-- **Signature & Contract:** Public `javascript` routine `anon_52` (lines 52–55, CC=1) taking `resolve, reject`.
-- **Control Flow & Calls:** Invokes: `JSON.stringify`, `pendingPromises.set`, `ws.send`.- **Side Effects & Post-Conditions:** Publishes events via `ws.send`.
-```javascript
-  52 |   return new Promise((resolve, reject) => {
-  53 |     pendingPromises.set(id, { resolve, reject });
-  54 |     ws.send(JSON.stringify({ id, method, params }));
-  55 |   });
-```
-##### Function/Method: `scripts.r` (Lines 58–58, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** as a self-contained step.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 58–58, CC=1) taking `none`.
-
-```javascript
-  58 | await new Promise(r => ws.onopen = r);
-```
-##### Function/Method: `scripts.r` (Lines 68–68, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 68–68, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  68 |   await new Promise(r => setTimeout(r, 1500));
-```
-##### Function/Method: `scripts.r` (Lines 85–85, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 85–85, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
-  85 |   await new Promise(r => setTimeout(r, 500));
-```
-##### Function/Method: `scripts.r` (Lines 106–106, CC=1)
-- **Business & Architectural Role:** Supporting Module / Infrastructure Utility
-- **Purpose:** Implements **R** by orchestrating `setTimeout`.
-- **Signature & Contract:** Public `javascript` routine `r` (lines 106–106, CC=1) taking `none`.
-- **Control Flow & Calls:** Invokes: `setTimeout`.
-```javascript
- 106 |   await new Promise(r => setTimeout(r, 500));
-```
-
 
 ---
 ## Module: `src`
 - **Languages:** json, tsx, typescript
 - **Frameworks:** Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation
-- **Confidence Score:** **65.62%**
+- **Confidence Score:** **91.02%**
 
 ### Module Architectural Narrative & Runtime
-Module `src` comprises 94 source/configuration file(s) written in json, tsx, typescript using Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation. It implements 92 business use case(s), exposes 51 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `bf019700b2bfc5f1ae48c38bd83453c1302d2c1727c57093f42f43d8e0ef7306`.
+Module `src` comprises 93 source/configuration file(s) written in json, tsx, typescript using Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation. It implements 91 business use case(s), exposes 50 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `88da36bdee1e68e8c9a457f9293b5851277fedf4131538faf29472cfc4537abd`.
 
 - **Dependencies:** No external package manifest dependencies declared.
 - **Exposed APIs & Messaging Contracts:**
@@ -4900,7 +2598,6 @@ Module `src` comprises 94 source/configuration file(s) written in json, tsx, typ
   - `POST /api/admin/users/reset-password -> POST()`
   - `POST /api/auth/change-password -> POST()`
   - `POST /api/auth/login -> POST()`
-  - `POST /api/auth/verify-totp -> POST()`
   - `POST /api/strangers-camp/inquire -> POST()`
   - `POST /api/submit-form -> POST()`
 
@@ -5088,7 +2785,6 @@ classDiagram
 | `src/pages/api/auth/change-password.ts` | typescript | 120 | 13 |
 | `src/pages/api/auth/login.ts` | typescript | 178 | 30 |
 | `src/pages/api/auth/logout.ts` | typescript | 7 | 1 |
-| `src/pages/api/auth/verify-totp.ts` | typescript | 148 | 21 |
 | `src/pages/api/health.ts` | typescript | 1 | 1 |
 | `src/pages/api/strangers-camp/inquire.ts` | typescript | 131 | 21 |
 | `src/pages/api/submit-form.ts` | typescript | 369 | 90 |
@@ -6495,10 +4191,8 @@ sequenceDiagram
 1. Execute `src.slugify` (CC=1)
 1. Execute `src.reorderDbDesigners` (CC=1)
 1. Execute `src.createDbDesigner` (CC=28)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
-- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (body.action === 'toggle_whatsapp') {; Branch in `POST`: if (!id || isNaN(id)) {; Branch in `POST`: if (body.action === 'toggle_active') {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `toggleDbDesignerWhatsapp`: if (!designer) {; Exception handling in `toggleDbDesignerWhatsapp`: throw new Error(`Designer with ID ${id} not found.`);; Branch in `getDatabase`: if (db) return db;; Branch in `initDesignersTable`: if (!colNames.has('designation')) {; Branch in `initDesignersTable`: if (!colNames.has('whatsapp_number')) {; Branch in `initDesignersTable`: if (!colNames.has('whatsapp_link')) {; Branch in `initDesignersTable`: if (!colNames.has('whatsapp_available')) {; Branch in `parseJsonArray`: if (Array.isArray(input)) {; Branch in `parseJsonArray`: if (typeof input === 'string') {; Branch in `parseJsonArray`: if (trimmed.startsWith('[') && trimmed.endsWith(']')) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) {; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {}; Branch in `formatWhatsappLink`: if (customLink && customLink.trim().length > 0) {; Branch in `formatWhatsappLink`: if (!digits) return '';; Branch in `cleanWhatsappNumber`: if (!phone) return '';; Branch in `toggleDbDesignerActive`: if (!designer) {; Exception handling in `toggleDbDesignerActive`: throw new Error(`Designer with ID ${id} not found.`);; Branch in `updateDbDesigner`: if (!existing) {; Branch in `updateDbDesigner`: if (!name) {; Branch in `updateDbDesigner`: if (input.whatsapp_link !== undefined) {; Branch in `updateDbDesigner`: if (input.whatsapp_number !== undefined || input.name !== undefined) {; Exception handling in `updateDbDesigner`: throw new Error(`Designer with ID ${id} not found.`);; Exception handling in `updateDbDesigner`: throw new Error('Designer Name cannot be empty.');; Exception handling in `updateDbDesigner`: throw new Error(`Slug '${newSlug}' is already taken by another designer.`);; Exception handling in `updateDbDesigner`: throw new Error('Failed to retrieve updated designer.');; Branch in `sanitizeString`: if (typeof input !== 'string') {; Branch in `sanitizeHtml`: if (typeof input !== 'string') {; Branch in `createDbDesigner`: if (!name) {; Branch in `createDbDesigner`: if (!baseSlug) baseSlug = `designer-${Date.now()}`;; Branch in `createDbDesigner`: if (sortOrder === undefined || sortOrder === null) {; Branch in `createDbDesigner`: if (!inserted) {; Exception handling in `createDbDesigner`: throw new Error('Designer Name is required.');; Exception handling in `createDbDesigner`: throw new Error('Failed to retrieve newly created designer.');; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbDesigner` in `POST`; State mutation via `insertStmt.run` in `initDesignersTable`; State mutation via `pending.delete` in `run`; State mutation via `updateDbDesigner` in `POST`; State mutation via `updateMany` in `reorderDbDesigners`
+- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (body.action === 'toggle_whatsapp') {; Branch in `POST`: if (!id || isNaN(id)) {; Branch in `POST`: if (body.action === 'toggle_active') {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `toggleDbDesignerWhatsapp`: if (!designer) {; Exception handling in `toggleDbDesignerWhatsapp`: throw new Error(`Designer with ID ${id} not found.`);; Branch in `getDatabase`: if (db) return db;; Branch in `initDesignersTable`: if (!colNames.has('designation')) {; Branch in `initDesignersTable`: if (!colNames.has('whatsapp_number')) {; Branch in `initDesignersTable`: if (!colNames.has('whatsapp_link')) {; Branch in `initDesignersTable`: if (!colNames.has('whatsapp_available')) {; Branch in `parseJsonArray`: if (Array.isArray(input)) {; Branch in `parseJsonArray`: if (typeof input === 'string') {; Branch in `parseJsonArray`: if (trimmed.startsWith('[') && trimmed.endsWith(']')) {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) {; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {}; Branch in `formatWhatsappLink`: if (customLink && customLink.trim().length > 0) {; Branch in `formatWhatsappLink`: if (!digits) return '';; Branch in `cleanWhatsappNumber`: if (!phone) return '';; Branch in `toggleDbDesignerActive`: if (!designer) {; Exception handling in `toggleDbDesignerActive`: throw new Error(`Designer with ID ${id} not found.`);; Branch in `updateDbDesigner`: if (!existing) {; Branch in `updateDbDesigner`: if (!name) {; Branch in `updateDbDesigner`: if (input.whatsapp_link !== undefined) {; Branch in `updateDbDesigner`: if (input.whatsapp_number !== undefined || input.name !== undefined) {; Exception handling in `updateDbDesigner`: throw new Error(`Designer with ID ${id} not found.`);; Exception handling in `updateDbDesigner`: throw new Error('Designer Name cannot be empty.');; Exception handling in `updateDbDesigner`: throw new Error(`Slug '${newSlug}' is already taken by another designer.`);; Exception handling in `updateDbDesigner`: throw new Error('Failed to retrieve updated designer.');; Branch in `sanitizeString`: if (typeof input !== 'string') {; Branch in `sanitizeHtml`: if (typeof input !== 'string') {; Branch in `createDbDesigner`: if (!name) {; Branch in `createDbDesigner`: if (!baseSlug) baseSlug = `designer-${Date.now()}`;; Branch in `createDbDesigner`: if (sortOrder === undefined || sortOrder === null) {; Branch in `createDbDesigner`: if (!inserted) {; Exception handling in `createDbDesigner`: throw new Error('Designer Name is required.');; Exception handling in `createDbDesigner`: throw new Error('Failed to retrieve newly created designer.');
+- **Post-Conditions:** State mutation via `createDbDesigner` in `POST`; State mutation via `insertStmt.run` in `initDesignersTable`; State mutation via `updateDbDesigner` in `POST`; State mutation via `updateMany` in `reorderDbDesigners`
 - **Data Entities:** advisors
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.POST` (Controller / API Layer, `src/pages/api/admin/designers.ts:47–159`)    - L48 [`try_catch`] Enters error-handling boundary
@@ -6610,7 +4304,7 @@ sequenceDiagram
     -   L588 [`state_mutation`] Persists/mutates state via `db.prepare` affecting advisors
     -   L589 [`assign`] Computes/assigns `const updateMany` using `db.transaction`
     -   L594 [`state_mutation`] Persists/mutates state via `updateMany`
-  -   `src.createDbDesigner` (Data Access / Repository Layer, `src/lib/designers.ts:365–451`)    -   L366 [`assign`] Computes/assigns `const db` using `getDatabase`
+  -   `src.createDbDesigner` (Data Access / Repository Layer, `src/lib/designers.ts:365–451`) **[LEAF]**    -   L366 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L367 [`call`] Calls `initDesignersTable`
     -   L369 [`assign`] Computes/assigns `const name` using `sanitizeString`
     -   L370 [`validation`] Validates input/precondition: if (!name) {
@@ -6622,19 +4316,6 @@ sequenceDiagram
     -   L381 [`assign`] Computes/assigns `const whatsappLink` using `input.whatsapp_link.trim`
     -   L385 [`validation`] Validates input/precondition: const specializations = parseJsonArray(input.specializations);
     -   L386 [`validation`] Validates input/precondition: const languages = parseJsonArray(input.languages);
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
 - **Terminal / Side-Effect Statements Executed:**
   - `src.POST` L49 [validation]: Validates input/precondition: if (!locals.admin) {
   - `src.POST` L99 [state_mutation]: Persists/mutates state via `updateDbDesigner`
@@ -6669,8 +4350,6 @@ sequenceDiagram
     Note over Entry: Execute `src.getDbDesignerById` (CC=2)
     Note over Entry: Execute `src.mapRowToDesigner` (CC=17)
     Entry->>advisors: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-039: Update Admin Designers
@@ -7098,13 +4777,11 @@ sequenceDiagram
 1. Execute `src.createDbDestination` (CC=34)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.ensureDestinationPriceColumn` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.getDbDestinationBySlug` (CC=18)
 1. Execute `src.parseJsonArray` (CC=7)
 1. Execute `src.getDbDestinations` (CC=14)
-- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.name || !body.name.trim()) {; Branch in `POST`: if (!body.country || !body.country.trim()) {; Branch in `POST`: if (!body.region || !body.region.trim()) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `createDbDestination`: if (!slug) throw new Error('Destination slug is required');; Branch in `createDbDestination`: if (!data.name) throw new Error('Destination name is required');; Branch in `createDbDestination`: if (!data.country) throw new Error('Country is required');; Branch in `createDbDestination`: if (!data.region) throw new Error('State/Region is required');; Exception handling in `createDbDestination`: throw new Error('Destination slug is required');; Exception handling in `createDbDestination`: throw new Error('Destination name is required');; Exception handling in `createDbDestination`: throw new Error('Country is required');; Exception handling in `createDbDestination`: throw new Error('State/Region is required');; Branch in `getDatabase`: if (db) return db;; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `getDbDestinationBySlug`: if (row) {; Exception handling in `getDbDestinationBySlug`: try {; Exception handling in `getDbDestinationBySlug`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === 'string') {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(',').map((s) => s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category && options.category !== 'all') {; Branch in `getDbDestinations`: if (options.category === 'foreign' || options.category === 'international') {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbDestination` in `POST`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.name || !body.name.trim()) {; Branch in `POST`: if (!body.country || !body.country.trim()) {; Branch in `POST`: if (!body.region || !body.region.trim()) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `createDbDestination`: if (!slug) throw new Error('Destination slug is required');; Branch in `createDbDestination`: if (!data.name) throw new Error('Destination name is required');; Branch in `createDbDestination`: if (!data.country) throw new Error('Country is required');; Branch in `createDbDestination`: if (!data.region) throw new Error('State/Region is required');; Exception handling in `createDbDestination`: throw new Error('Destination slug is required');; Exception handling in `createDbDestination`: throw new Error('Destination name is required');; Exception handling in `createDbDestination`: throw new Error('Country is required');; Exception handling in `createDbDestination`: throw new Error('State/Region is required');; Branch in `getDatabase`: if (db) return db;; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbDestinationBySlug`: if (row) {; Exception handling in `getDbDestinationBySlug`: try {; Exception handling in `getDbDestinationBySlug`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === 'string') {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(',').map((s) => s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category && options.category !== 'all') {; Branch in `getDbDestinations`: if (options.category === 'foreign' || options.category === 'international') {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {
+- **Post-Conditions:** State mutation via `createDbDestination` in `POST`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.POST` (Controller / API Layer, `src/pages/api/admin/destinations.ts:72–152`)    - L73 [`try_catch`] Enters error-handling boundary
@@ -7149,19 +4826,6 @@ sequenceDiagram
     -     L121 [`db_query`] Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN starting_price REAL DEFAULT 125000").run()
     -     L123 [`conditional`] Evaluates business branch condition: if (!cols.some((c: any) => c.name === 'show_price')) {
     -     L124 [`db_query`] Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN show_price INTEGER DEFAULT 1").run();
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -     `src.getDbDestinationBySlug` (Data Access / Repository Layer, `src/lib/cms-db.ts:241–281`)    -     L242 [`try_catch`] Enters error-handling boundary
     -     L243 [`assign`] Computes/assigns `const db` using `getDatabase`
     -     L244 [`db_query`] Executes database query/operation on table(s) destinations: const row = db.prepare('SELECT * FROM destinations WHERE slug = ?').get(slug) as any;
@@ -7207,12 +4871,12 @@ sequenceDiagram
   - `src.ensureDestinationPriceColumn` L119 [db_query]: Executes database query/operation: const cols = db.prepare("PRAGMA table_info(destinations)").all();
   - `src.ensureDestinationPriceColumn` L121 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN starting_price REAL DEFAULT 125000").run()
   - `src.ensureDestinationPriceColumn` L124 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN show_price INTEGER DEFAULT 1").run();
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
   - `src.getDbDestinationBySlug` L244 [db_query]: Executes database query/operation on table(s) destinations: const row = db.prepare('SELECT * FROM destinations WHERE slug = ?').get(slug) as any;
+  - `src.parseJsonArray` L101 [return]: Returns result to caller: return val;
+  - `src.parseJsonArray` L104 [validation]: Validates input/precondition: const parsed = JSON.parse(val);
+  - `src.parseJsonArray` L105 [return]: Returns result to caller: return parsed;
+  - `src.parseJsonArray` L107 [return]: Returns result to caller: return val.split(',').map((s) => s.trim()).filter(Boolean);
+  - `src.parseJsonArray` L110 [return]: Returns result to caller: return fallback;
 
 ```mermaid
 sequenceDiagram
@@ -7223,12 +4887,10 @@ sequenceDiagram
     Note over Entry: Execute `src.createDbDestination` (CC=34)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.ensureDestinationPriceColumn` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.getDbDestinationBySlug` (CC=18)
+    Note over Entry: Execute `src.parseJsonArray` (CC=7)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-043: Update Admin Destinations
@@ -7240,15 +4902,13 @@ sequenceDiagram
 1. Execute `src.reorderDbDestinations` (CC=1)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.toggleDbDestinationActive` (CC=7)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.updateDbDestination` (CC=31)
 1. Execute `src.ensureDestinationPriceColumn` (CC=4)
 1. Execute `src.getDbDestinationBySlug` (CC=18)
 1. Execute `src.parseJsonArray` (CC=7)
 1. Execute `src.getDbDestinations` (CC=14)
-- **Alternate / Exception Flows:** Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === 'reorder' && Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === 'toggle' && body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbDestinationActive`: if (!existing) return false;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `updateDbDestination`: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);; Exception handling in `updateDbDestination`: throw new Error(`Destination not found: ${idOrSlug}`);; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbDestinationBySlug`: if (row) {; Exception handling in `getDbDestinationBySlug`: try {; Exception handling in `getDbDestinationBySlug`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === 'string') {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(',').map((s) => s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category && options.category !== 'all') {; Branch in `getDbDestinations`: if (options.category === 'foreign' || options.category === 'international') {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`; State mutation via `updateDbDestination` in `PUT`; State mutation via `updateStmt.run` in `reorderDbDestinations`
+- **Alternate / Exception Flows:** Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === 'reorder' && Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === 'toggle' && body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbDestinationActive`: if (!existing) return false;; Branch in `updateDbDestination`: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);; Exception handling in `updateDbDestination`: throw new Error(`Destination not found: ${idOrSlug}`);; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbDestinationBySlug`: if (row) {; Exception handling in `getDbDestinationBySlug`: try {; Exception handling in `getDbDestinationBySlug`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === 'string') {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(',').map((s) => s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category && options.category !== 'all') {; Branch in `getDbDestinations`: if (options.category === 'foreign' || options.category === 'international') {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {
+- **Post-Conditions:** State mutation via `updateDbDestination` in `PUT`; State mutation via `updateStmt.run` in `reorderDbDestinations`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.PUT` (Controller / API Layer, `src/pages/api/admin/destinations.ts:154–249`)    - L155 [`try_catch`] Enters error-handling boundary
@@ -7280,7 +4940,7 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -   `src.toggleDbDestinationActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:520–535`)    -   L521 [`assign`] Computes/assigns `const db` using `getDatabase`
+  -   `src.toggleDbDestinationActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:520–535`) **[LEAF]**    -   L521 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L522 [`db_query`] Executes database query/operation on table(s) destinations: const existing = typeof idOrSlug === 'number'
     -   L526 [`conditional`] Evaluates business branch condition: if (!existing) return false;
     -   L526 [`return`] Returns result to caller: return false;
@@ -7288,19 +4948,6 @@ sequenceDiagram
     -   L529 [`db_query`] Executes database query/operation on table(s) destinations: const stmt = typeof idOrSlug === 'number'
     -   L533 [`call`] Calls `stmt.run`
     -   L534 [`return`] Returns result to caller: return true;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -   `src.updateDbDestination` (Data Access / Repository Layer, `src/lib/cms-db.ts:414–467`)    -   L415 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L416 [`validation`] Validates input/precondition: ensureDestinationPriceColumn(db);
     -   L417 [`db_query`] Executes database query/operation on table(s) destinations: const existing = typeof idOrSlug === 'number'
@@ -7356,12 +5003,9 @@ sequenceDiagram
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
   - `src.toggleDbDestinationActive` L522 [db_query]: Executes database query/operation on table(s) destinations: const existing = typeof idOrSlug === 'number'
+  - `src.toggleDbDestinationActive` L526 [return]: Returns result to caller: return false;
   - `src.toggleDbDestinationActive` L529 [db_query]: Executes database query/operation on table(s) destinations: const stmt = typeof idOrSlug === 'number'
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
+  - `src.toggleDbDestinationActive` L534 [return]: Returns result to caller: return true;
   - `src.updateDbDestination` L416 [validation]: Validates input/precondition: ensureDestinationPriceColumn(db);
   - `src.updateDbDestination` L417 [db_query]: Executes database query/operation on table(s) destinations: const existing = typeof idOrSlug === 'number'
   - `src.updateDbDestination` L421 [validation]: Validates input/precondition: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);
@@ -7370,6 +5014,9 @@ sequenceDiagram
   - `src.ensureDestinationPriceColumn` L121 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN starting_price REAL DEFAULT 125000").run()
   - `src.ensureDestinationPriceColumn` L124 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN show_price INTEGER DEFAULT 1").run();
   - `src.getDbDestinationBySlug` L244 [db_query]: Executes database query/operation on table(s) destinations: const row = db.prepare('SELECT * FROM destinations WHERE slug = ?').get(slug) as any;
+  - `src.parseJsonArray` L101 [return]: Returns result to caller: return val;
+  - `src.parseJsonArray` L104 [validation]: Validates input/precondition: const parsed = JSON.parse(val);
+  - `src.parseJsonArray` L105 [return]: Returns result to caller: return parsed;
 
 ```mermaid
 sequenceDiagram
@@ -7380,12 +5027,10 @@ sequenceDiagram
     Note over Entry: Execute `src.reorderDbDestinations` (CC=1)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.toggleDbDestinationActive` (CC=7)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.updateDbDestination` (CC=31)
+    Note over Entry: Execute `src.ensureDestinationPriceColumn` (CC=4)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-044: Delete Admin Destinations
@@ -7396,10 +5041,8 @@ sequenceDiagram
 1. Execute `src.DELETE` (CC=11)
 1. Execute `src.deleteDbDestination` (CC=2)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
-- **Alternate / Exception Flows:** Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbDestination` in `DELETE`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;
+- **Post-Conditions:** State mutation via `deleteDbDestination` in `DELETE`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.DELETE` (Controller / API Layer, `src/pages/api/admin/destinations.ts:251–286`)    - L252 [`try_catch`] Enters error-handling boundary
@@ -7430,30 +5073,12 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
 - **Terminal / Side-Effect Statements Executed:**
   - `src.DELETE` L253 [validation]: Validates input/precondition: if (!locals.admin) {
   - `src.DELETE` L273 [state_mutation]: Persists/mutates state via `deleteDbDestination`
   - `src.deleteDbDestination` L512 [db_query]: Executes database query/operation on table(s) destinations: const stmt = typeof idOrSlug === 'number'
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
 
 ```mermaid
 sequenceDiagram
@@ -7463,12 +5088,8 @@ sequenceDiagram
     Note over Entry: Execute `src.DELETE` (CC=11)
     Note over Entry: Execute `src.deleteDbDestination` (CC=2)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-045: Modify Admin Destinations
@@ -7481,10 +5102,8 @@ sequenceDiagram
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.ensureDestinationPriceColumn` (CC=4)
 1. Execute `src.toggleDbDestinationActive` (CC=7)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
-- **Alternate / Exception Flows:** Branch in `PATCH`: if (!locals.admin) {; Branch in `PATCH`: if (!id) {; Branch in `PATCH`: if (body.action === 'toggle-price') {; Branch in `PATCH`: if (body.action === 'toggle-active') {; Exception handling in `PATCH`: try {; Exception handling in `PATCH`: catch (err: unknown) {; Branch in `toggleDbDestinationPrice`: if (!existing) return false;; Exception handling in `toggleDbDestinationPrice`: try {; Exception handling in `toggleDbDestinationPrice`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `toggleDbDestinationActive`: if (!existing) return false;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `PATCH`: if (!locals.admin) {; Branch in `PATCH`: if (!id) {; Branch in `PATCH`: if (body.action === 'toggle-price') {; Branch in `PATCH`: if (body.action === 'toggle-active') {; Exception handling in `PATCH`: try {; Exception handling in `PATCH`: catch (err: unknown) {; Branch in `toggleDbDestinationPrice`: if (!existing) return false;; Exception handling in `toggleDbDestinationPrice`: try {; Exception handling in `toggleDbDestinationPrice`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `toggleDbDestinationActive`: if (!existing) return false;
+- **Post-Conditions:** Returns deterministic response to caller
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.PATCH` (Controller / API Layer, `src/pages/api/admin/destinations.ts:288–328`)    - L289 [`try_catch`] Enters error-handling boundary
@@ -7529,7 +5148,7 @@ sequenceDiagram
     -     L121 [`db_query`] Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN starting_price REAL DEFAULT 125000").run()
     -     L123 [`conditional`] Evaluates business branch condition: if (!cols.some((c: any) => c.name === 'show_price')) {
     -     L124 [`db_query`] Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN show_price INTEGER DEFAULT 1").run();
-  -   `src.toggleDbDestinationActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:520–535`)    -   L521 [`assign`] Computes/assigns `const db` using `getDatabase`
+  -   `src.toggleDbDestinationActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:520–535`) **[LEAF]**    -   L521 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L522 [`db_query`] Executes database query/operation on table(s) destinations: const existing = typeof idOrSlug === 'number'
     -   L526 [`conditional`] Evaluates business branch condition: if (!existing) return false;
     -   L526 [`return`] Returns result to caller: return false;
@@ -7537,19 +5156,6 @@ sequenceDiagram
     -   L529 [`db_query`] Executes database query/operation on table(s) destinations: const stmt = typeof idOrSlug === 'number'
     -   L533 [`call`] Calls `stmt.run`
     -   L534 [`return`] Returns result to caller: return true;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
 - **Terminal / Side-Effect Statements Executed:**
   - `src.PATCH` L290 [validation]: Validates input/precondition: if (!locals.admin) {
   - `src.toggleDbDestinationPrice` L472 [validation]: Validates input/precondition: ensureDestinationPriceColumn(db);
@@ -7561,12 +5167,9 @@ sequenceDiagram
   - `src.ensureDestinationPriceColumn` L121 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN starting_price REAL DEFAULT 125000").run()
   - `src.ensureDestinationPriceColumn` L124 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN show_price INTEGER DEFAULT 1").run();
   - `src.toggleDbDestinationActive` L522 [db_query]: Executes database query/operation on table(s) destinations: const existing = typeof idOrSlug === 'number'
+  - `src.toggleDbDestinationActive` L526 [return]: Returns result to caller: return false;
   - `src.toggleDbDestinationActive` L529 [db_query]: Executes database query/operation on table(s) destinations: const stmt = typeof idOrSlug === 'number'
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
+  - `src.toggleDbDestinationActive` L534 [return]: Returns result to caller: return true;
 
 ```mermaid
 sequenceDiagram
@@ -7578,11 +5181,8 @@ sequenceDiagram
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.ensureDestinationPriceColumn` (CC=4)
     Note over Entry: Execute `src.toggleDbDestinationActive` (CC=7)
-    Note over Entry: Execute `scripts.run` (CC=9)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-046: Get / List Admin Export
@@ -7911,10 +5511,8 @@ sequenceDiagram
 1. Execute `src.ensureReviewsSchema` (CC=6)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
-- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!name) {; Branch in `POST`: if (!content) {; Branch in `POST`: if (rawAvatar) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `sanitizeString`: if (typeof input !== 'string') {; Branch in `sanitizeHtml`: if (typeof input !== 'string') {; Branch in `createDbReview`: if (!input.reviewer_name || input.reviewer_name.trim() === '') {; Branch in `createDbReview`: if (!input.content || input.content.trim() === '') {; Exception handling in `createDbReview`: try {; Exception handling in `createDbReview`: catch (err: any) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('journey_name')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('whatsapp_available')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('specialization')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('review_team')) {; Exception handling in `ensureReviewsSchema`: try {; Exception handling in `ensureReviewsSchema`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbReview` in `POST`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!name) {; Branch in `POST`: if (!content) {; Branch in `POST`: if (rawAvatar) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `sanitizeString`: if (typeof input !== 'string') {; Branch in `sanitizeHtml`: if (typeof input !== 'string') {; Branch in `createDbReview`: if (!input.reviewer_name || input.reviewer_name.trim() === '') {; Branch in `createDbReview`: if (!input.content || input.content.trim() === '') {; Exception handling in `createDbReview`: try {; Exception handling in `createDbReview`: catch (err: any) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('journey_name')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('whatsapp_available')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('specialization')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('review_team')) {; Exception handling in `ensureReviewsSchema`: try {; Exception handling in `ensureReviewsSchema`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `getDatabase`: if (db) return db;
+- **Post-Conditions:** State mutation via `createDbReview` in `POST`
 - **Data Entities:** reviews
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.POST` (Controller / API Layer, `src/pages/api/admin/reviews.ts:62–138`)    - L63 [`try_catch`] Enters error-handling boundary
@@ -7983,19 +5581,6 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
 - **Terminal / Side-Effect Statements Executed:**
   - `src.POST` L64 [validation]: Validates input/precondition: if (!locals.admin) {
   - `src.POST` L119 [state_mutation]: Persists/mutates state via `createDbReview`
@@ -8012,11 +5597,6 @@ sequenceDiagram
   - `src.ensureReviewsSchema` L101 [db_query]: Executes database query/operation on table(s) reviews: db.exec('ALTER TABLE reviews ADD COLUMN review_team TEXT');
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
 
 ```mermaid
 sequenceDiagram
@@ -8030,8 +5610,6 @@ sequenceDiagram
     Note over Entry: Execute `src.ensureReviewsSchema` (CC=6)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Entry->>reviews: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-050: Update Admin Reviews
@@ -8046,13 +5624,11 @@ sequenceDiagram
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.getDbReviewById` (CC=10)
 1. Execute `src.ensureDefaultReviews` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.toggleDbReviewStatus` (CC=4)
 1. Execute `src.sanitizeString` (CC=2)
 1. Execute `src.sanitizeHtml` (CC=2)
-- **Alternate / Exception Flows:** Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (!id || isNaN(id)) {; Branch in `PUT`: if (body.action === 'update_avatar' || body.action === 'update_photo') {; Branch in `PUT`: if (!raw) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `updateDbReview`: if (!existing) {; Exception handling in `updateDbReview`: try {; Exception handling in `updateDbReview`: catch (err: any) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('journey_name')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('whatsapp_available')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('specialization')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('review_team')) {; Exception handling in `ensureReviewsSchema`: try {; Exception handling in `ensureReviewsSchema`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `getDatabase`: if (db) return db;; Branch in `getDbReviewById`: if (!row) return null;; Exception handling in `getDbReviewById`: try {; Exception handling in `getDbReviewById`: catch (err) {; Branch in `ensureDefaultReviews`: if (countRow && countRow.count > 0) {; Exception handling in `ensureDefaultReviews`: try {; Exception handling in `ensureDefaultReviews`: catch (err) {; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `toggleDbReviewStatus`: if (res.changes === 0) {; Exception handling in `toggleDbReviewStatus`: try {; Exception handling in `toggleDbReviewStatus`: catch (err: any) {; Branch in `sanitizeString`: if (typeof input !== 'string') {; Branch in `sanitizeHtml`: if (typeof input !== 'string') {
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `insertMany` in `ensureDefaultReviews`; State mutation via `insertStmt.run` in `ensureDefaultReviews`; State mutation via `pending.delete` in `run`; State mutation via `updateDbReview` in `PUT`
+- **Alternate / Exception Flows:** Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (!id || isNaN(id)) {; Branch in `PUT`: if (body.action === 'update_avatar' || body.action === 'update_photo') {; Branch in `PUT`: if (!raw) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `updateDbReview`: if (!existing) {; Exception handling in `updateDbReview`: try {; Exception handling in `updateDbReview`: catch (err: any) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('journey_name')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('whatsapp_available')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('specialization')) {; Branch in `ensureReviewsSchema`: if (!colNames.includes('review_team')) {; Exception handling in `ensureReviewsSchema`: try {; Exception handling in `ensureReviewsSchema`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `getDatabase`: if (db) return db;; Branch in `getDbReviewById`: if (!row) return null;; Exception handling in `getDbReviewById`: try {; Exception handling in `getDbReviewById`: catch (err) {; Branch in `ensureDefaultReviews`: if (countRow && countRow.count > 0) {; Exception handling in `ensureDefaultReviews`: try {; Exception handling in `ensureDefaultReviews`: catch (err) {; Branch in `toggleDbReviewStatus`: if (res.changes === 0) {; Exception handling in `toggleDbReviewStatus`: try {; Exception handling in `toggleDbReviewStatus`: catch (err: any) {; Branch in `sanitizeString`: if (typeof input !== 'string') {; Branch in `sanitizeHtml`: if (typeof input !== 'string') {
+- **Post-Conditions:** State mutation via `insertMany` in `ensureDefaultReviews`; State mutation via `insertStmt.run` in `ensureDefaultReviews`; State mutation via `updateDbReview` in `PUT`
 - **Data Entities:** reviews
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.PUT` (Controller / API Layer, `src/pages/api/admin/reviews.ts:140–257`)    - L141 [`try_catch`] Enters error-handling boundary
@@ -8135,19 +5711,6 @@ sequenceDiagram
     -       L217 [`assign`] Computes/assigns `const insertMany` using `db.transaction`
     -       L240 [`state_mutation`] Persists/mutates state via `insertMany`
     -       L242 [`call`] Calls `console.error`
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -   `src.toggleDbReviewStatus` (Data Access / Repository Layer, `src/lib/reviews.ts:479–496`) **[LEAF]**    -   L480 [`try_catch`] Enters error-handling boundary
     -   L481 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L482 [`db_query`] Executes database query/operation on table(s) reviews: const stmt = db.prepare(`
@@ -8197,8 +5760,6 @@ sequenceDiagram
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.getDbReviewById` (CC=10)
     Entry->>reviews: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-051: Delete Admin Reviews
@@ -8209,10 +5770,8 @@ sequenceDiagram
 1. Execute `src.DELETE` (CC=8)
 1. Execute `src.deleteDbReview` (CC=3)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
-- **Alternate / Exception Flows:** Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id || isNaN(id)) {; Branch in `DELETE`: if (!result.success) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `deleteDbReview`: if (res.changes === 0) {; Exception handling in `deleteDbReview`: try {; Exception handling in `deleteDbReview`: catch (err: any) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbReview` in `DELETE`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id || isNaN(id)) {; Branch in `DELETE`: if (!result.success) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `deleteDbReview`: if (res.changes === 0) {; Exception handling in `deleteDbReview`: try {; Exception handling in `deleteDbReview`: catch (err: any) {; Branch in `getDatabase`: if (db) return db;
+- **Post-Conditions:** State mutation via `deleteDbReview` in `DELETE`
 - **Data Entities:** reviews
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.DELETE` (Controller / API Layer, `src/pages/api/admin/reviews.ts:259–296`)    - L260 [`try_catch`] Enters error-handling boundary
@@ -8248,30 +5807,12 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
 - **Terminal / Side-Effect Statements Executed:**
   - `src.DELETE` L261 [validation]: Validates input/precondition: if (!locals.admin) {
   - `src.DELETE` L277 [state_mutation]: Persists/mutates state via `deleteDbReview`
   - `src.deleteDbReview` L504 [state_mutation]: Persists/mutates state via `db.prepare` affecting reviews
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
 
 ```mermaid
 sequenceDiagram
@@ -8281,11 +5822,7 @@ sequenceDiagram
     Note over Entry: Execute `src.DELETE` (CC=8)
     Note over Entry: Execute `src.deleteDbReview` (CC=3)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Entry->>reviews: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-052: Get / List Admin Setup 2fa
@@ -9164,8 +6701,6 @@ sequenceDiagram
 1. Execute `src.POST` (CC=13)
 1. Execute `src.createDbTheme` (CC=14)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.getDbThemeBySlug` (CC=2)
 1. Execute `src.getDbThemes` (CC=6)
 1. Execute `src.getDbDestinations` (CC=14)
@@ -9173,8 +6708,8 @@ sequenceDiagram
 1. Execute `src.getDbTours` (CC=14)
 1. Execute `src.ensureTourColumns` (CC=4)
 1. Execute `src.ensureTourContentSeeded` (CC=21)
-- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.name || !body.name.trim()) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `createDbTheme`: if (!slug) throw new Error('Theme slug is required');; Branch in `createDbTheme`: if (!data.name) throw new Error('Theme name is required');; Exception handling in `createDbTheme`: throw new Error('Theme slug is required');; Exception handling in `createDbTheme`: throw new Error('Theme name is required');; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `getDbThemes`: if (options?.onlyActive) {; Branch in `getDbThemes`: if (options?.search) {; Branch in `getDbThemes`: if (rows && rows.length > 0) {; Exception handling in `getDbThemes`: try {; Exception handling in `getDbThemes`: catch (err) {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category && options.category !== 'all') {; Branch in `getDbDestinations`: if (options.category === 'foreign' || options.category === 'international') {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbTours`: if (!tourContentSeeded) {; Branch in `getDbTours`: if (options?.onlyActive) {; Branch in `getDbTours`: if (options?.onlySignature) {; Branch in `getDbTours`: if (options?.theme && options.theme !== 'all') {; Exception handling in `getDbTours`: try {; Exception handling in `getDbTours`: catch (err) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `ensureTourContentSeeded`: if (!tableExists) return;; Branch in `ensureTourContentSeeded`: if (row) {; Branch in `ensureTourContentSeeded`: if (!ov && st.overview) {; Branch in `ensureTourContentSeeded`: if ((!hl || hl === '[]') && st.highlights?.length) {; Exception handling in `ensureTourContentSeeded`: try {; Exception handling in `ensureTourContentSeeded`: catch (err) {
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbTheme` in `POST`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`
+- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.name || !body.name.trim()) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `createDbTheme`: if (!slug) throw new Error('Theme slug is required');; Branch in `createDbTheme`: if (!data.name) throw new Error('Theme name is required');; Exception handling in `createDbTheme`: throw new Error('Theme slug is required');; Exception handling in `createDbTheme`: throw new Error('Theme name is required');; Branch in `getDatabase`: if (db) return db;; Branch in `getDbThemes`: if (options?.onlyActive) {; Branch in `getDbThemes`: if (options?.search) {; Branch in `getDbThemes`: if (rows && rows.length > 0) {; Exception handling in `getDbThemes`: try {; Exception handling in `getDbThemes`: catch (err) {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category && options.category !== 'all') {; Branch in `getDbDestinations`: if (options.category === 'foreign' || options.category === 'international') {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbTours`: if (!tourContentSeeded) {; Branch in `getDbTours`: if (options?.onlyActive) {; Branch in `getDbTours`: if (options?.onlySignature) {; Branch in `getDbTours`: if (options?.theme && options.theme !== 'all') {; Exception handling in `getDbTours`: try {; Exception handling in `getDbTours`: catch (err) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `ensureTourContentSeeded`: if (!tableExists) return;; Branch in `ensureTourContentSeeded`: if (row) {; Branch in `ensureTourContentSeeded`: if (!ov && st.overview) {; Branch in `ensureTourContentSeeded`: if ((!hl || hl === '[]') && st.highlights?.length) {; Exception handling in `ensureTourContentSeeded`: try {; Exception handling in `ensureTourContentSeeded`: catch (err) {
+- **Post-Conditions:** State mutation via `createDbTheme` in `POST`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.POST` (Controller / API Layer, `src/pages/api/admin/themes.ts:49–83`)    - L50 [`try_catch`] Enters error-handling boundary
@@ -9210,19 +6745,6 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -     `src.getDbThemeBySlug` (Data Access / Repository Layer, `src/lib/cms-db.ts:1199–1202`)    -     L1200 [`assign`] Computes/assigns `const themes` using `getDbThemes`
     -     L1201 [`return`] Returns result to caller: return themes.find((t) => t.slug === slug) || null;
   -       `src.getDbThemes` (Data Access / Repository Layer, `src/lib/cms-db.ts:1117–1197`)    -       L1118 [`try_catch`] Enters error-handling boundary
@@ -9288,11 +6810,6 @@ sequenceDiagram
   - `src.createDbTheme` L1219 [db_query]: Executes database query/operation on table(s) travel_themes: const stmt = db.prepare(`
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
   - `src.getDbThemes` L1120 [db_query]: Executes database query/operation on table(s) travel_themes: let query = 'SELECT * FROM travel_themes WHERE 1=1';
   - `src.getDbThemes` L1135 [db_query]: Executes database query/operation: const rows = db.prepare(query).all(...params) as any[];
   - `src.getDbDestinations` L139 [validation]: Validates input/precondition: ensureDestinationPriceColumn(db);
@@ -9300,6 +6817,11 @@ sequenceDiagram
   - `src.getDbDestinations` L164 [db_query]: Executes database query/operation: const rows = db.prepare(query).all(...params) as any[];
   - `src.ensureDestinationPriceColumn` L119 [db_query]: Executes database query/operation: const cols = db.prepare("PRAGMA table_info(destinations)").all();
   - `src.ensureDestinationPriceColumn` L121 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN starting_price REAL DEFAULT 125000").run()
+  - `src.ensureDestinationPriceColumn` L124 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN show_price INTEGER DEFAULT 1").run();
+  - `src.getDbTours` L638 [validation]: Validates input/precondition: ensureTourColumns(db);
+  - `src.getDbTours` L641 [validation]: Validates input/precondition: ensureTourContentSeeded();
+  - `src.getDbTours` L643 [db_query]: Executes database query/operation on table(s) tours: let query = 'SELECT * FROM tours WHERE 1=1';
+  - `src.getDbTours` L667 [db_query]: Executes database query/operation: const rows = db.prepare(query).all(...params) as any[];
 
 ```mermaid
 sequenceDiagram
@@ -9309,13 +6831,11 @@ sequenceDiagram
     Note over Entry: Execute `src.POST` (CC=13)
     Note over Entry: Execute `src.createDbTheme` (CC=14)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Note over Entry: Execute `src.getDbThemeBySlug` (CC=2)
+    Note over Entry: Execute `src.getDbThemes` (CC=6)
+    Note over Entry: Execute `src.getDbDestinations` (CC=14)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-062: Update Admin Themes
@@ -9327,8 +6847,6 @@ sequenceDiagram
 1. Execute `src.reorderDbThemes` (CC=1)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.toggleDbThemeActive` (CC=7)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.updateDbTheme` (CC=10)
 1. Execute `src.getDbThemeBySlug` (CC=2)
 1. Execute `src.getDbThemes` (CC=6)
@@ -9337,8 +6855,8 @@ sequenceDiagram
 1. Execute `src.getDbTours` (CC=14)
 1. Execute `src.ensureTourColumns` (CC=4)
 1. Execute `src.ensureTourContentSeeded` (CC=21)
-- **Alternate / Exception Flows:** Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === 'reorder' && Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === 'toggle' && body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbThemeActive`: if (!existing) return false;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `updateDbTheme`: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);; Exception handling in `updateDbTheme`: throw new Error(`Theme not found: ${idOrSlug}`);; Branch in `getDbThemes`: if (options?.onlyActive) {; Branch in `getDbThemes`: if (options?.search) {; Branch in `getDbThemes`: if (rows && rows.length > 0) {; Exception handling in `getDbThemes`: try {; Exception handling in `getDbThemes`: catch (err) {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category && options.category !== 'all') {; Branch in `getDbDestinations`: if (options.category === 'foreign' || options.category === 'international') {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbTours`: if (!tourContentSeeded) {; Branch in `getDbTours`: if (options?.onlyActive) {; Branch in `getDbTours`: if (options?.onlySignature) {; Branch in `getDbTours`: if (options?.theme && options.theme !== 'all') {; Exception handling in `getDbTours`: try {; Exception handling in `getDbTours`: catch (err) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `ensureTourContentSeeded`: if (!tableExists) return;; Branch in `ensureTourContentSeeded`: if (row) {; Branch in `ensureTourContentSeeded`: if (!ov && st.overview) {; Branch in `ensureTourContentSeeded`: if ((!hl || hl === '[]') && st.highlights?.length) {; Exception handling in `ensureTourContentSeeded`: try {; Exception handling in `ensureTourContentSeeded`: catch (err) {
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`; State mutation via `updateDbTheme` in `PUT`; State mutation via `updateStmt.run` in `reorderDbThemes`
+- **Alternate / Exception Flows:** Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === 'reorder' && Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === 'toggle' && body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbThemeActive`: if (!existing) return false;; Branch in `updateDbTheme`: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);; Exception handling in `updateDbTheme`: throw new Error(`Theme not found: ${idOrSlug}`);; Branch in `getDbThemes`: if (options?.onlyActive) {; Branch in `getDbThemes`: if (options?.search) {; Branch in `getDbThemes`: if (rows && rows.length > 0) {; Exception handling in `getDbThemes`: try {; Exception handling in `getDbThemes`: catch (err) {; Branch in `getDbDestinations`: if (options?.onlyActive) {; Branch in `getDbDestinations`: if (options?.category && options.category !== 'all') {; Branch in `getDbDestinations`: if (options.category === 'foreign' || options.category === 'international') {; Branch in `getDbDestinations`: if (options?.search) {; Exception handling in `getDbDestinations`: try {; Exception handling in `getDbDestinations`: catch (err) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'starting_price')) {; Branch in `ensureDestinationPriceColumn`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureDestinationPriceColumn`: try {; Exception handling in `ensureDestinationPriceColumn`: catch (err) {; Branch in `getDbTours`: if (!tourContentSeeded) {; Branch in `getDbTours`: if (options?.onlyActive) {; Branch in `getDbTours`: if (options?.onlySignature) {; Branch in `getDbTours`: if (options?.theme && options.theme !== 'all') {; Exception handling in `getDbTours`: try {; Exception handling in `getDbTours`: catch (err) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `ensureTourContentSeeded`: if (!tableExists) return;; Branch in `ensureTourContentSeeded`: if (row) {; Branch in `ensureTourContentSeeded`: if (!ov && st.overview) {; Branch in `ensureTourContentSeeded`: if ((!hl || hl === '[]') && st.highlights?.length) {; Exception handling in `ensureTourContentSeeded`: try {; Exception handling in `ensureTourContentSeeded`: catch (err) {
+- **Post-Conditions:** State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`; State mutation via `updateDbTheme` in `PUT`; State mutation via `updateStmt.run` in `reorderDbThemes`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.PUT` (Controller / API Layer, `src/pages/api/admin/themes.ts:85–139`)    - L86 [`try_catch`] Enters error-handling boundary
@@ -9370,7 +6888,7 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -   `src.toggleDbThemeActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:1281–1296`)    -   L1282 [`assign`] Computes/assigns `const db` using `getDatabase`
+  -   `src.toggleDbThemeActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:1281–1296`) **[LEAF]**    -   L1282 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L1283 [`db_query`] Executes database query/operation on table(s) travel_themes: const existing = typeof idOrSlug === 'number'
     -   L1287 [`conditional`] Evaluates business branch condition: if (!existing) return false;
     -   L1287 [`return`] Returns result to caller: return false;
@@ -9378,19 +6896,6 @@ sequenceDiagram
     -   L1290 [`db_query`] Executes database query/operation on table(s) travel_themes: const stmt = typeof idOrSlug === 'number'
     -   L1294 [`call`] Calls `stmt.run`
     -   L1295 [`return`] Returns result to caller: return true;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -   `src.updateDbTheme` (Data Access / Repository Layer, `src/lib/cms-db.ts:1246–1269`)    -   L1247 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L1248 [`db_query`] Executes database query/operation on table(s) travel_themes: const existing = typeof idOrSlug === 'number'
     -   L1252 [`validation`] Validates input/precondition: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);
@@ -9466,12 +6971,9 @@ sequenceDiagram
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
   - `src.toggleDbThemeActive` L1283 [db_query]: Executes database query/operation on table(s) travel_themes: const existing = typeof idOrSlug === 'number'
+  - `src.toggleDbThemeActive` L1287 [return]: Returns result to caller: return false;
   - `src.toggleDbThemeActive` L1290 [db_query]: Executes database query/operation on table(s) travel_themes: const stmt = typeof idOrSlug === 'number'
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
+  - `src.toggleDbThemeActive` L1295 [return]: Returns result to caller: return true;
   - `src.updateDbTheme` L1248 [db_query]: Executes database query/operation on table(s) travel_themes: const existing = typeof idOrSlug === 'number'
   - `src.updateDbTheme` L1252 [validation]: Validates input/precondition: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);
   - `src.updateDbTheme` L1261 [db_query]: Executes database query/operation on table(s) travel_themes: db.prepare(`
@@ -9480,6 +6982,9 @@ sequenceDiagram
   - `src.getDbDestinations` L139 [validation]: Validates input/precondition: ensureDestinationPriceColumn(db);
   - `src.getDbDestinations` L140 [db_query]: Executes database query/operation on table(s) destinations: let query = 'SELECT * FROM destinations WHERE 1=1';
   - `src.getDbDestinations` L164 [db_query]: Executes database query/operation: const rows = db.prepare(query).all(...params) as any[];
+  - `src.ensureDestinationPriceColumn` L119 [db_query]: Executes database query/operation: const cols = db.prepare("PRAGMA table_info(destinations)").all();
+  - `src.ensureDestinationPriceColumn` L121 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN starting_price REAL DEFAULT 125000").run()
+  - `src.ensureDestinationPriceColumn` L124 [db_query]: Executes database query/operation on table(s) destinations: db.prepare("ALTER TABLE destinations ADD COLUMN show_price INTEGER DEFAULT 1").run();
 
 ```mermaid
 sequenceDiagram
@@ -9490,12 +6995,10 @@ sequenceDiagram
     Note over Entry: Execute `src.reorderDbThemes` (CC=1)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.toggleDbThemeActive` (CC=7)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.updateDbTheme` (CC=10)
+    Note over Entry: Execute `src.getDbThemeBySlug` (CC=2)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-063: Delete Admin Themes
@@ -9506,10 +7009,8 @@ sequenceDiagram
 1. Execute `src.DELETE` (CC=11)
 1. Execute `src.deleteDbTheme` (CC=2)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
-- **Alternate / Exception Flows:** Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbTheme` in `DELETE`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;
+- **Post-Conditions:** State mutation via `deleteDbTheme` in `DELETE`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.DELETE` (Controller / API Layer, `src/pages/api/admin/themes.ts:141–176`)    - L142 [`try_catch`] Enters error-handling boundary
@@ -9540,30 +7041,12 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
 - **Terminal / Side-Effect Statements Executed:**
   - `src.DELETE` L143 [validation]: Validates input/precondition: if (!locals.admin) {
   - `src.DELETE` L163 [state_mutation]: Persists/mutates state via `deleteDbTheme`
   - `src.deleteDbTheme` L1273 [db_query]: Executes database query/operation on table(s) travel_themes: const stmt = typeof idOrSlug === 'number'
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
 
 ```mermaid
 sequenceDiagram
@@ -9573,12 +7056,8 @@ sequenceDiagram
     Note over Entry: Execute `src.DELETE` (CC=11)
     Note over Entry: Execute `src.deleteDbTheme` (CC=2)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-064: Get / List Admin Tours
@@ -9745,13 +7224,11 @@ sequenceDiagram
 1. Execute `src.createDbTour` (CC=37)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.ensureTourColumns` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.saveDbTourItinerary` (CC=1)
 1. Execute `src.getDbTourById` (CC=12)
 1. Execute `src.parseJsonArray` (CC=7)
-- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.title || !body.title.trim()) {; Branch in `POST`: if (isNaN(durationDays) || durationDays < 3 || durationDays > 15) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `parseItineraryDays`: if (!Array.isArray(rawDays)) return [];; Branch in `createDbTour`: if (!slug) throw new Error('Tour slug is required');; Branch in `createDbTour`: if (!data.title) throw new Error('Tour title is required');; Branch in `createDbTour`: if (newId && Array.isArray(data.itinerary) && data.itinerary.length > 0) {; Exception handling in `createDbTour`: throw new Error('Tour slug is required');; Exception handling in `createDbTour`: throw new Error('Tour title is required');; Branch in `getDatabase`: if (db) return db;; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `getDbTourById`: if (!r) return null;; Exception handling in `getDbTourById`: try {; Exception handling in `getDbTourById`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === 'string') {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(',').map((s) => s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbTour` in `POST`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `createDbTour`
+- **Alternate / Exception Flows:** Branch in `POST`: if (!locals.admin) {; Branch in `POST`: if (!body.title || !body.title.trim()) {; Branch in `POST`: if (isNaN(durationDays) || durationDays < 3 || durationDays > 15) {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `parseItineraryDays`: if (!Array.isArray(rawDays)) return [];; Branch in `createDbTour`: if (!slug) throw new Error('Tour slug is required');; Branch in `createDbTour`: if (!data.title) throw new Error('Tour title is required');; Branch in `createDbTour`: if (newId && Array.isArray(data.itinerary) && data.itinerary.length > 0) {; Exception handling in `createDbTour`: throw new Error('Tour slug is required');; Exception handling in `createDbTour`: throw new Error('Tour title is required');; Branch in `getDatabase`: if (db) return db;; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `getDbTourById`: if (!r) return null;; Exception handling in `getDbTourById`: try {; Exception handling in `getDbTourById`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === 'string') {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(',').map((s) => s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {
+- **Post-Conditions:** State mutation via `createDbTour` in `POST`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `saveDbTourItinerary` in `createDbTour`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.POST` (Controller / API Layer, `src/pages/api/admin/tours.ts:92–188`)    - L93 [`try_catch`] Enters error-handling boundary
@@ -9799,19 +7276,6 @@ sequenceDiagram
     -     L619 [`db_query`] Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN thumbnail_image TEXT").run();
     -     L621 [`conditional`] Evaluates business branch condition: if (!cols.some((c: any) => c.name === 'show_price')) {
     -     L622 [`db_query`] Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN show_price INTEGER DEFAULT 1").run();
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -     `src.saveDbTourItinerary` (Data Access / Repository Layer, `src/lib/cms-db.ts:778–816`) **[LEAF]**    -     L779 [`assign`] Computes/assigns `const db` using `getDatabase`
     -     L780 [`db_query`] Executes database query/operation on table(s) itinerary_days: const tx = db.transaction(() => {
     -     L815 [`call`] Calls `tx`
@@ -9853,9 +7317,9 @@ sequenceDiagram
   - `src.ensureTourColumns` L617 [db_query]: Executes database query/operation: const cols = db.prepare("PRAGMA table_info(tours)").all();
   - `src.ensureTourColumns` L619 [db_query]: Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN thumbnail_image TEXT").run();
   - `src.ensureTourColumns` L622 [db_query]: Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN show_price INTEGER DEFAULT 1").run();
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
+  - `src.saveDbTourItinerary` L780 [db_query]: Executes database query/operation on table(s) itinerary_days: const tx = db.transaction(() => {
+  - `src.getDbTourById` L821 [validation]: Validates input/precondition: ensureTourColumns(db);
+  - `src.getDbTourById` L822 [db_query]: Executes database query/operation on table(s) tours: const r = db.prepare('SELECT * FROM tours WHERE id = ?').get(id) as any;
 
 ```mermaid
 sequenceDiagram
@@ -9867,11 +7331,9 @@ sequenceDiagram
     Note over Entry: Execute `src.createDbTour` (CC=37)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.ensureTourColumns` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
+    Note over Entry: Execute `src.saveDbTourItinerary` (CC=1)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-066: Update Admin Tours
@@ -9883,15 +7345,13 @@ sequenceDiagram
 1. Execute `src.reorderDbTours` (CC=1)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.toggleDbTourActive` (CC=7)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.updateDbTour` (CC=37)
 1. Execute `src.ensureTourColumns` (CC=4)
 1. Execute `src.saveDbTourItinerary` (CC=1)
 1. Execute `src.getDbTourById` (CC=12)
 1. Execute `src.parseJsonArray` (CC=7)
-- **Alternate / Exception Flows:** Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === 'reorder' && Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === 'toggle' && body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbTourActive`: if (!existing) return false;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `updateDbTour`: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);; Branch in `updateDbTour`: if (Array.isArray(data.itinerary)) {; Exception handling in `updateDbTour`: throw new Error(`Tour not found: ${idOrSlug}`);; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `getDbTourById`: if (!r) return null;; Exception handling in `getDbTourById`: try {; Exception handling in `getDbTourById`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === 'string') {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(',').map((s) => s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `updateDbTour`; State mutation via `updateDbTour` in `PUT`; State mutation via `updateStmt.run` in `reorderDbTours`
+- **Alternate / Exception Flows:** Branch in `PUT`: if (!locals.admin) {; Branch in `PUT`: if (body.action === 'reorder' && Array.isArray(body.orderList)) {; Branch in `PUT`: if (body.action === 'toggle' && body.id !== undefined) {; Branch in `PUT`: if (!body.id) {; Exception handling in `PUT`: try {; Exception handling in `PUT`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `toggleDbTourActive`: if (!existing) return false;; Branch in `updateDbTour`: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);; Branch in `updateDbTour`: if (Array.isArray(data.itinerary)) {; Exception handling in `updateDbTour`: throw new Error(`Tour not found: ${idOrSlug}`);; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `getDbTourById`: if (!r) return null;; Exception handling in `getDbTourById`: try {; Exception handling in `getDbTourById`: catch (err) {; Branch in `parseJsonArray`: if (Array.isArray(val)) return val;; Branch in `parseJsonArray`: if (typeof val === 'string') {; Branch in `parseJsonArray`: if (Array.isArray(parsed)) return parsed;; Branch in `parseJsonArray`: if (val.trim()) return val.split(',').map((s) => s.trim()).filter(Boolean);; Exception handling in `parseJsonArray`: try {; Exception handling in `parseJsonArray`: catch {
+- **Post-Conditions:** State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `saveDbTourItinerary` in `updateDbTour`; State mutation via `updateDbTour` in `PUT`; State mutation via `updateStmt.run` in `reorderDbTours`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.PUT` (Controller / API Layer, `src/pages/api/admin/tours.ts:190–298`)    - L191 [`try_catch`] Enters error-handling boundary
@@ -9923,7 +7383,7 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -   `src.toggleDbTourActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:1082–1097`)    -   L1083 [`assign`] Computes/assigns `const db` using `getDatabase`
+  -   `src.toggleDbTourActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:1082–1097`) **[LEAF]**    -   L1083 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L1084 [`db_query`] Executes database query/operation on table(s) tours: const existing = typeof idOrSlug === 'number'
     -   L1088 [`conditional`] Evaluates business branch condition: if (!existing) return false;
     -   L1088 [`return`] Returns result to caller: return false;
@@ -9931,19 +7391,6 @@ sequenceDiagram
     -   L1091 [`db_query`] Executes database query/operation on table(s) tours: const stmt = typeof idOrSlug === 'number'
     -   L1095 [`call`] Calls `stmt.run`
     -   L1096 [`return`] Returns result to caller: return true;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -   `src.updateDbTour` (Data Access / Repository Layer, `src/lib/cms-db.ts:994–1051`)    -   L995 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L996 [`validation`] Validates input/precondition: ensureTourColumns(db);
     -   L997 [`db_query`] Executes database query/operation on table(s) tours: const existing = typeof idOrSlug === 'number'
@@ -9992,12 +7439,9 @@ sequenceDiagram
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
   - `src.toggleDbTourActive` L1084 [db_query]: Executes database query/operation on table(s) tours: const existing = typeof idOrSlug === 'number'
+  - `src.toggleDbTourActive` L1088 [return]: Returns result to caller: return false;
   - `src.toggleDbTourActive` L1091 [db_query]: Executes database query/operation on table(s) tours: const stmt = typeof idOrSlug === 'number'
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
+  - `src.toggleDbTourActive` L1096 [return]: Returns result to caller: return true;
   - `src.updateDbTour` L996 [validation]: Validates input/precondition: ensureTourColumns(db);
   - `src.updateDbTour` L997 [db_query]: Executes database query/operation on table(s) tours: const existing = typeof idOrSlug === 'number'
   - `src.updateDbTour` L1001 [validation]: Validates input/precondition: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);
@@ -10006,6 +7450,9 @@ sequenceDiagram
   - `src.ensureTourColumns` L617 [db_query]: Executes database query/operation: const cols = db.prepare("PRAGMA table_info(tours)").all();
   - `src.ensureTourColumns` L619 [db_query]: Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN thumbnail_image TEXT").run();
   - `src.ensureTourColumns` L622 [db_query]: Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN show_price INTEGER DEFAULT 1").run();
+  - `src.saveDbTourItinerary` L780 [db_query]: Executes database query/operation on table(s) itinerary_days: const tx = db.transaction(() => {
+  - `src.getDbTourById` L821 [validation]: Validates input/precondition: ensureTourColumns(db);
+  - `src.getDbTourById` L822 [db_query]: Executes database query/operation on table(s) tours: const r = db.prepare('SELECT * FROM tours WHERE id = ?').get(id) as any;
 
 ```mermaid
 sequenceDiagram
@@ -10016,12 +7463,10 @@ sequenceDiagram
     Note over Entry: Execute `src.reorderDbTours` (CC=1)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.toggleDbTourActive` (CC=7)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.updateDbTour` (CC=37)
+    Note over Entry: Execute `src.ensureTourColumns` (CC=4)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-067: Delete Admin Tours
@@ -10032,10 +7477,8 @@ sequenceDiagram
 1. Execute `src.DELETE` (CC=11)
 1. Execute `src.deleteDbTour` (CC=2)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
-- **Alternate / Exception Flows:** Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbTour` in `DELETE`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `DELETE`: if (!locals.admin) {; Branch in `DELETE`: if (!id) {; Branch in `DELETE`: if (!id) {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: try {; Exception handling in `DELETE`: catch {; Exception handling in `DELETE`: catch (err: unknown) {; Branch in `getDatabase`: if (db) return db;
+- **Post-Conditions:** State mutation via `deleteDbTour` in `DELETE`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.DELETE` (Controller / API Layer, `src/pages/api/admin/tours.ts:300–335`)    - L301 [`try_catch`] Enters error-handling boundary
@@ -10066,30 +7509,12 @@ sequenceDiagram
     -     L25 [`call`] Calls `db.pragma`
     -     L26 [`call`] Calls `db.pragma`
     -     L28 [`return`] Returns result to caller: return db;
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
 - **Terminal / Side-Effect Statements Executed:**
   - `src.DELETE` L302 [validation]: Validates input/precondition: if (!locals.admin) {
   - `src.DELETE` L322 [state_mutation]: Persists/mutates state via `deleteDbTour`
   - `src.deleteDbTour` L1055 [db_query]: Executes database query/operation on table(s) tours: const stmt = typeof idOrSlug === 'number'
   - `src.getDatabase` L11 [return]: Returns result to caller: return db;
   - `src.getDatabase` L28 [return]: Returns result to caller: return db;
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
 
 ```mermaid
 sequenceDiagram
@@ -10099,12 +7524,8 @@ sequenceDiagram
     Note over Entry: Execute `src.DELETE` (CC=11)
     Note over Entry: Execute `src.deleteDbTour` (CC=2)
     Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-068: Modify Admin Tours
@@ -10116,11 +7537,9 @@ sequenceDiagram
 1. Execute `src.toggleDbTourPrice` (CC=9)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.ensureTourColumns` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.toggleDbTourActive` (CC=7)
-- **Alternate / Exception Flows:** Branch in `PATCH`: if (!locals.admin) {; Branch in `PATCH`: if (!id) {; Branch in `PATCH`: if (body.action === 'toggle-price') {; Branch in `PATCH`: if (body.action === 'toggle-active') {; Exception handling in `PATCH`: try {; Exception handling in `PATCH`: catch (err: unknown) {; Branch in `toggleDbTourPrice`: if (!existing) return false;; Branch in `getDatabase`: if (db) return db;; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `toggleDbTourActive`: if (!existing) return false;
-- **Post-Conditions:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `PATCH`: if (!locals.admin) {; Branch in `PATCH`: if (!id) {; Branch in `PATCH`: if (body.action === 'toggle-price') {; Branch in `PATCH`: if (body.action === 'toggle-active') {; Exception handling in `PATCH`: try {; Exception handling in `PATCH`: catch (err: unknown) {; Branch in `toggleDbTourPrice`: if (!existing) return false;; Branch in `getDatabase`: if (db) return db;; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'thumbnail_image')) {; Branch in `ensureTourColumns`: if (!cols.some((c: any) => c.name === 'show_price')) {; Exception handling in `ensureTourColumns`: try {; Exception handling in `ensureTourColumns`: catch (err) {; Branch in `toggleDbTourActive`: if (!existing) return false;
+- **Post-Conditions:** Returns deterministic response to caller
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.PATCH` (Controller / API Layer, `src/pages/api/admin/tours.ts:337–377`)    - L338 [`try_catch`] Enters error-handling boundary
@@ -10163,19 +7582,6 @@ sequenceDiagram
     -     L619 [`db_query`] Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN thumbnail_image TEXT").run();
     -     L621 [`conditional`] Evaluates business branch condition: if (!cols.some((c: any) => c.name === 'show_price')) {
     -     L622 [`db_query`] Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN show_price INTEGER DEFAULT 1").run();
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -   `src.toggleDbTourActive` (Data Access / Repository Layer, `src/lib/cms-db.ts:1082–1097`) **[LEAF]**    -   L1083 [`assign`] Computes/assigns `const db` using `getDatabase`
     -   L1084 [`db_query`] Executes database query/operation on table(s) tours: const existing = typeof idOrSlug === 'number'
     -   L1088 [`conditional`] Evaluates business branch condition: if (!existing) return false;
@@ -10194,11 +7600,6 @@ sequenceDiagram
   - `src.ensureTourColumns` L617 [db_query]: Executes database query/operation: const cols = db.prepare("PRAGMA table_info(tours)").all();
   - `src.ensureTourColumns` L619 [db_query]: Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN thumbnail_image TEXT").run();
   - `src.ensureTourColumns` L622 [db_query]: Executes database query/operation on table(s) tours: db.prepare("ALTER TABLE tours ADD COLUMN show_price INTEGER DEFAULT 1").run();
-  - `scripts.run` L29 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L44 [validation]: Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-  - `scripts.run` L61 [http_call]: Invokes external/downstream HTTP endpoint via `fetch`
-  - `scripts.run` L84 [validation]: Validates input/precondition: ws.onmessage = (event) => {
-  - `scripts.send` L95 [return]: Returns result to caller: return new Promise((resolve, reject) => {
   - `src.toggleDbTourActive` L1084 [db_query]: Executes database query/operation on table(s) tours: const existing = typeof idOrSlug === 'number'
   - `src.toggleDbTourActive` L1088 [return]: Returns result to caller: return false;
   - `src.toggleDbTourActive` L1091 [db_query]: Executes database query/operation on table(s) tours: const stmt = typeof idOrSlug === 'number'
@@ -10213,12 +7614,9 @@ sequenceDiagram
     Note over Entry: Execute `src.toggleDbTourPrice` (CC=9)
     Note over Entry: Execute `src.getDatabase` (CC=4)
     Note over Entry: Execute `src.ensureTourColumns` (CC=4)
-    Note over Entry: Execute `scripts.run` (CC=9)
-    Note over Entry: Execute `scripts.send` (CC=2)
+    Note over Entry: Execute `src.toggleDbTourActive` (CC=7)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
-    Entry-->>ws_send: Publish Event
     Entry-->>Actor: Response
 ```
 #### UC-069: Create / Submit Admin Update Status
@@ -10982,149 +8380,7 @@ sequenceDiagram
     Note over Entry: Execute `src.getLockoutTime` (CC=1)
     Entry-->>Actor: Response
 ```
-#### UC-079: Create / Submit Auth Verify Totp
-- **Trigger:** `POST /api/auth/verify-totp` (`src/pages/api/auth/verify-totp.ts`)
-- **Actors:** External Client / System Caller
-- **Pre-Conditions:** Caller reaches entry trigger with valid payload/context
-- **Main Flow:**
-1. Execute `src.POST` (CC=21)
-1. Execute `src.verifyPreAuthJWT` (CC=3)
-1. Execute `src.getJWTSecret` (CC=10)
-1. Execute `src.getDatabase` (CC=4)
-1. Execute `src.isPasswordExpired` (CC=3)
-1. Execute `src.getClientIp` (CC=7)
-1. Execute `src.checkRateLimit` (CC=9)
-1. Execute `src.verifyTOTP` (CC=2)
-1. Execute `src.signSessionJWT` (CC=6)
-1. Execute `src.normalizeRole` (CC=8)
-- **Alternate / Exception Flows:** Branch in `POST`: if (!preAuthToken) {; Branch in `POST`: if (!preAuthPayload) {; Branch in `POST`: if (!user) {; Branch in `POST`: if (body.skip === true || body.action === 'skip') {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: unknown) {; Branch in `verifyPreAuthJWT`: if ((payload as any).preauth !== true) {; Exception handling in `verifyPreAuthJWT`: try {; Exception handling in `verifyPreAuthJWT`: catch {; Branch in `getJWTSecret`: if (isProd) {; Branch in `getJWTSecret`: if (!secret || secret.length < JWT_SECRET_MIN_LENGTH) {; Branch in `getJWTSecret`: if (secret.includes('route26_default_secure_jwt_secret')) {; Branch in `getJWTSecret`: if (!secret) {; Exception handling in `getJWTSecret`: throw new Error(`SECURITY ERROR: JWT_SECRET environment variable is required in production and must be at least ${JWT_SE; Exception handling in `getJWTSecret`: throw new Error('SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique,; Exception handling in `getJWTSecret`: throw new Error(`JWT_SECRET must be at least ${JWT_SECRET_MIN_LENGTH} characters`);; Branch in `getDatabase`: if (db) return db;; Branch in `isPasswordExpired`: if (!lastPasswordResetAt) {; Branch in `isPasswordExpired`: if (isNaN(resetTime)) return true;; Branch in `getClientIp`: if (cfIp && cfIp.trim()) return cfIp.trim();; Branch in `getClientIp`: if (realIp && realIp.trim()) return realIp.trim();; Branch in `getClientIp`: if (forwarded && forwarded.trim()) {; Branch in `checkRateLimit`: if (maxRequests <= 0 || windowMs <= 0) {; Branch in `checkRateLimit`: if (now - lastPruneAt > 300_000) {; Branch in `checkRateLimit`: if (entry.timestamps.length === 0) buckets.delete(k);; Branch in `checkRateLimit`: if (entry.timestamps.length >= maxRequests) {; Exception handling in `verifyTOTP`: try {; Exception handling in `verifyTOTP`: catch {; Branch in `normalizeRole`: if (!role) return 'site_manager';; Branch in `normalizeRole`: if (r === 'super_admin' || r === 'admin') return 'super_admin';; Branch in `normalizeRole`: if (r === 'site_admin' || r === 'editor') return 'site_admin';; Branch in `normalizeRole`: if (r === 'site_manager' || r === 'user') return 'site_manager';
-- **Post-Conditions:** State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `cookies.delete` in `POST`
-- **Data Entities:** None
-- **End-to-End Call Trace (Entry → Leaf Statements):**
-  - `src.POST` (Controller / API Layer, `src/pages/api/auth/verify-totp.ts:7–148`)    - L8 [`try_catch`] Enters error-handling boundary
-    - L9 [`assign`] Computes/assigns `const preAuthToken` using `cookies.get`
-    - L11 [`conditional`] Evaluates business branch condition: if (!preAuthToken) {
-    - L12 [`return`] Returns result to caller: return new Response(JSON.stringify({ error: 'Session expired. Please log in again.' }), {
-    - L18 [`validation`] Validates input/precondition: const preAuthPayload = await verifyPreAuthJWT(preAuthToken);
-    - L19 [`conditional`] Evaluates business branch condition: if (!preAuthPayload) {
-    - L20 [`return`] Returns result to caller: return new Response(JSON.stringify({ error: 'Invalid or expired pre-auth token. Please log in again.
-    - L26 [`assign`] Computes/assigns `const body` using `request.json`
-    - L27 [`assign`] Computes/assigns `const db` using `getDatabase`
-    - L28 [`db_query`] Executes database query/operation on table(s) users: const user = db.prepare('SELECT id, email, role, totp_secret, totp_enabled, force_password
-    - L30 [`conditional`] Evaluates business branch condition: if (!user) {
-    - L31 [`return`] Returns result to caller: return new Response(JSON.stringify({ error: 'User not found.' }), {
-  -   `src.verifyPreAuthJWT` (Business Service Layer, `src/lib/auth.ts:359–372`)    -   L360 [`try_catch`] Enters error-handling boundary
-    -   L361 [`assign`] Computes/assigns `const secret` using `getJWTSecret`
-    -   L362 [`validation`] Validates input/precondition: const { payload } = await jwtVerify(token, secret, {
-    -   L365 [`conditional`] Evaluates business branch condition: if ((payload as any).preauth !== true) {
-    -   L366 [`return`] Returns result to caller: return null;
-    -   L368 [`return`] Returns result to caller: return payload as unknown as SessionPayload;
-    -   L370 [`return`] Returns result to caller: return null;
-  -     `src.getJWTSecret` (Business Service Layer, `src/lib/auth.ts:205–226`) **[LEAF]**    -     L206 [`assign`] Computes/assigns `const isProd`
-    -     L207 [`assign`] Computes/assigns `let secret`
-    -     L209 [`validation`] Validates input/precondition: if (isProd) {
-    -     L210 [`validation`] Validates input/precondition: if (!secret || secret.length < JWT_SECRET_MIN_LENGTH) {
-    -     L211 [`throw`] Raises error/exception to abort flow: throw new Error(`SECURITY ERROR: JWT_SECRET environment variable is required in production and must 
-    -     L213 [`validation`] Validates input/precondition: if (secret.includes('route26_default_secure_jwt_secret')) {
-    -     L214 [`throw`] Raises error/exception to abort flow: throw new Error('SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please
-    -     L216 [`conditional`] Evaluates business branch condition: if (!secret) {
-    -     L217 [`expression`] Executes statement: secret = !process.env.VITEST && process.env.NODE_ENV !== 'test'
-    -     L222 [`validation`] Validates input/precondition: if (!secret || secret.length < JWT_SECRET_MIN_LENGTH) {
-    -     L223 [`throw`] Raises error/exception to abort flow: throw new Error(`JWT_SECRET must be at least ${JWT_SECRET_MIN_LENGTH} characters`);
-    -     L225 [`return`] Returns result to caller: return new TextEncoder().encode(secret);
-  -   `src.getDatabase` (Data Access / Repository Layer, `src/lib/db.ts:10–29`) **[LEAF]**    -   L11 [`conditional`] Evaluates business branch condition: if (db) return db;
-    -   L11 [`return`] Returns result to caller: return db;
-    -   L13 [`assign`] Computes/assigns `const dbPath` using `join`
-    -   L15 [`expression`] Executes statement: db = new Database(dbPath, {
-    -   L20 [`call`] Calls `db.pragma`
-    -   L21 [`call`] Calls `db.pragma`
-    -   L22 [`call`] Calls `db.pragma`
-    -   L23 [`call`] Calls `db.pragma`
-    -   L24 [`call`] Calls `db.pragma`
-    -   L25 [`call`] Calls `db.pragma`
-    -   L26 [`call`] Calls `db.pragma`
-    -   L28 [`return`] Returns result to caller: return db;
-  -   `src.isPasswordExpired` (Business Service Layer, `src/lib/auth.ts:150–158`) **[LEAF]**    -   L151 [`conditional`] Evaluates business branch condition: if (!lastPasswordResetAt) {
-    -   L152 [`return`] Returns result to caller: return true;
-    -   L154 [`assign`] Computes/assigns `const resetTime` using `new Date`
-    -   L155 [`conditional`] Evaluates business branch condition: if (isNaN(resetTime)) return true;
-    -   L155 [`return`] Returns result to caller: return true;
-    -   L156 [`assign`] Computes/assigns `const thirtyDaysMs`
-    -   L157 [`return`] Returns result to caller: return Date.now() - resetTime > thirtyDaysMs;
-  -   `src.getClientIp` (Business Service Layer, `src/lib/rate-limit.ts:22–35`) **[LEAF]**    -   L23 [`assign`] Computes/assigns `const cfIp` using `request.headers.get`
-    -   L24 [`conditional`] Evaluates business branch condition: if (cfIp && cfIp.trim()) return cfIp.trim();
-    -   L24 [`return`] Returns result to caller: return cfIp.trim();
-    -   L26 [`assign`] Computes/assigns `const realIp` using `request.headers.get`
-    -   L27 [`conditional`] Evaluates business branch condition: if (realIp && realIp.trim()) return realIp.trim();
-    -   L27 [`return`] Returns result to caller: return realIp.trim();
-    -   L29 [`assign`] Computes/assigns `const forwarded` using `request.headers.get`
-    -   L30 [`conditional`] Evaluates business branch condition: if (forwarded && forwarded.trim()) {
-    -   L31 [`return`] Returns result to caller: return forwarded.split(',')[0].trim();
-    -   L34 [`return`] Returns result to caller: return '127.0.0.1';
-  -   `src.checkRateLimit` (Business Service Layer, `src/lib/rate-limit.ts:40–81`) **[LEAF]**    -   L46 [`conditional`] Evaluates business branch condition: if (maxRequests <= 0 || windowMs <= 0) {
-    -   L47 [`return`] Returns result to caller: return { allowed: true, remaining: 999, retryAfterSeconds: 0 };
-    -   L51 [`conditional`] Evaluates business branch condition: if (now - lastPruneAt > 300_000) {
-    -   L56 [`expression`] Executes statement: lastPruneAt = now;
-    -   L59 [`assign`] Computes/assigns `const entry` using `buckets.get`
-    -   L60 [`call`] Calls `entry.timestamps.filter`
-    -   L62 [`conditional`] Evaluates business branch condition: if (entry.timestamps.length >= maxRequests) {
-    -   L63 [`assign`] Computes/assigns `const oldest`
-    -   L64 [`assign`] Computes/assigns `const retryAfterMs` using `Math.max`
-    -   L65 [`call`] Calls `buckets.set`
-    -   L66 [`return`] Returns result to caller: return {
-    -   L73 [`call`] Calls `entry.timestamps.push`
-  -   `src.verifyTOTP` (Business Service Layer, `src/lib/totp.ts:68–74`) **[LEAF]**    -   L69 [`try_catch`] Enters error-handling boundary
-    -   L70 [`return`] Returns result to caller: return authenticator.verify({ token, secret });
-    -   L72 [`return`] Returns result to caller: return false;
-  -   `src.signSessionJWT` (Business Service Layer, `src/lib/auth.ts:314–330`)    -   L315 [`assign`] Computes/assigns `const secret` using `getJWTSecret`
-    -   L316 [`assign`] Computes/assigns `const effectiveRole` using `normalizeRole`
-    -   L317 [`return`] Returns result to caller: return new SignJWT({
-  -     `src.normalizeRole` (Business Service Layer, `src/lib/auth.ts:30–37`) **[LEAF]**    -     L31 [`conditional`] Evaluates business branch condition: if (!role) return 'site_manager';
-    -     L31 [`return`] Returns result to caller: return 'site_manager';
-    -     L32 [`assign`] Computes/assigns `const r` using `role.toLowerCase`
-    -     L33 [`conditional`] Evaluates business branch condition: if (r === 'super_admin' || r === 'admin') return 'super_admin';
-    -     L33 [`return`] Returns result to caller: return 'super_admin';
-    -     L34 [`conditional`] Evaluates business branch condition: if (r === 'site_admin' || r === 'editor') return 'site_admin';
-    -     L34 [`return`] Returns result to caller: return 'site_admin';
-    -     L35 [`conditional`] Evaluates business branch condition: if (r === 'site_manager' || r === 'user') return 'site_manager';
-    -     L35 [`return`] Returns result to caller: return 'site_manager';
-    -     L36 [`return`] Returns result to caller: return 'site_manager';
-- **Terminal / Side-Effect Statements Executed:**
-  - `src.POST` L18 [validation]: Validates input/precondition: const preAuthPayload = await verifyPreAuthJWT(preAuthToken);
-  - `src.POST` L28 [db_query]: Executes database query/operation on table(s) users: const user = db.prepare('SELECT id, email, role, totp_secret, totp_enabled, force_password
-  - `src.POST` L56 [validation]: Validates input/precondition: const maxTotpIp = parseInt(process.env.TOTP_RATE_LIMIT_MAX || '5', 10);
-  - `src.POST` L57 [validation]: Validates input/precondition: const ipTotpCheck = checkRateLimit(`totp-verify:${user.id}:${clientIp}`, isNaN(maxTotpIp) ? 5 : maxT
-  - `src.POST` L58 [validation]: Validates input/precondition: const userTotpCheck = checkRateLimit(`totp-user:${user.id}`, 8, 5 * 60 * 1000);
-  - `src.POST` L61 [state_mutation]: Persists/mutates state via `cookies.delete`
-  - `src.POST` L68 [state_mutation]: Persists/mutates state via `cookies.delete`
-  - `src.POST` L72 [validation]: Validates input/precondition: const parsed = TOTPVerifySchema.safeParse({ totp_code: rawCode });
-  - `src.POST` L87 [validation]: Validates input/precondition: const isValid = verifyTOTP(parsed.data.totp_code, user.totp_secret);
-  - `src.POST` L113 [state_mutation]: Persists/mutates state via `cookies.delete`
-  - `src.verifyPreAuthJWT` L362 [validation]: Validates input/precondition: const { payload } = await jwtVerify(token, secret, {
-  - `src.getJWTSecret` L209 [validation]: Validates input/precondition: if (isProd) {
-  - `src.getJWTSecret` L210 [validation]: Validates input/precondition: if (!secret || secret.length < JWT_SECRET_MIN_LENGTH) {
-  - `src.getJWTSecret` L211 [throw]: Raises error/exception to abort flow: throw new Error(`SECURITY ERROR: JWT_SECRET environment variable is required in production and must 
-  - `src.getJWTSecret` L213 [validation]: Validates input/precondition: if (secret.includes('route26_default_secure_jwt_secret')) {
-  - `src.getJWTSecret` L214 [throw]: Raises error/exception to abort flow: throw new Error('SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please
-  - `src.getJWTSecret` L222 [validation]: Validates input/precondition: if (!secret || secret.length < JWT_SECRET_MIN_LENGTH) {
-  - `src.getJWTSecret` L223 [throw]: Raises error/exception to abort flow: throw new Error(`JWT_SECRET must be at least ${JWT_SECRET_MIN_LENGTH} characters`);
-  - `src.getJWTSecret` L225 [return]: Returns result to caller: return new TextEncoder().encode(secret);
-  - `src.getDatabase` L11 [return]: Returns result to caller: return db;
-
-```mermaid
-sequenceDiagram
-    participant Actor as External Client / System Caller
-    participant Entry as src
-    Actor->>Entry: POST /api/auth/verify-totp
-    Note over Entry: Execute `src.POST` (CC=21)
-    Note over Entry: Execute `src.verifyPreAuthJWT` (CC=3)
-    Note over Entry: Execute `src.getJWTSecret` (CC=10)
-    Note over Entry: Execute `src.getDatabase` (CC=4)
-    Note over Entry: Execute `src.isPasswordExpired` (CC=3)
-    Note over Entry: Execute `src.getClientIp` (CC=7)
-    Entry-->>Actor: Response
-```
-#### UC-080: Create / Submit Strangers Camp Inquire
+#### UC-079: Create / Submit Strangers Camp Inquire
 - **Trigger:** `POST /api/strangers-camp/inquire` (`src/pages/api/strangers-camp/inquire.ts`)
 - **Actors:** External Client / System Caller
 - **Pre-Conditions:** Caller reaches entry trigger with valid payload/context
@@ -11136,14 +8392,12 @@ sequenceDiagram
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.initStrangersCampTables` (CC=2)
 1. Execute `src.ensureInquiryRetentionSchema` (CC=1)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.sendInquiryEmails` (CC=11)
 1. Execute `src.getSmtpConfig` (CC=11)
 1. Execute `src.createTransporter` (CC=1)
 1. Execute `src.getLogoAttachment` (CC=3)
-- **Alternate / Exception Flows:** Branch in `POST`: if (contentType.includes('application/json')) {; Branch in `POST`: if (; Branch in `POST`: if (isHoneypotTriggered(rawData)) {; Branch in `POST`: if (!rateCheck.allowed) {; Exception handling in `POST`: try {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: any) {; Exception handling in `POST`: try {; Branch in `getClientIp`: if (cfIp && cfIp.trim()) return cfIp.trim();; Branch in `getClientIp`: if (realIp && realIp.trim()) return realIp.trim();; Branch in `getClientIp`: if (forwarded && forwarded.trim()) {; Branch in `checkRateLimit`: if (maxRequests <= 0 || windowMs <= 0) {; Branch in `checkRateLimit`: if (now - lastPruneAt > 300_000) {; Branch in `checkRateLimit`: if (entry.timestamps.length === 0) buckets.delete(k);; Branch in `checkRateLimit`: if (entry.timestamps.length >= maxRequests) {; Branch in `createStrangersCampInquiry`: if (result && result.lastInsertRowid) {; Exception handling in `createStrangersCampInquiry`: try {; Exception handling in `createStrangersCampInquiry`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `run`: if (badChangeRes.status !== 400 || !badChangeData.error) {; Branch in `run`: if (res.ok) {; Branch in `run`: if (pageTarget && pageTarget.webSocketDebuggerUrl) {; Branch in `run`: if (!wsUrl) {; Exception handling in `run`: throw new Error('Self password change should reject incorrect current password');; Exception handling in `run`: try {; Exception handling in `run`: catch (e) {}; Branch in `sendInquiryEmails`: if (!isSmtpConfigured()) {; Branch in `sendInquiryEmails`: if (!recipientCheck.allowed) {; Branch in `sendInquiryEmails`: if (!globalCheck.allowed) {; Branch in `sendInquiryEmails`: if (adminResult.status === 'rejected') {; Branch in `getLogoAttachment`: if (existsSync(logoPath)) {
-- **Post-Conditions:** Domain event published via `sendInquiryEmails` in `POST`; Domain event published via `send` in `run`; Domain event published via `transporter.sendMail` in `sendInquiryEmails`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `createStrangersCampInquiry` in `POST`; State mutation via `createTransporter` in `sendInquiryEmails`; State mutation via `nodemailer.createTransport` in `createTransporter`; State mutation via `pending.delete` in `run`
+- **Alternate / Exception Flows:** Branch in `POST`: if (contentType.includes('application/json')) {; Branch in `POST`: if (; Branch in `POST`: if (isHoneypotTriggered(rawData)) {; Branch in `POST`: if (!rateCheck.allowed) {; Exception handling in `POST`: try {; Exception handling in `POST`: try {; Exception handling in `POST`: catch (err: any) {; Exception handling in `POST`: try {; Branch in `getClientIp`: if (cfIp && cfIp.trim()) return cfIp.trim();; Branch in `getClientIp`: if (realIp && realIp.trim()) return realIp.trim();; Branch in `getClientIp`: if (forwarded && forwarded.trim()) {; Branch in `checkRateLimit`: if (maxRequests <= 0 || windowMs <= 0) {; Branch in `checkRateLimit`: if (now - lastPruneAt > 300_000) {; Branch in `checkRateLimit`: if (entry.timestamps.length === 0) buckets.delete(k);; Branch in `checkRateLimit`: if (entry.timestamps.length >= maxRequests) {; Branch in `createStrangersCampInquiry`: if (result && result.lastInsertRowid) {; Exception handling in `createStrangersCampInquiry`: try {; Exception handling in `createStrangersCampInquiry`: catch (err) {; Branch in `getDatabase`: if (db) return db;; Branch in `sendInquiryEmails`: if (!isSmtpConfigured()) {; Branch in `sendInquiryEmails`: if (!recipientCheck.allowed) {; Branch in `sendInquiryEmails`: if (!globalCheck.allowed) {; Branch in `sendInquiryEmails`: if (adminResult.status === 'rejected') {; Branch in `getLogoAttachment`: if (existsSync(logoPath)) {
+- **Post-Conditions:** Domain event published via `sendInquiryEmails` in `POST`; Domain event published via `transporter.sendMail` in `sendInquiryEmails`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `createStrangersCampInquiry` in `POST`; State mutation via `createTransporter` in `sendInquiryEmails`; State mutation via `nodemailer.createTransport` in `createTransporter`
 - **Data Entities:** strangers_camp_details, strangers_camp_inquiries
 - **End-to-End Call Trace (Entry → Leaf Statements):**
   - `src.POST` (Controller / API Layer, `src/pages/api/strangers-camp/inquire.ts:10–131`)    - L11 [`try_catch`] Enters error-handling boundary
@@ -11209,19 +8463,6 @@ sequenceDiagram
     -     L1384 [`validation`] Validates input/precondition: ensureInquiryRetentionSchema(db);
     -     L1385 [`db_query`] Executes database query/operation on table(s) destinations: db.exec(`
   -       `src.ensureInquiryRetentionSchema` (Data Access / Repository Layer, `src/lib/retention.ts:53–55`) **[LEAF]**    -       L54 [`validation`] Validates input/precondition: _ensure(db);
-  -     `scripts.run` (Application / Domain Logic, `scripts/verify-phase5.mjs:12–162`)    -     L13 [`call`] Calls `console.log`
-    -     L14 [`assign`] Computes/assigns `const token` using `new SignJWT`
-    -     L27 [`call`] Calls `console.log`
-    -     L29 [`http_call`] Invokes external/downstream HTTP endpoint via `fetch`
-    -     L41 [`call`] Calls `console.log`
-    -     L42 [`assign`] Computes/assigns `const badChangeData` using `badChangeRes.json`
-    -     L43 [`call`] Calls `console.log`
-    -     L44 [`validation`] Validates input/precondition: if (badChangeRes.status !== 400 || !badChangeData.error) {
-    -     L45 [`throw`] Raises error/exception to abort flow: throw new Error('Self password change should reject incorrect current password');
-    -     L48 [`call`] Calls `console.log`
-    -     L49 [`assign`] Computes/assigns `const chromeProc` using `spawn`
-    -     L58 [`assign`] Computes/assigns `let wsUrl`
-  -       `scripts.send` (Application / Domain Logic, `scripts/verify-phase5.mjs:94–100`) **[LEAF]**    -       L95 [`return`] Returns result to caller: return new Promise((resolve, reject) => {
   -   `src.sendInquiryEmails` (Business Service Layer, `src/lib/mailer.ts:172–233`)    -   L173 [`conditional`] Evaluates business branch condition: if (!isSmtpConfigured()) {
     -   L174 [`return`] Returns result to caller: return { sent: false, reason: 'SMTP not configured' };
     -   L178 [`validation`] Validates input/precondition: const cooldownMs = parseInt(process.env.EMAIL_RECIPIENT_COOLDOWN_MS || '1800000', 10);
@@ -11283,12 +8524,11 @@ sequenceDiagram
     Note over Entry: Execute `src.initStrangersCampTables` (CC=2)
     Entry->>strangers_camp_details: Persist / Query
     Entry->>strangers_camp_inquiries: Persist / Query
-    Entry-->>send: Publish Event
     Entry-->>sendInquiryEmails: Publish Event
     Entry-->>transporter_sendMail: Publish Event
     Entry-->>Actor: Response
 ```
-#### UC-081: Create / Submit Submit Form
+#### UC-080: Create / Submit Submit Form
 - **Trigger:** `POST /api/submit-form` (`src/pages/api/submit-form.ts`)
 - **Actors:** External Client / System Caller
 - **Pre-Conditions:** Caller reaches entry trigger with valid payload/context
@@ -11363,7 +8603,7 @@ sequenceDiagram
     Entry-->>sendInquiryEmails: Publish Event
     Entry-->>Actor: Response
 ```
-#### UC-082: UI Workflow: Contact
+#### UC-081: UI Workflow: Contact
 - **Trigger:** `Frontend Component `contact.astro`` (`src/pages/contact.astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11382,7 +8622,7 @@ sequenceDiagram
     Note over Entry: Render UI component `contact.astro` and invoke backend APIs
     Entry-->>Actor: Response
 ```
-#### UC-083: UI Workflow: [slug]
+#### UC-082: UI Workflow: [slug]
 - **Trigger:** `Frontend Component `[slug].astro`` (`src/pages/destinations/[slug].astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11401,7 +8641,7 @@ sequenceDiagram
     Note over Entry: Render UI component `[slug].astro` and invoke backend APIs
     Entry-->>Actor: Response
 ```
-#### UC-084: UI Workflow: Health
+#### UC-083: UI Workflow: Health
 - **Trigger:** `Frontend Component `health.ts`` (`src/pages/health.ts`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11441,7 +8681,7 @@ sequenceDiagram
     Note over Entry: Render UI component `health.ts` and invoke backend APIs
     Entry-->>Actor: Response
 ```
-#### UC-085: UI Workflow: [...path]
+#### UC-084: UI Workflow: [...path]
 - **Trigger:** `Frontend Component `[...path].ts`` (`src/pages/images/[...path].ts`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11469,7 +8709,7 @@ sequenceDiagram
     Note over Entry: Render UI component `[...path].ts` and invoke backend APIs
     Entry-->>Actor: Response
 ```
-#### UC-086: UI Workflow: Index
+#### UC-085: UI Workflow: Index
 - **Trigger:** `Frontend Component `index.astro`` (`src/pages/index.astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11492,7 +8732,7 @@ sequenceDiagram
     Note over Entry: Render UI component `index.astro` and invoke backend APIs
     Entry-->>Actor: Response
 ```
-#### UC-087: UI Workflow: Privacy Policy
+#### UC-086: UI Workflow: Privacy Policy
 - **Trigger:** `Frontend Component `privacy-policy.astro`` (`src/pages/privacy-policy.astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11514,7 +8754,7 @@ sequenceDiagram
     Note over Entry: Render UI component `privacy-policy.astro` and invoke backen
     Entry-->>Actor: Response
 ```
-#### UC-088: UI Workflow: Responsible Travel
+#### UC-087: UI Workflow: Responsible Travel
 - **Trigger:** `Frontend Component `responsible-travel.astro`` (`src/pages/responsible-travel.astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11533,7 +8773,7 @@ sequenceDiagram
     Note over Entry: Render UI component `responsible-travel.astro` and invoke ba
     Entry-->>Actor: Response
 ```
-#### UC-089: UI Workflow: [slug]
+#### UC-088: UI Workflow: [slug]
 - **Trigger:** `Frontend Component `[slug].astro`` (`src/pages/strangers-camp/[slug].astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11552,7 +8792,7 @@ sequenceDiagram
     Note over Entry: Render UI component `[slug].astro` and invoke backend APIs
     Entry-->>Actor: Response
 ```
-#### UC-090: UI Workflow: Index
+#### UC-089: UI Workflow: Index
 - **Trigger:** `Frontend Component `index.astro`` (`src/pages/strangers-camp/index.astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11634,7 +8874,7 @@ sequenceDiagram
     Note over Entry: Render UI component `index.astro` and invoke backend APIs
     Entry-->>Actor: Response
 ```
-#### UC-091: UI Workflow: [slug]
+#### UC-090: UI Workflow: [slug]
 - **Trigger:** `Frontend Component `[slug].astro`` (`src/pages/tours/[slug].astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -11653,7 +8893,7 @@ sequenceDiagram
     Note over Entry: Render UI component `[slug].astro` and invoke backend APIs
     Entry-->>Actor: Response
 ```
-#### UC-092: UI Workflow: Index
+#### UC-091: UI Workflow: Index
 - **Trigger:** `Frontend Component `index.astro`` (`src/pages/tours/index.astro`)
 - **Actors:** End User (Browser)
 - **Pre-Conditions:** User session active in Web Portal
@@ -33755,65 +30995,6 @@ sequenceDiagram
    5 |   cookies.delete('r26_preauth_token', { path: '/' });
    6 |   return redirect('/admin/login', 302);
    7 | };
-```
-
-#### File: `src/pages/api/auth/verify-totp.ts` (typescript)
-`src/pages/api/auth/verify-totp.ts` is a 148-line `typescript` file belonging to module `src`. It uses Astro, SQLite (better-sqlite3) and fulfills the architectural role(s) of API_Controller, ORM_Entity. It defines 0 class(es)/type(s), 1 function(s)/method(s), 1 HTTP endpoint(s), and 0 messaging binding(s).
-
-- Imports/dependencies: `import type { APIRoute } from 'astro';`, `import { checkRateLimit, getClientIp } from '../../../lib/rate-limit.js';`, `import { getDatabase } from '../../../lib/db.js';`, `import { verifyPreAuthJWT, signSessionJWT, isPasswordExpired } from '../../../lib/auth.js';`, `import { verifyTOTP, TOTPVerifySchema } from '../../../lib/totp.js';`
-
-##### Function/Method: `src.POST` (Lines 7–148, CC=21)
-- **Business & Architectural Role:** Middle-Tier API Handler for `POST /api/auth/verify-totp` (Astro/Next.js API)
-- **Purpose:** Implements **Post** by orchestrating `JSON.stringify`, `Math.max`, `String`, `TOTPVerifySchema.safeParse`.
-- **Signature & Contract:** Public asynchronous `typescript` routine `POST` (lines 7–148, CC=21) taking `none`.
-- **Control Flow & Calls:** Branches on 10 condition(s): `if (!preAuthToken) {`; `if (!preAuthPayload) {`; `if (!user) {`; `if (body.skip === true || body.action === 'skip') {`. Invokes: `JSON.stringify`, `Math.max`, `String`, `TOTPVerifySchema.safeParse`, `checkRateLimit`, `cookies.delete`.- **Error Handling:** Handles errors/exceptions via: `try {`; `catch (err: unknown) {`.- **Side Effects & Post-Conditions:** Persists/mutates state via `cookies.delete`.
-```typescript
-   7 | export const POST: APIRoute = async ({ request, cookies }) => {
-   8 |   try {
-   9 |     const preAuthToken = cookies.get('r26_preauth_token')?.value;
-  10 | 
-  11 |     if (!preAuthToken) {
-  12 |       return new Response(JSON.stringify({ error: 'Session expired. Please log in again.' }), {
-  13 |         status: 401,
-  14 |         headers: { 'Content-Type': 'application/json' }
-  15 |       });
-  16 |     }
-  17 | 
-  18 |     const preAuthPayload = await verifyPreAuthJWT(preAuthToken);
-  19 |     if (!preAuthPayload) {
-  20 |       return new Response(JSON.stringify({ error: 'Invalid or expired pre-auth token. Please log in again.' }), {
-  21 |         status: 401,
-  22 |         headers: { 'Content-Type': 'application/json' }
-  23 |       });
-  24 |     }
-  25 | 
-  26 |     const body = await request.json();
-  27 |     const db = getDatabase();
-  28 |     const user = db.prepare('SELECT id, email, role, totp_secret, totp_enabled, force_password_reset, last_password_reset_at, created_at FROM users WHERE id = ?').get(preAuthPayload.sub) as any;
-  29 | 
-  30 |     if (!user) {
-  31 |       return new Response(JSON.stringify({ error: 'User not found.' }), {
-  32 |         status: 404,
-  33 |         headers: { 'Content-Type': 'application/json' }
-  34 |       });
-  35 |     }
-  36 | 
-  37 |     const passwordExpired = user.force_password_reset === 1 || isPasswordExpired(user.last_password_reset_at, user.created_at);
-  38 | 
-  39 |     // Strictly forbid skipping or self-resetting 2FA once enrolled
-  40 |     if (body.skip === true || body.action === 'skip') {
-  41 |       return new Response(
-  42 |         JSON.stringify({ error: 'Skipping 2FA is not permitted once Two-Factor Authentication is enabled.' }),
-  43 |         { status: 403, headers: { 'Content-Type': 'application/json' } }
-  44 |       );
-  45 |     }
-  46 | 
-  47 |     if (body.action === 'reset' || body.reset === true) {
-  48 |       return new Response(
-  49 |         JSON.stringify({ error: 'Self-service 2FA reset during sign-in is disabled. Contact a Super Admin.' }),
-  50 |         { status: 403, headers: { 'Content-Type': 'application/json' } }
-  51 |       );
-  52 | ... (97 more lines truncated)
 ```
 
 #### File: `src/pages/api/health.ts` (typescript)

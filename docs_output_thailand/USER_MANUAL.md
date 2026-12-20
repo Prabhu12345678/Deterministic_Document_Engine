@@ -3,14 +3,14 @@
 ## 1. Welcome & Product Overview
 Personalized private experiential journeys, destination guides, Strangers Camp retreats, and a role-based Admin Console built with Astro 7 (SSR), Node.js, and SQLite (WAL mode). ├── src/ Static reverse-analysis of `ThailandHolidays_Codex` reveals a business domain centered on advisors, currency_rates, destinations, guides, idx_currency_rates_active, idx_currency_rates_code, idx_destinations_country, idx_destinations_featured, delivering capabilities including: UI Workflow: Destination Card, UI Workflow: Destination Grid, UI Workflow: Header, UI Workflow: Journey Wizard, UI Workflow: Reviews Section, UI Workflow: Themed Tours Section, UI Workflow: Travel Advisor Section, UI Workflow: Trust Grid, UI Workflow: Tours, UI Workflow: Admin Layout.
 
-- **Modules:** 4 | **User-Facing Workflows:** 92 | **Validation Rules:** 27
+- **Modules:** 4 | **User-Facing Workflows:** 91 | **Validation Rules:** 21
 
 ---
 
 ## 2. User Roles & Permissions
 | Role / Actor | Workflows Accessible | Example Actions |
 | :--- | :---: | :--- |
-| **External Client / System Caller** | 51 | Get / List Admin Content, Create / Submit Admin Content, Get / List Admin Currencies, Create / Submit Admin Currencies |
+| **External Client / System Caller** | 50 | Get / List Admin Content, Create / Submit Admin Content, Get / List Admin Currencies, Create / Submit Admin Currencies |
 | **End User (Browser)** | 41 | UI Workflow: Destination Card, UI Workflow: Destination Grid, UI Workflow: Header, UI Workflow: Journey Wizard |
 
 
@@ -19,7 +19,7 @@ Personalized private experiential journeys, destination guides, Strangers Camp r
 ## 3. Getting Started & Environment Setup
 
 Required/supported environment variable **names** (configure values securely; secrets are never shown here):
-- ADMIN_EMAIL, ADMIN_PASSWORD, ARTIFACT_DIR, DATABASE_PATH, DEV, EMAIL_HOURLY_CAP, EMAIL_RECIPIENT_COOLDOWN_MS, INQUIRY_RATE_LIMIT_MAX, JWT_EXPIRY, JWT_SECRET, LOGIN_RATE_LIMIT_MAX, NODE_ENV, SITE_URL, SMTP_FROM, SMTP_HOST, SMTP_PASS, SMTP_PORT, SMTP_TO, SMTP_USER, TOTP_RATE_LIMIT_MAX, VITEST
+- ADMIN_EMAIL, ADMIN_PASSWORD, DATABASE_PATH, DEV, EMAIL_HOURLY_CAP, EMAIL_RECIPIENT_COOLDOWN_MS, INQUIRY_RATE_LIMIT_MAX, JWT_EXPIRY, JWT_SECRET, LOGIN_RATE_LIMIT_MAX, NODE_ENV, SITE_URL, SMTP_FROM, SMTP_HOST, SMTP_PASS, SMTP_PORT, SMTP_TO, SMTP_USER, VITEST
 
 
 
@@ -480,7 +480,7 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.parseJsonArray` (CC=7)
 1. Execute `src.formatWhatsappLink` (CC=5)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbDesigner` in `POST`; State mutation via `insertStmt.run` in `initDesignersTable`; State mutation via `pending.delete` in `run`; State mutation via `updateDbDesigner` in `POST`; State mutation via `updateMany` in `reorderDbDesigners`
+- **Expected Result:** State mutation via `createDbDesigner` in `POST`; State mutation via `insertStmt.run` in `initDesignersTable`; State mutation via `updateDbDesigner` in `POST`; State mutation via `updateMany` in `reorderDbDesigners`
 
 
 ### UC-039: Update Admin Designers
@@ -542,12 +542,11 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.createDbDestination` (CC=34)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.ensureDestinationPriceColumn` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.getDbDestinationBySlug` (CC=18)
 1. Execute `src.parseJsonArray` (CC=7)
+1. Execute `src.getDbDestinations` (CC=14)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbDestination` in `POST`; State mutation via `pending.delete` in `run`
+- **Expected Result:** State mutation via `createDbDestination` in `POST`
 
 
 ### UC-043: Update Admin Destinations
@@ -559,12 +558,12 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.reorderDbDestinations` (CC=1)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.toggleDbDestinationActive` (CC=7)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.updateDbDestination` (CC=31)
 1. Execute `src.ensureDestinationPriceColumn` (CC=4)
+1. Execute `src.getDbDestinationBySlug` (CC=18)
+1. Execute `src.parseJsonArray` (CC=7)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`; State mutation via `updateDbDestination` in `PUT`; State mutation via `updateStmt.run` in `reorderDbDestinations`
+- **Expected Result:** State mutation via `updateDbDestination` in `PUT`; State mutation via `updateStmt.run` in `reorderDbDestinations`
 
 
 ### UC-044: Delete Admin Destinations
@@ -575,10 +574,8 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.DELETE` (CC=11)
 1. Execute `src.deleteDbDestination` (CC=2)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbDestination` in `DELETE`; State mutation via `pending.delete` in `run`
+- **Expected Result:** State mutation via `deleteDbDestination` in `DELETE`
 
 
 ### UC-045: Modify Admin Destinations
@@ -591,10 +588,8 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.ensureDestinationPriceColumn` (CC=4)
 1. Execute `src.toggleDbDestinationActive` (CC=7)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`
+- **Expected Result:** Returns deterministic response to caller
 
 
 ### UC-046: Get / List Admin Export
@@ -655,9 +650,8 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.ensureReviewsSchema` (CC=6)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbReview` in `POST`; State mutation via `pending.delete` in `run`
+- **Expected Result:** State mutation via `createDbReview` in `POST`
 
 
 ### UC-050: Update Admin Reviews
@@ -672,9 +666,9 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.getDbReviewById` (CC=10)
 1. Execute `src.ensureDefaultReviews` (CC=4)
-1. Execute `scripts.run` (CC=9)
+1. Execute `src.toggleDbReviewStatus` (CC=4)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `insertMany` in `ensureDefaultReviews`; State mutation via `insertStmt.run` in `ensureDefaultReviews`; State mutation via `pending.delete` in `run`; State mutation via `updateDbReview` in `PUT`
+- **Expected Result:** State mutation via `insertMany` in `ensureDefaultReviews`; State mutation via `insertStmt.run` in `ensureDefaultReviews`; State mutation via `updateDbReview` in `PUT`
 
 
 ### UC-051: Delete Admin Reviews
@@ -685,10 +679,8 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.DELETE` (CC=8)
 1. Execute `src.deleteDbReview` (CC=3)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbReview` in `DELETE`; State mutation via `pending.delete` in `run`
+- **Expected Result:** State mutation via `deleteDbReview` in `DELETE`
 
 
 ### UC-052: Get / List Admin Setup 2fa
@@ -834,13 +826,13 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.POST` (CC=13)
 1. Execute `src.createDbTheme` (CC=14)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.getDbThemeBySlug` (CC=2)
 1. Execute `src.getDbThemes` (CC=6)
 1. Execute `src.getDbDestinations` (CC=14)
+1. Execute `src.ensureDestinationPriceColumn` (CC=4)
+1. Execute `src.getDbTours` (CC=14)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbTheme` in `POST`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`
+- **Expected Result:** State mutation via `createDbTheme` in `POST`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`
 
 
 ### UC-062: Update Admin Themes
@@ -852,12 +844,12 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.reorderDbThemes` (CC=1)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.toggleDbThemeActive` (CC=7)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.updateDbTheme` (CC=10)
 1. Execute `src.getDbThemeBySlug` (CC=2)
+1. Execute `src.getDbThemes` (CC=6)
+1. Execute `src.getDbDestinations` (CC=14)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`; State mutation via `updateDbTheme` in `PUT`; State mutation via `updateStmt.run` in `reorderDbThemes`
+- **Expected Result:** State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`; State mutation via `updateDbTheme` in `PUT`; State mutation via `updateStmt.run` in `reorderDbThemes`
 
 
 ### UC-063: Delete Admin Themes
@@ -868,10 +860,8 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.DELETE` (CC=11)
 1. Execute `src.deleteDbTheme` (CC=2)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbTheme` in `DELETE`; State mutation via `pending.delete` in `run`
+- **Expected Result:** State mutation via `deleteDbTheme` in `DELETE`
 
 
 ### UC-064: Get / List Admin Tours
@@ -901,11 +891,11 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.createDbTour` (CC=37)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.ensureTourColumns` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.saveDbTourItinerary` (CC=1)
+1. Execute `src.getDbTourById` (CC=12)
+1. Execute `src.parseJsonArray` (CC=7)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `createDbTour` in `POST`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `createDbTour`
+- **Expected Result:** State mutation via `createDbTour` in `POST`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `saveDbTourItinerary` in `createDbTour`
 
 
 ### UC-066: Update Admin Tours
@@ -917,12 +907,12 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.reorderDbTours` (CC=1)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.toggleDbTourActive` (CC=7)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.updateDbTour` (CC=37)
 1. Execute `src.ensureTourColumns` (CC=4)
+1. Execute `src.saveDbTourItinerary` (CC=1)
+1. Execute `src.getDbTourById` (CC=12)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `pending.delete` in `run`; State mutation via `saveDbTourItinerary` in `updateDbTour`; State mutation via `updateDbTour` in `PUT`; State mutation via `updateStmt.run` in `reorderDbTours`
+- **Expected Result:** State mutation via `insertStmt.run` in `saveDbTourItinerary`; State mutation via `saveDbTourItinerary` in `updateDbTour`; State mutation via `updateDbTour` in `PUT`; State mutation via `updateStmt.run` in `reorderDbTours`
 
 
 ### UC-067: Delete Admin Tours
@@ -933,10 +923,8 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.DELETE` (CC=11)
 1. Execute `src.deleteDbTour` (CC=2)
 1. Execute `src.getDatabase` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `deleteDbTour` in `DELETE`; State mutation via `pending.delete` in `run`
+- **Expected Result:** State mutation via `deleteDbTour` in `DELETE`
 
 
 ### UC-068: Modify Admin Tours
@@ -948,11 +936,9 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.toggleDbTourPrice` (CC=9)
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.ensureTourColumns` (CC=4)
-1. Execute `scripts.run` (CC=9)
-1. Execute `scripts.send` (CC=2)
 1. Execute `src.toggleDbTourActive` (CC=7)
 
-- **Expected Result:** Domain event published via `send` in `run`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `pending.delete` in `run`
+- **Expected Result:** Returns deterministic response to caller
 
 
 ### UC-069: Create / Submit Admin Update Status
@@ -1084,24 +1070,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `cookies.delete` in `POST`
 
 
-### UC-079: Create / Submit Auth Verify Totp
-- **Who can use this:** External Client / System Caller
-- **How to start:** `POST /api/auth/verify-totp`
-- **Before you begin:** Caller reaches entry trigger with valid payload/context
-- **Steps:**
-1. Execute `src.POST` (CC=21)
-1. Execute `src.verifyPreAuthJWT` (CC=3)
-1. Execute `src.getJWTSecret` (CC=10)
-1. Execute `src.getDatabase` (CC=4)
-1. Execute `src.isPasswordExpired` (CC=3)
-1. Execute `src.getClientIp` (CC=7)
-1. Execute `src.checkRateLimit` (CC=9)
-1. Execute `src.verifyTOTP` (CC=2)
-
-- **Expected Result:** State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `cookies.delete` in `POST`
-
-
-### UC-080: Create / Submit Strangers Camp Inquire
+### UC-079: Create / Submit Strangers Camp Inquire
 - **Who can use this:** External Client / System Caller
 - **How to start:** `POST /api/strangers-camp/inquire`
 - **Before you begin:** Caller reaches entry trigger with valid payload/context
@@ -1113,12 +1082,12 @@ Required/supported environment variable **names** (configure values securely; se
 1. Execute `src.getDatabase` (CC=4)
 1. Execute `src.initStrangersCampTables` (CC=2)
 1. Execute `src.ensureInquiryRetentionSchema` (CC=1)
-1. Execute `scripts.run` (CC=9)
+1. Execute `src.sendInquiryEmails` (CC=11)
 
-- **Expected Result:** Domain event published via `sendInquiryEmails` in `POST`; Domain event published via `send` in `run`; Domain event published via `transporter.sendMail` in `sendInquiryEmails`; Domain event published via `ws.send` in `run`; Domain event published via `ws.send` in `send`; Outbound API call `fetch` from `run`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `createStrangersCampInquiry` in `POST`; State mutation via `createTransporter` in `sendInquiryEmails`; State mutation via `nodemailer.createTransport` in `createTransporter`; State mutation via `pending.delete` in `run`
+- **Expected Result:** Domain event published via `sendInquiryEmails` in `POST`; Domain event published via `transporter.sendMail` in `sendInquiryEmails`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `createStrangersCampInquiry` in `POST`; State mutation via `createTransporter` in `sendInquiryEmails`; State mutation via `nodemailer.createTransport` in `createTransporter`
 
 
-### UC-081: Create / Submit Submit Form
+### UC-080: Create / Submit Submit Form
 - **Who can use this:** External Client / System Caller
 - **How to start:** `POST /api/submit-form`
 - **Before you begin:** Caller reaches entry trigger with valid payload/context
@@ -1130,7 +1099,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Domain event published via `sendInquiryEmails` in `POST`; State mutation via `buckets.delete` in `checkRateLimit`; State mutation via `insertStmt.run` in `POST`
 
 
-### UC-082: UI Workflow: Contact
+### UC-081: UI Workflow: Contact
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `contact.astro``
 - **Before you begin:** User session active in Web Portal
@@ -1140,7 +1109,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Updates client UI state
 
 
-### UC-083: UI Workflow: [slug]
+### UC-082: UI Workflow: [slug]
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `[slug].astro``
 - **Before you begin:** User session active in Web Portal
@@ -1150,7 +1119,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Updates client UI state
 
 
-### UC-084: UI Workflow: Health
+### UC-083: UI Workflow: Health
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `health.ts``
 - **Before you begin:** User session active in Web Portal
@@ -1160,7 +1129,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Updates client UI state
 
 
-### UC-085: UI Workflow: [...path]
+### UC-084: UI Workflow: [...path]
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `[...path].ts``
 - **Before you begin:** User session active in Web Portal
@@ -1174,7 +1143,7 @@ Required/supported environment variable **names** (configure values securely; se
 
 
 
-### UC-086: UI Workflow: Index
+### UC-085: UI Workflow: Index
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `index.astro``
 - **Before you begin:** User session active in Web Portal
@@ -1184,7 +1153,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Updates client UI state
 
 
-### UC-087: UI Workflow: Privacy Policy
+### UC-086: UI Workflow: Privacy Policy
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `privacy-policy.astro``
 - **Before you begin:** User session active in Web Portal
@@ -1194,7 +1163,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Updates client UI state
 
 
-### UC-088: UI Workflow: Responsible Travel
+### UC-087: UI Workflow: Responsible Travel
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `responsible-travel.astro``
 - **Before you begin:** User session active in Web Portal
@@ -1204,7 +1173,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Updates client UI state
 
 
-### UC-089: UI Workflow: [slug]
+### UC-088: UI Workflow: [slug]
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `[slug].astro``
 - **Before you begin:** User session active in Web Portal
@@ -1218,7 +1187,7 @@ Required/supported environment variable **names** (configure values securely; se
 
 
 
-### UC-090: UI Workflow: Index
+### UC-089: UI Workflow: Index
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `index.astro``
 - **Before you begin:** User session active in Web Portal
@@ -1228,7 +1197,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Invokes outbound API via `fetch`
 
 
-### UC-091: UI Workflow: [slug]
+### UC-090: UI Workflow: [slug]
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `[slug].astro``
 - **Before you begin:** User session active in Web Portal
@@ -1238,7 +1207,7 @@ Required/supported environment variable **names** (configure values securely; se
 - **Expected Result:** Updates client UI state
 
 
-### UC-092: UI Workflow: Index
+### UC-091: UI Workflow: Index
 - **Who can use this:** End User (Browser)
 - **How to start:** `Frontend Component `index.astro``
 - **Before you begin:** User session active in Web Portal
@@ -1266,33 +1235,27 @@ Required/supported environment variable **names** (configure values securely; se
 
 | Rule ID | Condition | Message / Behavior | Module |
 | :--- | :--- | :--- | :--- |
-| `BR-001` | Reject request when loginData.redirect !== '/admin/force-password-reset?first_login=1' — Error: "Expected redirect to /admin/force-password-reset?first_login=1". | `Expected redirect to /admin/force-password-reset?first_login=1` | `scripts` |
-| `BR-002` | Reject request when dashRes.status !== 302 || !dashRes.headers.get('location')?.includes('/admin/force-password-reset') — Error: "Middleware failed to intercept unreset user navigating to dashboard". | `Middleware failed to intercept unreset user navigating to dashboard` | `scripts` |
-| `BR-003` | Reject request when !changeData.requires_2fa_setup || changeData.next_url !== '/admin/setup-2fa?mandatory=1' — Error: "Expected change password to require 2FA next". | `Expected change password to require 2FA next` | `scripts` |
-| `BR-004` | Reject request when badChangeRes.status !== 400 || !badChangeData.error — Error: "Self password change should reject incorrect current password". | `Self password change should reject incorrect current password` | `scripts` |
-| `BR-005` | Reject request when sadUsersRes.status !== 302 || !sadUsersRes.headers.get('location')?.includes('forbidden=1') — Error: "Site Admin should be redirected from /admin/users". | `Site Admin should be redirected from /admin/users` | `scripts` |
-| `BR-006` | Reject request when smContentRes.status !== 302 || !smContentRes.headers.get('location')?.includes('forbidden=1') — Error: "Site Manager should be redirected from /admin/content". | `Site Manager should be redirected from /admin/content` | `scripts` |
-| `BR-007` | Reject request when secret.includes('route26_default_secure_jwt_secret') — Error: "SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.". | `SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.` | `src` |
-| `BR-008` | Reject request when code.trim().toUpperCase() === 'INR' — Error: "Cannot delete base currency". | `Cannot delete base currency` | `src` |
-| `BR-009` | Reject request when existing?.is_base — Error: "Cannot delete base currency". | `Cannot delete base currency` | `src` |
-| `BR-010` | Reject request when !name — Error: "Designer Name is required.". | `Designer Name is required.` | `src` |
-| `BR-011` | Reject request when !inserted — Error: "Failed to retrieve newly created designer.". | `Failed to retrieve newly created designer.` | `src` |
-| `BR-012` | Reject request when !name — Error: "Designer Name cannot be empty.". | `Designer Name cannot be empty.` | `src` |
-| `BR-013` | Reject request when !updated — Error: "Failed to retrieve updated designer.". | `Failed to retrieve updated designer.` | `src` |
+| `BR-001` | Reject request when secret.includes('route26_default_secure_jwt_secret') — Error: "SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.". | `SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.` | `src` |
+| `BR-002` | Reject request when code.trim().toUpperCase() === 'INR' — Error: "Cannot delete base currency". | `Cannot delete base currency` | `src` |
+| `BR-003` | Reject request when existing?.is_base — Error: "Cannot delete base currency". | `Cannot delete base currency` | `src` |
+| `BR-004` | Reject request when !name — Error: "Designer Name is required.". | `Designer Name is required.` | `src` |
+| `BR-005` | Reject request when !inserted — Error: "Failed to retrieve newly created designer.". | `Failed to retrieve newly created designer.` | `src` |
+| `BR-006` | Reject request when !name — Error: "Designer Name cannot be empty.". | `Designer Name cannot be empty.` | `src` |
+| `BR-007` | Reject request when !updated — Error: "Failed to retrieve updated designer.". | `Failed to retrieve updated designer.` | `src` |
+| `BR-008` | Reject request when !sessionCookie — Error: "/admin/login". | `/admin/login` | `src` |
+| `BR-009` | Reject request when !payload — Error: "/admin/login". | `/admin/login` | `src` |
+| `BR-010` | Reject request when pathname === '/admin/force-password-reset' — Error: "/admin/dashboard". | `/admin/dashboard` | `src` |
+| `BR-011` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
+| `BR-012` | Reject request when adminRole !== 'super_admin' — Error: "/admin/dashboard?forbidden=1". | `/admin/dashboard?forbidden=1` | `src` |
+| `BR-013` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
 | `BR-014` | Reject request when !sessionCookie — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-015` | Reject request when !payload — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-016` | Reject request when pathname === '/admin/force-password-reset' — Error: "/admin/dashboard". | `/admin/dashboard` | `src` |
+| `BR-015` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
+| `BR-016` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
 | `BR-017` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-018` | Reject request when adminRole !== 'super_admin' — Error: "/admin/dashboard?forbidden=1". | `/admin/dashboard?forbidden=1` | `src` |
-| `BR-019` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-020` | Reject request when !sessionCookie — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-021` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-022` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-023` | Reject request when !admin — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-024` | Reject request when effectiveRole !== 'super_admin' — Error: "/admin/dashboard?forbidden=1". | `/admin/dashboard?forbidden=1` | `src` |
-| `BR-025` | Reject request when !preAuthCookie — Error: "/admin/login". | `/admin/login` | `src` |
-| `BR-026` | Reject request when !imagePath — Error: "Image not found". | `Image not found` | `src` |
-| `BR-027` | Reject request when !camp — Error: "/strangers-camp". | `/strangers-camp` | `src` |
+| `BR-018` | Reject request when effectiveRole !== 'super_admin' — Error: "/admin/dashboard?forbidden=1". | `/admin/dashboard?forbidden=1` | `src` |
+| `BR-019` | Reject request when !preAuthCookie — Error: "/admin/login". | `/admin/login` | `src` |
+| `BR-020` | Reject request when !imagePath — Error: "Image not found". | `Image not found` | `src` |
+| `BR-021` | Reject request when !camp — Error: "/strangers-camp". | `/strangers-camp` | `src` |
 
 
 
@@ -1301,16 +1264,16 @@ Required/supported environment variable **names** (configure values securely; se
 ## 7. Troubleshooting & FAQ
 
 **Q: Why might startup or external integrations fail?**
-A: Verify all required environment variables are configured: ADMIN_EMAIL, ADMIN_PASSWORD, ARTIFACT_DIR, DATABASE_PATH, DEV, EMAIL_HOURLY_CAP, EMAIL_RECIPIENT_COOLDOWN_MS, INQUIRY_RATE_LIMIT_MAX, JWT_EXPIRY, JWT_SECRET.
+A: Verify all required environment variables are configured: ADMIN_EMAIL, ADMIN_PASSWORD, DATABASE_PATH, DEV, EMAIL_HOURLY_CAP, EMAIL_RECIPIENT_COOLDOWN_MS, INQUIRY_RATE_LIMIT_MAX, JWT_EXPIRY, JWT_SECRET, LOGIN_RATE_LIMIT_MAX.
 
-**Q: Why did I receive 'Expected redirect to /admin/force-password-reset?first_login=1'?**
-A: This is enforced by business rule BR-001: Reject request when loginData.redirect !== '/admin/force-password-reset?first_login=1' — Error: "Expected redirect to /admin/force-password-reset?first_login=1".
+**Q: Why did I receive 'SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.'?**
+A: This is enforced by business rule BR-001: Reject request when secret.includes('route26_default_secure_jwt_secret') — Error: "SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.".
 
-**Q: Why did I receive 'Middleware failed to intercept unreset user navigating to dashboard'?**
-A: This is enforced by business rule BR-002: Reject request when dashRes.status !== 302 || !dashRes.headers.get('location')?.includes('/admin/force-password-reset') — Error: "Middleware failed to intercept unreset user navigating to dashboard".
+**Q: Why did I receive 'Cannot delete base currency'?**
+A: This is enforced by business rule BR-002: Reject request when code.trim().toUpperCase() === 'INR' — Error: "Cannot delete base currency".
 
-**Q: Why did I receive 'Expected change password to require 2FA next'?**
-A: This is enforced by business rule BR-003: Reject request when !changeData.requires_2fa_setup || changeData.next_url !== '/admin/setup-2fa?mandatory=1' — Error: "Expected change password to require 2FA next".
+**Q: Why did I receive 'Cannot delete base currency'?**
+A: This is enforced by business rule BR-003: Reject request when existing?.is_base — Error: "Cannot delete base currency".
 
-**Q: Why did I receive 'Self password change should reject incorrect current password'?**
-A: This is enforced by business rule BR-004: Reject request when badChangeRes.status !== 400 || !badChangeData.error — Error: "Self password change should reject incorrect current password".
+**Q: Why did I receive 'Designer Name is required.'?**
+A: This is enforced by business rule BR-004: Reject request when !name — Error: "Designer Name is required.".

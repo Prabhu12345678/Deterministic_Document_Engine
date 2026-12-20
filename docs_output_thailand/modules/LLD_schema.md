@@ -7,7 +7,7 @@
 ## Module: `schema`
 - **Languages:** sql
 - **Frameworks:** Standard
-- **Confidence Score:** **90.9%**
+- **Confidence Score:** **94.12%**
 
 ### Module Architectural Narrative & Runtime
 Module `schema` comprises 1 source/configuration file(s) written in sql using standard libraries. It implements 0 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `04a58082682d0672a84537ea618ce1244a2a5963f2d765c236036aa686920fef`.

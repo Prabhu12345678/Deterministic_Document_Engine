@@ -85,6 +85,7 @@ TEST_FILE_PATTERNS = re.compile(
     r"(?:^test[_-].*|_test\.(?:py|go|rb|rs|c|cpp|js|ts)|"
     r"\.(?:test|spec)\.(?:js|jsx|ts|tsx|mjs|cjs)|"
     r"^(?:run[_-])?(?:e2e|smoke|regression|integration)[_-].*\.(?:js|jsx|ts|tsx|mjs|cjs|py|sh)$|"
+    r"^(?:capture|verify)[_-].*\.(?:js|jsx|ts|tsx|mjs|cjs)$|"
     r"[_-](?:e2e|smoke|regression)\.(?:js|jsx|ts|tsx|mjs|cjs|py|sh)$|"
     r"(?:Tests?|IT)\.(?:java|kt|scala|cs)|"
     r"^conftest\.py$|"

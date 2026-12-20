@@ -3,12 +3,12 @@
 ## 1. Executive System Overview, Business Purpose & Layer Architecture
 Personalized private experiential journeys, destination guides, Strangers Camp retreats, and a role-based Admin Console built with Astro 7 (SSR), Node.js, and SQLite (WAL mode). ├── src/ Static reverse-analysis of `ThailandHolidays_Codex` reveals a business domain centered on advisors, currency_rates, destinations, guides, idx_currency_rates_active, idx_currency_rates_code, idx_destinations_country, idx_destinations_featured, delivering capabilities including: UI Workflow: Destination Card, UI Workflow: Destination Grid, UI Workflow: Header, UI Workflow: Journey Wizard, UI Workflow: Reviews Section, UI Workflow: Themed Tours Section, UI Workflow: Travel Advisor Section, UI Workflow: Trust Grid, UI Workflow: Tours, UI Workflow: Admin Layout.
 
-The `ThailandHolidays_Codex` repository is a polyglot, containerized enterprise system comprising 4 logical service module(s) across 138 analyzed file(s) using bash, docker_compose, dockerfile, env, javascript, json, python, sql, tsx, typescript. It leverages Astro, Auth/Security (JWT/OTP/SMTP), Config (ENV), Config (JSON), Docker, Docker Compose, React/Next.js, SQLite (better-sqlite3), Zod Validation to implement 93 deterministic business use case(s), exposing 51 HTTP API endpoint(s), 0 asynchronous messaging channel(s), and 48 persisted database entity/table definition(s). The codebase snapshot is cryptographically attested by Master SHA-256 `78ab2cde715d0500d55d6a072f4e27ff6805449530688bc8445cd38f1f9deeee`.
+The `ThailandHolidays_Codex` repository is a polyglot, containerized enterprise system comprising 4 logical service module(s) across 120 analyzed file(s) using bash, docker_compose, dockerfile, env, javascript, json, python, sql, tsx, typescript. It leverages Astro, Auth/Security (JWT/OTP/SMTP), Config (ENV), Config (JSON), Docker, Docker Compose, React/Next.js, SQLite (better-sqlite3), Zod Validation to implement 92 deterministic business use case(s), exposing 50 HTTP API endpoint(s), 0 asynchronous messaging channel(s), and 48 persisted database entity/table definition(s). The codebase snapshot is cryptographically attested by Master SHA-256 `e392f3d6983ef0010a2da3f2f85e7ec9ebcdb2dd25c7a96aa8c69d8dc0f1be6f`.
 
 - **Architectural Style:** Modular Containerized Service Architecture
 - **UI / Presentation Layer (Frontend):** Comprises 55 UI component/page file(s) (astro.config.mjs, src/components/CareModel.astro, src/components/DestinationCard.astro, src/components/DestinationGrid.astro, src/components/FloatingWhatsApp.astro, src/components/Footer.astro, src/components/Header.astro, src/components/Hero.astro), rendering user interfaces and dispatching requests to middle-tier APIs.
-- **Middle Tier & API Layer:** Exposes 51 HTTP endpoint(s) across middle-tier controllers/routes: GET /api/admin/content (src/pages/api/admin/content.ts), POST /api/admin/content (src/pages/api/admin/content.ts), GET /api/admin/currencies/index (src/pages/api/admin/currencies/index.ts), POST /api/admin/currencies/index (src/pages/api/admin/currencies/index.ts), PUT /api/admin/currencies/index (src/pages/api/admin/currencies/index.ts), DELETE /api/admin/currencies/index (src/pages/api/admin/currencies/index.ts), GET /api/admin/designers (src/pages/api/admin/designers.ts), POST /api/admin/designers (src/pages/api/admin/designers.ts).
-- **Business & Service Layer:** Encompasses 14 business/service module file(s) (src/lib/auth.ts, src/lib/cms-db.ts, src/lib/content.ts, src/lib/currency.ts, src/lib/db.ts, src/lib/designers.ts, src/lib/mailer.ts, src/lib/rate-limit.ts) enforcing domain validations, guard rules, and workflow orchestration across 93 use case(s).
+- **Middle Tier & API Layer:** Exposes 50 HTTP endpoint(s) across middle-tier controllers/routes: GET /api/admin/content (src/pages/api/admin/content.ts), POST /api/admin/content (src/pages/api/admin/content.ts), GET /api/admin/currencies/index (src/pages/api/admin/currencies/index.ts), POST /api/admin/currencies/index (src/pages/api/admin/currencies/index.ts), PUT /api/admin/currencies/index (src/pages/api/admin/currencies/index.ts), DELETE /api/admin/currencies/index (src/pages/api/admin/currencies/index.ts), GET /api/admin/designers (src/pages/api/admin/designers.ts), POST /api/admin/designers (src/pages/api/admin/designers.ts).
+- **Business & Service Layer:** Encompasses 14 business/service module file(s) (src/lib/auth.ts, src/lib/cms-db.ts, src/lib/content.ts, src/lib/currency.ts, src/lib/db.ts, src/lib/designers.ts, src/lib/mailer.ts, src/lib/rate-limit.ts) enforcing domain validations, guard rules, and workflow orchestration across 92 use case(s).
 - **Data & Persistence Layer:** Manages 38 persisted database table/entity/procedure object(s): advisors [table], currency_rates [table], destinations [table], guides [table], idx_currency_rates_active [index], idx_currency_rates_code [index], idx_destinations_country [index], idx_destinations_featured [index], idx_destinations_region [index], idx_guides_published [index].
 - **Security & Validation Posture:** Detected explicit role/authentication enforcement across 0 security pattern(s): no explicit annotation-based auth guards detected. Input validation and guard clauses are statically verified per endpoint before state mutation.
 - **Container & Supply-Chain Posture:** Analyzed 1 Dockerfile(s) (2 build stage(s): 0 SHA-256 pinned, 2 unpinned) and 1 Docker Compose topology file(s). Detected 2 supply-chain pinning risk(s) requiring `@sha256:` digest remediation.
@@ -21,10 +21,10 @@ The `ThailandHolidays_Codex` repository is a polyglot, containerized enterprise 
 | **Repository** | `ThailandHolidays_Codex` |
 | **Git HEAD Commit** | `949cf593517648741adc150670a06f44b700d11b` |
 | **Commit Timestamp (ISO)** | `2026-11-30T00:08:38+05:30` |
-| **Graph Update Mode** | `FULL_INITIAL_BUILD` (Changed files: 138, Deleted: 0, Reused cached: 0) |
+| **Graph Update Mode** | `FULL_INITIAL_BUILD` (Changed files: 120, Deleted: 0, Reused cached: 0) |
 | **Affected Modules** | root, schema, scripts, src |
-| **Overall Confidence Score** | **65.98%** |
-| **Knowledge Graph Size** | 9910 nodes / 20129 edges |
+| **Overall Confidence Score** | **88.01%** |
+| **Knowledge Graph Size** | 9158 nodes / 18488 edges |
 
 ### Commit Sequence Lineage (Checked-Out Repository)
 | Seq | Commit SHA | Commit Timestamp | Author | Subject | Changed Files |
@@ -79,23 +79,22 @@ The `ThailandHolidays_Codex` repository is a polyglot, containerized enterprise 
 | :--- | :--- | :--- | :---: |
 | `root` | docker_compose, dockerfile, env, javascript, json, python | Astro, Config (ENV), Config (JSON), Docker, Docker Compose | 8 |
 | `schema` | sql | Standard | 1 |
-| `scripts` | bash, javascript | Astro, Auth/Security (JWT/OTP/SMTP), React/Next.js, SQLite (better-sqlite3) | 35 |
-| `src` | json, tsx, typescript | Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation | 94 |
+| `scripts` | bash, javascript | Astro, Auth/Security (JWT/OTP/SMTP), React/Next.js, SQLite (better-sqlite3) | 18 |
+| `src` | json, tsx, typescript | Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation | 93 |
 
 ---
 
 ## 3. Deterministic Confidence Score Breakdown
 | Level / Target | Overall | Code→KG Line Coverage (50%) | KG→Doc Translation (50%) | Lines Captured | Hierarchy Translated |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Repository (`ThailandHolidays_Codex`)** | **65.98%** | 32.48% | 99.48% | 23348 / 71889 | 1525 / 1533 |
-| Module: `root` | 90.84% | 81.68% | 100.0% | 553 / 677 | 15 / 15 |
-| Module: `schema` | 90.9% | 81.79% | 100.0% | 292 / 357 | 50 / 50 |
-| Module: `scripts` | 65.75% | 34.43% | 97.07% | 3966 / 11518 | 265 / 273 |
-| Module: `src` | 65.62% | 31.24% | 100.0% | 18537 / 59337 | 1195 / 1195 |
+| **Repository (`ThailandHolidays_Codex`)** | **88.01%** | 76.62% | 99.4% | 52720 / 68811 | 1328 / 1336 |
+| Module: `root` | 94.53% | 89.07% | 100.0% | 603 / 677 | 15 / 15 |
+| Module: `schema` | 94.12% | 88.24% | 100.0% | 315 / 357 | 50 / 50 |
+| Module: `scripts` | 63.77% | 37.79% | 89.74% | 3245 / 8588 | 70 / 78 |
+| Module: `src` | 91.02% | 82.04% | 100.0% | 48557 / 59189 | 1193 / 1193 |
 
 ### Verification Warnings & Supply-Chain Findings
-- **WARNING:** Only 18537/59337 lines (31.24%) were captured into the Knowledge Graph.
-- **WARNING:** Only 3966/11518 lines (34.43%) were captured into the Knowledge Graph.
+- **WARNING:** Only 3245/8588 lines (37.79%) were captured into the Knowledge Graph.
 
 ---
 
@@ -103,55 +102,46 @@ The `ThailandHolidays_Codex` repository is a polyglot, containerized enterprise 
 ### Business, Data & Configuration Hierarchy (Captured from Knowledge Graph)
 | Hierarchy Domain | Mapped Entities (Count) | Sample Mapped Nodes |
 | :--- | :---: | :--- |
-| **Business** | 233 | APIEndpoint: DELETE /api/admin/currencies/index, APIEndpoint: DELETE /api/admin/designers, APIEndpoint: DELETE /api/admin/destinations, APIEndpoint: DELETE /api/admin/reviews, APIEndpoint: DELETE /api/admin/strangers-camp/index, APIEndpoint: DELETE /api/admin/themes |
-| **Data** | 53 | DatabaseEntity: advisors, DatabaseEntity: currency_rates, DatabaseEntity: destinations, DatabaseEntity: guides, DatabaseEntity: inquiries, DatabaseEntity: inquiries_v2 |
-| **Configuration** | 44 | ConfigKey: ADMIN_EMAIL, ConfigKey: ADMIN_PASSWORD, ConfigKey: ARTIFACT_DIR, ConfigKey: DATABASE_PATH, ConfigKey: DEV, ConfigKey: EMAIL_HOURLY_CAP |
+| **Business** | 225 | APIEndpoint: DELETE /api/admin/currencies/index, APIEndpoint: DELETE /api/admin/designers, APIEndpoint: DELETE /api/admin/destinations, APIEndpoint: DELETE /api/admin/reviews, APIEndpoint: DELETE /api/admin/strangers-camp/index, APIEndpoint: DELETE /api/admin/themes |
+| **Data** | 49 | DatabaseEntity: advisors, DatabaseEntity: currency_rates, DatabaseEntity: destinations, DatabaseEntity: guides, DatabaseEntity: inquiries, DatabaseEntity: inquiries_v2 |
+| **Configuration** | 42 | ConfigKey: ADMIN_EMAIL, ConfigKey: ADMIN_PASSWORD, ConfigKey: DATABASE_PATH, ConfigKey: DEV, ConfigKey: EMAIL_HOURLY_CAP, ConfigKey: EMAIL_RECIPIENT_COOLDOWN_MS |
 
 ### Architectural Layer Reverse-Analysis Matrix
 | Architectural Layer | Mapped Components (Count) | Mapped Nodes |
 | :--- | :---: | :--- |
 | `Frontend` | 55 | File: astro.config.mjs, File: src/components/CareModel.astro, File: src/components/DestinationCard.astro, File: src/components/DestinationGrid.astro, File: src/components/FloatingWhatsApp.astro, File: src/components/Footer.astro |
-| `Middle_Tier_API` | 51 | APIEndpoint: DELETE /api/admin/currencies/index, APIEndpoint: DELETE /api/admin/designers, APIEndpoint: DELETE /api/admin/destinations, APIEndpoint: DELETE /api/admin/reviews, APIEndpoint: DELETE /api/admin/strangers-camp/index, APIEndpoint: DELETE /api/admin/themes |
-| `Business_Service` | 100 | BusinessUseCase: Container Runtime: Root, BusinessUseCase: Create / Submit Admin Content, BusinessUseCase: Create / Submit Admin Currencies, BusinessUseCase: Create / Submit Admin Designers, BusinessUseCase: Create / Submit Admin Destinations, BusinessUseCase: Create / Submit Admin Retention |
-| `Data_Persistence` | 53 | DatabaseEntity: advisors, DatabaseEntity: currency_rates, DatabaseEntity: destinations, DatabaseEntity: guides, DatabaseEntity: inquiries, DatabaseEntity: inquiries_v2 |
+| `Middle_Tier_API` | 50 | APIEndpoint: DELETE /api/admin/currencies/index, APIEndpoint: DELETE /api/admin/designers, APIEndpoint: DELETE /api/admin/destinations, APIEndpoint: DELETE /api/admin/reviews, APIEndpoint: DELETE /api/admin/strangers-camp/index, APIEndpoint: DELETE /api/admin/themes |
+| `Business_Service` | 99 | BusinessUseCase: Container Runtime: Root, BusinessUseCase: Create / Submit Admin Content, BusinessUseCase: Create / Submit Admin Currencies, BusinessUseCase: Create / Submit Admin Designers, BusinessUseCase: Create / Submit Admin Destinations, BusinessUseCase: Create / Submit Admin Retention |
+| `Data_Persistence` | 49 | DatabaseEntity: advisors, DatabaseEntity: currency_rates, DatabaseEntity: destinations, DatabaseEntity: guides, DatabaseEntity: inquiries, DatabaseEntity: inquiries_v2 |
 | `Enterprise_Messaging` | 0 | None |
-| `Configuration_Infra` | 26 | ConfigKey: ADMIN_EMAIL, ConfigKey: ADMIN_PASSWORD, ConfigKey: ARTIFACT_DIR, ConfigKey: DATABASE_PATH, ConfigKey: DEV, ConfigKey: EMAIL_HOURLY_CAP |
+| `Configuration_Infra` | 24 | ConfigKey: ADMIN_EMAIL, ConfigKey: ADMIN_PASSWORD, ConfigKey: DATABASE_PATH, ConfigKey: DEV, ConfigKey: EMAIL_HOURLY_CAP, ConfigKey: EMAIL_RECIPIENT_COOLDOWN_MS |
 
 
 ### Lifted Business Rules & Decision Tables (Grouped by Module)
-#### Module: `scripts` (6 rule(s))
-| Rule ID | Type | Business Rule (Plain English) | Source |
-| :--- | :--- | :--- | :--- |
-| `BR-001` | threshold | Reject request when loginData.redirect !== '/admin/force-password-reset?first_login=1' — Error: "Expected redirect to /admin/force-password-reset?first_login=1". | `scripts/verify-password-expiry-2fa.mjs:37` |
-| `BR-002` | threshold | Reject request when dashRes.status !== 302 || !dashRes.headers.get('location')?.includes('/admin/force-password-reset') — Error: "Middleware failed to intercept unreset user navigating to dashboard". | `scripts/verify-password-expiry-2fa.mjs:52` |
-| `BR-003` | threshold | Reject request when !changeData.requires_2fa_setup || changeData.next_url !== '/admin/setup-2fa?mandatory=1' — Error: "Expected change password to require 2FA next". | `scripts/verify-password-expiry-2fa.mjs:148` |
-| `BR-004` | threshold | Reject request when badChangeRes.status !== 400 || !badChangeData.error — Error: "Self password change should reject incorrect current password". | `scripts/verify-phase5.mjs:44` |
-| `BR-005` | threshold | Reject request when sadUsersRes.status !== 302 || !sadUsersRes.headers.get('location')?.includes('forbidden=1') — Error: "Site Admin should be redirected from /admin/users". | `scripts/verify-rbac-redesign.mjs:69` |
-| `BR-006` | threshold | Reject request when smContentRes.status !== 302 || !smContentRes.headers.get('location')?.includes('forbidden=1') — Error: "Site Manager should be redirected from /admin/content". | `scripts/verify-rbac-redesign.mjs:87` |
 #### Module: `src` (21 rule(s))
 | Rule ID | Type | Business Rule (Plain English) | Source |
 | :--- | :--- | :--- | :--- |
-| `BR-007` | threshold | Reject request when secret.includes('route26_default_secure_jwt_secret') — Error: "SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.". | `src/lib/auth.ts:213` |
-| `BR-008` | validation | Reject request when code.trim().toUpperCase() === 'INR' — Error: "Cannot delete base currency". | `src/lib/currency.ts:363` |
-| `BR-009` | validation | Reject request when existing?.is_base — Error: "Cannot delete base currency". | `src/lib/currency.ts:370` |
-| `BR-010` | validation | Reject request when !name — Error: "Designer Name is required.". | `src/lib/designers.ts:370` |
-| `BR-011` | validation | Reject request when !inserted — Error: "Failed to retrieve newly created designer.". | `src/lib/designers.ts:447` |
-| `BR-012` | validation | Reject request when !name — Error: "Designer Name cannot be empty.". | `src/lib/designers.ts:463` |
-| `BR-013` | validation | Reject request when !updated — Error: "Failed to retrieve updated designer.". | `src/lib/designers.ts:548` |
-| `BR-014` | validation | Reject request when !sessionCookie — Error: "/admin/login". | `src/middleware.ts:12` |
-| `BR-015` | validation | Reject request when !payload — Error: "/admin/login". | `src/middleware.ts:16` |
-| `BR-016` | validation | Reject request when pathname === '/admin/force-password-reset' — Error: "/admin/dashboard". | `src/middleware.ts:167` |
-| `BR-017` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/currencies.astro:9` |
-| `BR-018` | validation | Reject request when adminRole !== 'super_admin' — Error: "/admin/dashboard?forbidden=1". | `src/pages/admin/currencies.astro:14` |
-| `BR-019` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/designers.astro:8` |
-| `BR-020` | validation | Reject request when !sessionCookie — Error: "/admin/login". | `src/pages/admin/force-password-reset.astro:6` |
-| `BR-021` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/reviews.astro:10` |
-| `BR-022` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/strangers-camp-leads.astro:7` |
-| `BR-023` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/strangers-camp.astro:7` |
-| `BR-024` | validation | Reject request when effectiveRole !== 'super_admin' — Error: "/admin/dashboard?forbidden=1". | `src/pages/admin/users.astro:12` |
-| `BR-025` | validation | Reject request when !preAuthCookie — Error: "/admin/login". | `src/pages/admin/verify-2fa.astro:6` |
-| `BR-026` | validation | Reject request when !imagePath — Error: "Image not found". | `src/pages/images/[...path].ts:21` |
-| `BR-027` | validation | Reject request when !camp — Error: "/strangers-camp". | `src/pages/strangers-camp/[slug].astro:17` |
+| `BR-001` | threshold | Reject request when secret.includes('route26_default_secure_jwt_secret') — Error: "SECURITY ERROR: Default placeholder JWT_SECRET cannot be used in production. Please configure a unique, cryptographically secure JWT_SECRET.". | `src/lib/auth.ts:213` |
+| `BR-002` | validation | Reject request when code.trim().toUpperCase() === 'INR' — Error: "Cannot delete base currency". | `src/lib/currency.ts:363` |
+| `BR-003` | validation | Reject request when existing?.is_base — Error: "Cannot delete base currency". | `src/lib/currency.ts:370` |
+| `BR-004` | validation | Reject request when !name — Error: "Designer Name is required.". | `src/lib/designers.ts:370` |
+| `BR-005` | validation | Reject request when !inserted — Error: "Failed to retrieve newly created designer.". | `src/lib/designers.ts:447` |
+| `BR-006` | validation | Reject request when !name — Error: "Designer Name cannot be empty.". | `src/lib/designers.ts:463` |
+| `BR-007` | validation | Reject request when !updated — Error: "Failed to retrieve updated designer.". | `src/lib/designers.ts:548` |
+| `BR-008` | validation | Reject request when !sessionCookie — Error: "/admin/login". | `src/middleware.ts:12` |
+| `BR-009` | validation | Reject request when !payload — Error: "/admin/login". | `src/middleware.ts:16` |
+| `BR-010` | validation | Reject request when pathname === '/admin/force-password-reset' — Error: "/admin/dashboard". | `src/middleware.ts:167` |
+| `BR-011` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/currencies.astro:9` |
+| `BR-012` | validation | Reject request when adminRole !== 'super_admin' — Error: "/admin/dashboard?forbidden=1". | `src/pages/admin/currencies.astro:14` |
+| `BR-013` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/designers.astro:8` |
+| `BR-014` | validation | Reject request when !sessionCookie — Error: "/admin/login". | `src/pages/admin/force-password-reset.astro:6` |
+| `BR-015` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/reviews.astro:10` |
+| `BR-016` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/strangers-camp-leads.astro:7` |
+| `BR-017` | validation | Reject request when !admin — Error: "/admin/login". | `src/pages/admin/strangers-camp.astro:7` |
+| `BR-018` | validation | Reject request when effectiveRole !== 'super_admin' — Error: "/admin/dashboard?forbidden=1". | `src/pages/admin/users.astro:12` |
+| `BR-019` | validation | Reject request when !preAuthCookie — Error: "/admin/login". | `src/pages/admin/verify-2fa.astro:6` |
+| `BR-020` | validation | Reject request when !imagePath — Error: "Image not found". | `src/pages/images/[...path].ts:21` |
+| `BR-021` | validation | Reject request when !camp — Error: "/strangers-camp". | `src/pages/strangers-camp/[slug].astro:17` |
 
 ### UML Use Case Diagram
 ```mermaid
@@ -235,20 +225,19 @@ flowchart LR
         UC_076(["UC-076: Create / Submit Admin Users Reset Password"])
         UC_077(["UC-077: Create / Submit Auth Change Password"])
         UC_078(["UC-078: Create / Submit Auth Login"])
-        UC_079(["UC-079: Create / Submit Auth Verify Totp"])
-        UC_080(["UC-080: Create / Submit Strangers Camp Inquire"])
-        UC_081(["UC-081: Create / Submit Submit Form"])
-        UC_082(["UC-082: UI Workflow: Contact"])
-        UC_083(["UC-083: UI Workflow: [slug]"])
-        UC_084(["UC-084: UI Workflow: Health"])
-        UC_085(["UC-085: UI Workflow: [...path]"])
-        UC_086(["UC-086: UI Workflow: Index"])
-        UC_087(["UC-087: UI Workflow: Privacy Policy"])
-        UC_088(["UC-088: UI Workflow: Responsible Travel"])
-        UC_089(["UC-089: UI Workflow: [slug]"])
-        UC_090(["UC-090: UI Workflow: Index"])
-        UC_091(["UC-091: UI Workflow: [slug]"])
-        UC_092(["UC-092: UI Workflow: Index"])
+        UC_079(["UC-079: Create / Submit Strangers Camp Inquire"])
+        UC_080(["UC-080: Create / Submit Submit Form"])
+        UC_081(["UC-081: UI Workflow: Contact"])
+        UC_082(["UC-082: UI Workflow: [slug]"])
+        UC_083(["UC-083: UI Workflow: Health"])
+        UC_084(["UC-084: UI Workflow: [...path]"])
+        UC_085(["UC-085: UI Workflow: Index"])
+        UC_086(["UC-086: UI Workflow: Privacy Policy"])
+        UC_087(["UC-087: UI Workflow: Responsible Travel"])
+        UC_088(["UC-088: UI Workflow: [slug]"])
+        UC_089(["UC-089: UI Workflow: Index"])
+        UC_090(["UC-090: UI Workflow: [slug]"])
+        UC_091(["UC-091: UI Workflow: Index"])
     end
     actor_End_User__Browser_["Actor: End User (Browser)"]
     actor_End_User__Browser_ --> UC_001
@@ -332,7 +321,7 @@ flowchart LR
     actor_External_Client___System_Cal --> UC_078
     actor_External_Client___System_Cal --> UC_079
     actor_External_Client___System_Cal --> UC_080
-    actor_External_Client___System_Cal --> UC_081
+    actor_End_User__Browser_ --> UC_081
     actor_End_User__Browser_ --> UC_082
     actor_End_User__Browser_ --> UC_083
     actor_End_User__Browser_ --> UC_084
@@ -343,7 +332,6 @@ flowchart LR
     actor_End_User__Browser_ --> UC_089
     actor_End_User__Browser_ --> UC_090
     actor_End_User__Browser_ --> UC_091
-    actor_End_User__Browser_ --> UC_092
 ```
 
 ### UML ER / Database Table Diagram
@@ -653,196 +641,194 @@ flowchart TD
 ---
 
 ## 7. End-to-End Business & Data Flow Walkthroughs
-- **UC-001 (UI Workflow: Destination Card) [Translation Confidence: 52.21%]:** Triggered by `Frontend Component `DestinationCard.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-002 (UI Workflow: Destination Grid) [Translation Confidence: 62.95%]:** Triggered by `Frontend Component `DestinationGrid.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-003 (UI Workflow: Header) [Translation Confidence: 60.35%]:** Triggered by `Frontend Component `Header.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-004 (UI Workflow: Journey Wizard) [Translation Confidence: 56.04%]:** Triggered by `Frontend Component `JourneyWizard.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-005 (UI Workflow: Reviews Section) [Translation Confidence: 57.82%]:** Triggered by `Frontend Component `ReviewsSection.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-006 (UI Workflow: Themed Tours Section) [Translation Confidence: 55.11%]:** Triggered by `Frontend Component `ThemedToursSection.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-007 (UI Workflow: Travel Advisor Section) [Translation Confidence: 60.74%]:** Triggered by `Frontend Component `TravelAdvisorSection.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-008 (UI Workflow: Trust Grid) [Translation Confidence: 50.33%]:** Triggered by `Frontend Component `TrustGrid.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-009 (UI Workflow: Tours) [Translation Confidence: 51.34%]:** Triggered by `Frontend Component `tours.ts`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-010 (UI Workflow: Admin Layout) [Translation Confidence: 52.08%]:** Triggered by `Frontend Component `AdminLayout.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-011 (UI Workflow: Middleware) [Translation Confidence: 98.98%]:** Triggered by `Frontend Component `middleware.ts`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-012 (UI Workflow: About Us) [Translation Confidence: 50.95%]:** Triggered by `Frontend Component `about-us.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-013 (UI Workflow: Content) [Translation Confidence: 60.95%]:** Triggered by `Frontend Component `content.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-014 (UI Workflow: Currencies) [Translation Confidence: 62.88%]:** Triggered by `Frontend Component `currencies.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-015 (UI Workflow: Dashboard) [Translation Confidence: 56.31%]:** Triggered by `Frontend Component `dashboard.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-016 (UI Workflow: Designers) [Translation Confidence: 62.23%]:** Triggered by `Frontend Component `designers.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-017 (UI Workflow: Edit) [Translation Confidence: 59.78%]:** Triggered by `Frontend Component `edit.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-018 (UI Workflow: Destinations) [Translation Confidence: 65.21%]:** Triggered by `Frontend Component `destinations.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-019 (UI Workflow: Force Password Reset) [Translation Confidence: 56.33%]:** Triggered by `Frontend Component `force-password-reset.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-020 (UI Workflow: Login) [Translation Confidence: 56.16%]:** Triggered by `Frontend Component `login.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-021 (UI Workflow: Reviews) [Translation Confidence: 68.19%]:** Triggered by `Frontend Component `reviews.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-022 (UI Workflow: Setup 2fa) [Translation Confidence: 55.29%]:** Triggered by `Frontend Component `setup-2fa.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-023 (UI Workflow: Edit) [Translation Confidence: 63.27%]:** Triggered by `Frontend Component `edit.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-024 (UI Workflow: Strangers Camp Leads) [Translation Confidence: 64.86%]:** Triggered by `Frontend Component `strangers-camp-leads.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-025 (UI Workflow: Strangers Camp) [Translation Confidence: 67.57%]:** Triggered by `Frontend Component `strangers-camp.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-026 (UI Workflow: Themes) [Translation Confidence: 64.3%]:** Triggered by `Frontend Component `themes.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-027 (UI Workflow: Edit) [Translation Confidence: 63.51%]:** Triggered by `Frontend Component `edit.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-028 (UI Workflow: Tours) [Translation Confidence: 65.35%]:** Triggered by `Frontend Component `tours.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-029 (UI Workflow: Users) [Translation Confidence: 62.35%]:** Triggered by `Frontend Component `users.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-030 (UI Workflow: Verify 2fa) [Translation Confidence: 57.82%]:** Triggered by `Frontend Component `verify-2fa.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-031 (Get / List Admin Content) [Translation Confidence: 96.27%]:** Triggered by `GET /api/admin/content` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insert.run` in `ensureDefaultContent`.
-- **UC-032 (Create / Submit Admin Content) [Translation Confidence: 96.27%]:** Triggered by `POST /api/admin/content` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `updateContentBatch`.
-- **UC-033 (Get / List Admin Currencies) [Translation Confidence: 96.2%]:** Triggered by `GET /api/admin/currencies/index` from External Client / System Caller, execution flows through `src` touching entity/table `currency_rates`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initCurrencyRatesTable`.
-- **UC-034 (Create / Submit Admin Currencies) [Translation Confidence: 96.2%]:** Triggered by `POST /api/admin/currencies/index` from External Client / System Caller, execution flows through `src` touching entity/table `currency_rates`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initCurrencyRatesTable`.
-- **UC-035 (Update Admin Currencies) [Translation Confidence: 96.2%]:** Triggered by `PUT /api/admin/currencies/index` from External Client / System Caller, execution flows through `src` touching entity/table `currency_rates`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initCurrencyRatesTable`.
-- **UC-036 (Delete Admin Currencies) [Translation Confidence: 96.2%]:** Triggered by `DELETE /api/admin/currencies/index` from External Client / System Caller, execution flows through `src` touching entity/table `currency_rates`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbCurrencyRate` in `DELETE`.
-- **UC-037 (Get / List Admin Designers) [Translation Confidence: 96.43%]:** Triggered by `GET /api/admin/designers` from External Client / System Caller, execution flows through `src` touching entity/table `advisors`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initDesignersTable`.
-- **UC-038 (Create / Submit Admin Designers) [Translation Confidence: 96.43%]:** Triggered by `POST /api/admin/designers` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `advisors` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-039 (Update Admin Designers) [Translation Confidence: 96.43%]:** Triggered by `PUT /api/admin/designers` from External Client / System Caller, execution flows through `src` touching entity/table `advisors`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initDesignersTable`.
-- **UC-040 (Delete Admin Designers) [Translation Confidence: 96.43%]:** Triggered by `DELETE /api/admin/designers` from External Client / System Caller, execution flows through `src` touching entity/table `advisors`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbDesigner` in `DELETE`.
-- **UC-041 (Get / List Admin Destinations) [Translation Confidence: 96.95%]:** Triggered by `GET /api/admin/destinations` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-042 (Create / Submit Admin Destinations) [Translation Confidence: 96.95%]:** Triggered by `POST /api/admin/destinations` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Guard rule in createDbDestination: if (!data.country) throw new Error('Country is required');. Post-conditions: Domain event published via `send` in `run`.
-- **UC-043 (Update Admin Destinations) [Translation Confidence: 96.95%]:** Triggered by `PUT /api/admin/destinations` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Guard rule in updateDbDestination: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);. Post-conditions: Domain event published via `send` in `run`.
-- **UC-044 (Delete Admin Destinations) [Translation Confidence: 96.95%]:** Triggered by `DELETE /api/admin/destinations` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-045 (Modify Admin Destinations) [Translation Confidence: 96.95%]:** Triggered by `PATCH /api/admin/destinations` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-046 (Get / List Admin Export) [Translation Confidence: 76.88%]:** Triggered by `GET /api/admin/export` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-047 (Create / Submit Admin Retention) [Translation Confidence: 93.4%]:** Triggered by `POST /api/admin/retention` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-048 (Get / List Admin Reviews) [Translation Confidence: 97.13%]:** Triggered by `GET /api/admin/reviews` from External Client / System Caller, execution flows through `src` touching entity/table `reviews`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertMany` in `ensureDefaultReviews`.
-- **UC-049 (Create / Submit Admin Reviews) [Translation Confidence: 97.13%]:** Triggered by `POST /api/admin/reviews` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `reviews` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-050 (Update Admin Reviews) [Translation Confidence: 97.13%]:** Triggered by `PUT /api/admin/reviews` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `reviews` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-051 (Delete Admin Reviews) [Translation Confidence: 97.13%]:** Triggered by `DELETE /api/admin/reviews` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `reviews` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-052 (Get / List Admin Setup 2fa) [Translation Confidence: 97.52%]:** Triggered by `GET /api/admin/setup-2fa` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-053 (Create / Submit Admin Setup 2fa) [Translation Confidence: 97.52%]:** Triggered by `POST /api/admin/setup-2fa` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-054 (Get / List Admin Strangers Camp) [Translation Confidence: 96.06%]:** Triggered by `GET /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-055 (Create / Submit Admin Strangers Camp) [Translation Confidence: 96.06%]:** Triggered by `POST /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `saveDbStrangersCampDetails` in `POST`.
-- **UC-056 (Update Admin Strangers Camp) [Translation Confidence: 96.06%]:** Triggered by `PUT /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `saveDbStrangersCampDetails` in `PUT`.
-- **UC-057 (Delete Admin Strangers Camp) [Translation Confidence: 96.06%]:** Triggered by `DELETE /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbStrangersCamp` in `DELETE`.
-- **UC-058 (Modify Admin Strangers Camp) [Translation Confidence: 96.06%]:** Triggered by `PATCH /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-059 (Create / Submit Admin Strangers Camp Update Status) [Translation Confidence: 94.44%]:** Triggered by `POST /api/admin/strangers-camp/update-status` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `updateDbStrangersCampInquiryStatus` in `POST`.
-- **UC-060 (Get / List Admin Themes) [Translation Confidence: 95.17%]:** Triggered by `GET /api/admin/themes` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`.
-- **UC-061 (Create / Submit Admin Themes) [Translation Confidence: 95.17%]:** Triggered by `POST /api/admin/themes` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Guard rule in createDbTheme: if (!data.name) throw new Error('Theme name is required');. Post-conditions: Domain event published via `send` in `run`.
-- **UC-062 (Update Admin Themes) [Translation Confidence: 95.17%]:** Triggered by `PUT /api/admin/themes` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Guard rule in updateDbTheme: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);. Post-conditions: Domain event published via `send` in `run`.
-- **UC-063 (Delete Admin Themes) [Translation Confidence: 95.17%]:** Triggered by `DELETE /api/admin/themes` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-064 (Get / List Admin Tours) [Translation Confidence: 97.08%]:** Triggered by `GET /api/admin/tours` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`.
-- **UC-065 (Create / Submit Admin Tours) [Translation Confidence: 97.08%]:** Triggered by `POST /api/admin/tours` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Guard rule in createDbTour: if (!data.title) throw new Error('Tour title is required');. Post-conditions: Domain event published via `send` in `run`.
-- **UC-066 (Update Admin Tours) [Translation Confidence: 97.08%]:** Triggered by `PUT /api/admin/tours` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Guard rule in updateDbTour: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);. Post-conditions: Domain event published via `send` in `run`.
-- **UC-067 (Delete Admin Tours) [Translation Confidence: 97.08%]:** Triggered by `DELETE /api/admin/tours` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-068 (Modify Admin Tours) [Translation Confidence: 97.08%]:** Triggered by `PATCH /api/admin/tours` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `send` in `run`.
-- **UC-069 (Create / Submit Admin Update Status) [Translation Confidence: 97.1%]:** Triggered by `POST /api/admin/update-status` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-070 (Create / Submit Admin Upload) [Translation Confidence: 96.04%]:** Triggered by `POST /api/admin/upload` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-071 (Update Admin Users By Id) [Translation Confidence: 98.63%]:** Triggered by `PUT /api/admin/users/[id]` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `AdminUserUpdateSchema.safeParse` in `PUT`.
-- **UC-072 (Delete Admin Users By Id) [Translation Confidence: 98.63%]:** Triggered by `DELETE /api/admin/users/[id]` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-073 (Modify Admin Users By Id) [Translation Confidence: 98.63%]:** Triggered by `PATCH /api/admin/users/[id]` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-074 (Get / List Admin Users) [Translation Confidence: 97.77%]:** Triggered by `GET /api/admin/users/index` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-075 (Create / Submit Admin Users) [Translation Confidence: 97.77%]:** Triggered by `POST /api/admin/users/index` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `AdminUserCreateSchema.safeParse` in `POST`.
-- **UC-076 (Create / Submit Admin Users Reset Password) [Translation Confidence: 96.66%]:** Triggered by `POST /api/admin/users/reset-password` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-077 (Create / Submit Auth Change Password) [Translation Confidence: 98.34%]:** Triggered by `POST /api/auth/change-password` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
-- **UC-078 (Create / Submit Auth Login) [Translation Confidence: 98.59%]:** Triggered by `POST /api/auth/login` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `buckets.delete` in `checkRateLimit`.
-- **UC-079 (Create / Submit Auth Verify Totp) [Translation Confidence: 97.97%]:** Triggered by `POST /api/auth/verify-totp` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `buckets.delete` in `checkRateLimit`.
-- **UC-080 (Create / Submit Strangers Camp Inquire) [Translation Confidence: 96.56%]:** Triggered by `POST /api/strangers-camp/inquire` from External Client / System Caller, execution flows through `scripts -> src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` while calling `fetch` and publishing `send, sendInquiryEmails, transporter.sendMail, ws.send`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `sendInquiryEmails` in `POST`.
-- **UC-081 (Create / Submit Submit Form) [Translation Confidence: 98.38%]:** Triggered by `POST /api/submit-form` from External Client / System Caller, execution flows through `src` and publishing `sendInquiryEmails`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `sendInquiryEmails` in `POST`.
-- **UC-082 (UI Workflow: Contact) [Translation Confidence: 50.36%]:** Triggered by `Frontend Component `contact.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-083 (UI Workflow: [slug]) [Translation Confidence: 51.5%]:** Triggered by `Frontend Component `[slug].astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-084 (UI Workflow: Health) [Translation Confidence: 92.65%]:** Triggered by `Frontend Component `health.ts`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-085 (UI Workflow: [...path]) [Translation Confidence: 83.34%]:** Triggered by `Frontend Component `[...path].ts`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-086 (UI Workflow: Index) [Translation Confidence: 61.02%]:** Triggered by `Frontend Component `index.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-087 (UI Workflow: Privacy Policy) [Translation Confidence: 59.55%]:** Triggered by `Frontend Component `privacy-policy.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-088 (UI Workflow: Responsible Travel) [Translation Confidence: 53.3%]:** Triggered by `Frontend Component `responsible-travel.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-089 (UI Workflow: [slug]) [Translation Confidence: 55.42%]:** Triggered by `Frontend Component `[slug].astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-090 (UI Workflow: Index) [Translation Confidence: 58.23%]:** Triggered by `Frontend Component `index.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
-- **UC-091 (UI Workflow: [slug]) [Translation Confidence: 53.77%]:** Triggered by `Frontend Component `[slug].astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-092 (UI Workflow: Index) [Translation Confidence: 71.51%]:** Triggered by `Frontend Component `index.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
-- **UC-093 (Container Runtime: Root) [Translation Confidence: 100.0%]:** Triggered by `Docker ENTRYPOINT/CMD `["/sbin/tini", "--"]`` from Container Orchestrator / Runtime, execution flows through `root`. Pre-conditions: Base image `node:22-alpine` built and healthy. Post-conditions: Exposes ports 4321.
+- **UC-001 (UI Workflow: Destination Card) [Translation Confidence: 94.16%]:** Triggered by `Frontend Component `DestinationCard.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-002 (UI Workflow: Destination Grid) [Translation Confidence: 95.58%]:** Triggered by `Frontend Component `DestinationGrid.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-003 (UI Workflow: Header) [Translation Confidence: 93.72%]:** Triggered by `Frontend Component `Header.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-004 (UI Workflow: Journey Wizard) [Translation Confidence: 95.2%]:** Triggered by `Frontend Component `JourneyWizard.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-005 (UI Workflow: Reviews Section) [Translation Confidence: 90.19%]:** Triggered by `Frontend Component `ReviewsSection.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-006 (UI Workflow: Themed Tours Section) [Translation Confidence: 86.8%]:** Triggered by `Frontend Component `ThemedToursSection.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-007 (UI Workflow: Travel Advisor Section) [Translation Confidence: 92.39%]:** Triggered by `Frontend Component `TravelAdvisorSection.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-008 (UI Workflow: Trust Grid) [Translation Confidence: 89.28%]:** Triggered by `Frontend Component `TrustGrid.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-009 (UI Workflow: Tours) [Translation Confidence: 52.12%]:** Triggered by `Frontend Component `tours.ts`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-010 (UI Workflow: Admin Layout) [Translation Confidence: 96.03%]:** Triggered by `Frontend Component `AdminLayout.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-011 (UI Workflow: Middleware) [Translation Confidence: 100.0%]:** Triggered by `Frontend Component `middleware.ts`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-012 (UI Workflow: About Us) [Translation Confidence: 92.42%]:** Triggered by `Frontend Component `about-us.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-013 (UI Workflow: Content) [Translation Confidence: 82.81%]:** Triggered by `Frontend Component `content.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-014 (UI Workflow: Currencies) [Translation Confidence: 94.95%]:** Triggered by `Frontend Component `currencies.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-015 (UI Workflow: Dashboard) [Translation Confidence: 90.91%]:** Triggered by `Frontend Component `dashboard.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-016 (UI Workflow: Designers) [Translation Confidence: 93.17%]:** Triggered by `Frontend Component `designers.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-017 (UI Workflow: Edit) [Translation Confidence: 90.52%]:** Triggered by `Frontend Component `edit.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-018 (UI Workflow: Destinations) [Translation Confidence: 96.37%]:** Triggered by `Frontend Component `destinations.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-019 (UI Workflow: Force Password Reset) [Translation Confidence: 91.94%]:** Triggered by `Frontend Component `force-password-reset.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-020 (UI Workflow: Login) [Translation Confidence: 91.95%]:** Triggered by `Frontend Component `login.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-021 (UI Workflow: Reviews) [Translation Confidence: 95.87%]:** Triggered by `Frontend Component `reviews.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-022 (UI Workflow: Setup 2fa) [Translation Confidence: 88.56%]:** Triggered by `Frontend Component `setup-2fa.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-023 (UI Workflow: Edit) [Translation Confidence: 91.27%]:** Triggered by `Frontend Component `edit.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-024 (UI Workflow: Strangers Camp Leads) [Translation Confidence: 88.92%]:** Triggered by `Frontend Component `strangers-camp-leads.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-025 (UI Workflow: Strangers Camp) [Translation Confidence: 89.78%]:** Triggered by `Frontend Component `strangers-camp.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-026 (UI Workflow: Themes) [Translation Confidence: 96.72%]:** Triggered by `Frontend Component `themes.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-027 (UI Workflow: Edit) [Translation Confidence: 92.12%]:** Triggered by `Frontend Component `edit.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-028 (UI Workflow: Tours) [Translation Confidence: 96.64%]:** Triggered by `Frontend Component `tours.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-029 (UI Workflow: Users) [Translation Confidence: 94.75%]:** Triggered by `Frontend Component `users.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-030 (UI Workflow: Verify 2fa) [Translation Confidence: 94.18%]:** Triggered by `Frontend Component `verify-2fa.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-031 (Get / List Admin Content) [Translation Confidence: 100.0%]:** Triggered by `GET /api/admin/content` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insert.run` in `ensureDefaultContent`.
+- **UC-032 (Create / Submit Admin Content) [Translation Confidence: 100.0%]:** Triggered by `POST /api/admin/content` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `updateContentBatch`.
+- **UC-033 (Get / List Admin Currencies) [Translation Confidence: 98.44%]:** Triggered by `GET /api/admin/currencies/index` from External Client / System Caller, execution flows through `src` touching entity/table `currency_rates`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initCurrencyRatesTable`.
+- **UC-034 (Create / Submit Admin Currencies) [Translation Confidence: 98.44%]:** Triggered by `POST /api/admin/currencies/index` from External Client / System Caller, execution flows through `src` touching entity/table `currency_rates`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initCurrencyRatesTable`.
+- **UC-035 (Update Admin Currencies) [Translation Confidence: 98.44%]:** Triggered by `PUT /api/admin/currencies/index` from External Client / System Caller, execution flows through `src` touching entity/table `currency_rates`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initCurrencyRatesTable`.
+- **UC-036 (Delete Admin Currencies) [Translation Confidence: 98.44%]:** Triggered by `DELETE /api/admin/currencies/index` from External Client / System Caller, execution flows through `src` touching entity/table `currency_rates`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbCurrencyRate` in `DELETE`.
+- **UC-037 (Get / List Admin Designers) [Translation Confidence: 98.22%]:** Triggered by `GET /api/admin/designers` from External Client / System Caller, execution flows through `src` touching entity/table `advisors`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initDesignersTable`.
+- **UC-038 (Create / Submit Admin Designers) [Translation Confidence: 98.22%]:** Triggered by `POST /api/admin/designers` from External Client / System Caller, execution flows through `src` touching entity/table `advisors`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `createDbDesigner` in `POST`.
+- **UC-039 (Update Admin Designers) [Translation Confidence: 98.22%]:** Triggered by `PUT /api/admin/designers` from External Client / System Caller, execution flows through `src` touching entity/table `advisors`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertStmt.run` in `initDesignersTable`.
+- **UC-040 (Delete Admin Designers) [Translation Confidence: 98.22%]:** Triggered by `DELETE /api/admin/designers` from External Client / System Caller, execution flows through `src` touching entity/table `advisors`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbDesigner` in `DELETE`.
+- **UC-041 (Get / List Admin Destinations) [Translation Confidence: 98.47%]:** Triggered by `GET /api/admin/destinations` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-042 (Create / Submit Admin Destinations) [Translation Confidence: 98.47%]:** Triggered by `POST /api/admin/destinations` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Guard rule in createDbDestination: if (!data.country) throw new Error('Country is required');. Post-conditions: State mutation via `createDbDestination` in `POST`.
+- **UC-043 (Update Admin Destinations) [Translation Confidence: 98.47%]:** Triggered by `PUT /api/admin/destinations` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Guard rule in updateDbDestination: if (!existing) throw new Error(`Destination not found: ${idOrSlug}`);. Post-conditions: State mutation via `updateDbDestination` in `PUT`.
+- **UC-044 (Delete Admin Destinations) [Translation Confidence: 98.47%]:** Triggered by `DELETE /api/admin/destinations` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbDestination` in `DELETE`.
+- **UC-045 (Modify Admin Destinations) [Translation Confidence: 98.47%]:** Triggered by `PATCH /api/admin/destinations` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-046 (Get / List Admin Export) [Translation Confidence: 79.57%]:** Triggered by `GET /api/admin/export` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-047 (Create / Submit Admin Retention) [Translation Confidence: 100.0%]:** Triggered by `POST /api/admin/retention` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-048 (Get / List Admin Reviews) [Translation Confidence: 98.65%]:** Triggered by `GET /api/admin/reviews` from External Client / System Caller, execution flows through `src` touching entity/table `reviews`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertMany` in `ensureDefaultReviews`.
+- **UC-049 (Create / Submit Admin Reviews) [Translation Confidence: 98.65%]:** Triggered by `POST /api/admin/reviews` from External Client / System Caller, execution flows through `src` touching entity/table `reviews`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `createDbReview` in `POST`.
+- **UC-050 (Update Admin Reviews) [Translation Confidence: 98.65%]:** Triggered by `PUT /api/admin/reviews` from External Client / System Caller, execution flows through `src` touching entity/table `reviews`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `insertMany` in `ensureDefaultReviews`.
+- **UC-051 (Delete Admin Reviews) [Translation Confidence: 98.65%]:** Triggered by `DELETE /api/admin/reviews` from External Client / System Caller, execution flows through `src` touching entity/table `reviews`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbReview` in `DELETE`.
+- **UC-052 (Get / List Admin Setup 2fa) [Translation Confidence: 100.0%]:** Triggered by `GET /api/admin/setup-2fa` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-053 (Create / Submit Admin Setup 2fa) [Translation Confidence: 100.0%]:** Triggered by `POST /api/admin/setup-2fa` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-054 (Get / List Admin Strangers Camp) [Translation Confidence: 98.34%]:** Triggered by `GET /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-055 (Create / Submit Admin Strangers Camp) [Translation Confidence: 98.34%]:** Triggered by `POST /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `saveDbStrangersCampDetails` in `POST`.
+- **UC-056 (Update Admin Strangers Camp) [Translation Confidence: 98.34%]:** Triggered by `PUT /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `saveDbStrangersCampDetails` in `PUT`.
+- **UC-057 (Delete Admin Strangers Camp) [Translation Confidence: 98.34%]:** Triggered by `DELETE /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbStrangersCamp` in `DELETE`.
+- **UC-058 (Modify Admin Strangers Camp) [Translation Confidence: 98.34%]:** Triggered by `PATCH /api/admin/strangers-camp/index` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-059 (Create / Submit Admin Strangers Camp Update Status) [Translation Confidence: 100.0%]:** Triggered by `POST /api/admin/strangers-camp/update-status` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `updateDbStrangersCampInquiryStatus` in `POST`.
+- **UC-060 (Get / List Admin Themes) [Translation Confidence: 97.72%]:** Triggered by `GET /api/admin/themes` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`.
+- **UC-061 (Create / Submit Admin Themes) [Translation Confidence: 97.72%]:** Triggered by `POST /api/admin/themes` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Guard rule in createDbTheme: if (!data.name) throw new Error('Theme name is required');. Post-conditions: State mutation via `createDbTheme` in `POST`.
+- **UC-062 (Update Admin Themes) [Translation Confidence: 97.72%]:** Triggered by `PUT /api/admin/themes` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Guard rule in updateDbTheme: if (!existing) throw new Error(`Theme not found: ${idOrSlug}`);. Post-conditions: State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`.
+- **UC-063 (Delete Admin Themes) [Translation Confidence: 97.72%]:** Triggered by `DELETE /api/admin/themes` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbTheme` in `DELETE`.
+- **UC-064 (Get / List Admin Tours) [Translation Confidence: 98.54%]:** Triggered by `GET /api/admin/tours` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `saveDbTourItinerary` in `ensureTourContentSeeded`.
+- **UC-065 (Create / Submit Admin Tours) [Translation Confidence: 98.54%]:** Triggered by `POST /api/admin/tours` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Guard rule in createDbTour: if (!data.title) throw new Error('Tour title is required');. Post-conditions: State mutation via `createDbTour` in `POST`.
+- **UC-066 (Update Admin Tours) [Translation Confidence: 98.54%]:** Triggered by `PUT /api/admin/tours` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Guard rule in updateDbTour: if (!existing) throw new Error(`Tour not found: ${idOrSlug}`);. Post-conditions: State mutation via `insertStmt.run` in `saveDbTourItinerary`.
+- **UC-067 (Delete Admin Tours) [Translation Confidence: 98.54%]:** Triggered by `DELETE /api/admin/tours` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `deleteDbTour` in `DELETE`.
+- **UC-068 (Modify Admin Tours) [Translation Confidence: 98.54%]:** Triggered by `PATCH /api/admin/tours` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-069 (Create / Submit Admin Update Status) [Translation Confidence: 100.0%]:** Triggered by `POST /api/admin/update-status` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-070 (Create / Submit Admin Upload) [Translation Confidence: 97.77%]:** Triggered by `POST /api/admin/upload` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-071 (Update Admin Users By Id) [Translation Confidence: 100.0%]:** Triggered by `PUT /api/admin/users/[id]` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `AdminUserUpdateSchema.safeParse` in `PUT`.
+- **UC-072 (Delete Admin Users By Id) [Translation Confidence: 100.0%]:** Triggered by `DELETE /api/admin/users/[id]` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-073 (Modify Admin Users By Id) [Translation Confidence: 100.0%]:** Triggered by `PATCH /api/admin/users/[id]` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-074 (Get / List Admin Users) [Translation Confidence: 100.0%]:** Triggered by `GET /api/admin/users/index` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-075 (Create / Submit Admin Users) [Translation Confidence: 100.0%]:** Triggered by `POST /api/admin/users/index` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `AdminUserCreateSchema.safeParse` in `POST`.
+- **UC-076 (Create / Submit Admin Users Reset Password) [Translation Confidence: 100.0%]:** Triggered by `POST /api/admin/users/reset-password` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-077 (Create / Submit Auth Change Password) [Translation Confidence: 100.0%]:** Triggered by `POST /api/auth/change-password` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Returns deterministic response to caller.
+- **UC-078 (Create / Submit Auth Login) [Translation Confidence: 100.0%]:** Triggered by `POST /api/auth/login` from External Client / System Caller, execution flows through `src`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: State mutation via `buckets.delete` in `checkRateLimit`.
+- **UC-079 (Create / Submit Strangers Camp Inquire) [Translation Confidence: 100.0%]:** Triggered by `POST /api/strangers-camp/inquire` from External Client / System Caller, execution flows through `src` touching entity/table `strangers_camp_details, strangers_camp_inquiries` and publishing `sendInquiryEmails, transporter.sendMail`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `sendInquiryEmails` in `POST`.
+- **UC-080 (Create / Submit Submit Form) [Translation Confidence: 100.0%]:** Triggered by `POST /api/submit-form` from External Client / System Caller, execution flows through `src` and publishing `sendInquiryEmails`. Pre-conditions: Caller reaches entry trigger with valid payload/context. Post-conditions: Domain event published via `sendInquiryEmails` in `POST`.
+- **UC-081 (UI Workflow: Contact) [Translation Confidence: 91.58%]:** Triggered by `Frontend Component `contact.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-082 (UI Workflow: [slug]) [Translation Confidence: 86.75%]:** Triggered by `Frontend Component `[slug].astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-083 (UI Workflow: Health) [Translation Confidence: 100.0%]:** Triggered by `Frontend Component `health.ts`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-084 (UI Workflow: [...path]) [Translation Confidence: 90.74%]:** Triggered by `Frontend Component `[...path].ts`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-085 (UI Workflow: Index) [Translation Confidence: 95.28%]:** Triggered by `Frontend Component `index.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-086 (UI Workflow: Privacy Policy) [Translation Confidence: 96.3%]:** Triggered by `Frontend Component `privacy-policy.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-087 (UI Workflow: Responsible Travel) [Translation Confidence: 89.21%]:** Triggered by `Frontend Component `responsible-travel.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-088 (UI Workflow: [slug]) [Translation Confidence: 94.4%]:** Triggered by `Frontend Component `[slug].astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-089 (UI Workflow: Index) [Translation Confidence: 93.22%]:** Triggered by `Frontend Component `index.astro`` from End User (Browser), execution flows through `src` while calling `fetch`. Pre-conditions: User session active in Web Portal. Post-conditions: Invokes outbound API via `fetch`.
+- **UC-090 (UI Workflow: [slug]) [Translation Confidence: 90.13%]:** Triggered by `Frontend Component `[slug].astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-091 (UI Workflow: Index) [Translation Confidence: 96.32%]:** Triggered by `Frontend Component `index.astro`` from End User (Browser), execution flows through `src`. Pre-conditions: User session active in Web Portal. Post-conditions: Updates client UI state.
+- **UC-092 (Container Runtime: Root) [Translation Confidence: 100.0%]:** Triggered by `Docker ENTRYPOINT/CMD `["/sbin/tini", "--"]`` from Container Orchestrator / Runtime, execution flows through `root`. Pre-conditions: Base image `node:22-alpine` built and healthy. Post-conditions: Exposes ports 4321.
 
 ### Business Use-Case Catalog
 | ID | Use Case | Module | Trigger | Actors | Confidence |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| `UC-001` | UI Workflow: Destination Card | `src` | `Frontend Component `DestinationCard.astro`` | End User (Browser) | 52.21% |
-| `UC-002` | UI Workflow: Destination Grid | `src` | `Frontend Component `DestinationGrid.astro`` | End User (Browser) | 62.95% |
-| `UC-003` | UI Workflow: Header | `src` | `Frontend Component `Header.astro`` | End User (Browser) | 60.35% |
-| `UC-004` | UI Workflow: Journey Wizard | `src` | `Frontend Component `JourneyWizard.astro`` | End User (Browser) | 56.04% |
-| `UC-005` | UI Workflow: Reviews Section | `src` | `Frontend Component `ReviewsSection.astro`` | End User (Browser) | 57.82% |
-| `UC-006` | UI Workflow: Themed Tours Section | `src` | `Frontend Component `ThemedToursSection.astro`` | End User (Browser) | 55.11% |
-| `UC-007` | UI Workflow: Travel Advisor Section | `src` | `Frontend Component `TravelAdvisorSection.astro`` | End User (Browser) | 60.74% |
-| `UC-008` | UI Workflow: Trust Grid | `src` | `Frontend Component `TrustGrid.astro`` | End User (Browser) | 50.33% |
-| `UC-009` | UI Workflow: Tours | `src` | `Frontend Component `tours.ts`` | End User (Browser) | 51.34% |
-| `UC-010` | UI Workflow: Admin Layout | `src` | `Frontend Component `AdminLayout.astro`` | End User (Browser) | 52.08% |
-| `UC-011` | UI Workflow: Middleware | `src` | `Frontend Component `middleware.ts`` | End User (Browser) | 98.98% |
-| `UC-012` | UI Workflow: About Us | `src` | `Frontend Component `about-us.astro`` | End User (Browser) | 50.95% |
-| `UC-013` | UI Workflow: Content | `src` | `Frontend Component `content.astro`` | End User (Browser) | 60.95% |
-| `UC-014` | UI Workflow: Currencies | `src` | `Frontend Component `currencies.astro`` | End User (Browser) | 62.88% |
-| `UC-015` | UI Workflow: Dashboard | `src` | `Frontend Component `dashboard.astro`` | End User (Browser) | 56.31% |
-| `UC-016` | UI Workflow: Designers | `src` | `Frontend Component `designers.astro`` | End User (Browser) | 62.23% |
-| `UC-017` | UI Workflow: Edit | `src` | `Frontend Component `edit.astro`` | End User (Browser) | 59.78% |
-| `UC-018` | UI Workflow: Destinations | `src` | `Frontend Component `destinations.astro`` | End User (Browser) | 65.21% |
-| `UC-019` | UI Workflow: Force Password Reset | `src` | `Frontend Component `force-password-reset.astro`` | End User (Browser) | 56.33% |
-| `UC-020` | UI Workflow: Login | `src` | `Frontend Component `login.astro`` | End User (Browser) | 56.16% |
-| `UC-021` | UI Workflow: Reviews | `src` | `Frontend Component `reviews.astro`` | End User (Browser) | 68.19% |
-| `UC-022` | UI Workflow: Setup 2fa | `src` | `Frontend Component `setup-2fa.astro`` | End User (Browser) | 55.29% |
-| `UC-023` | UI Workflow: Edit | `src` | `Frontend Component `edit.astro`` | End User (Browser) | 63.27% |
-| `UC-024` | UI Workflow: Strangers Camp Leads | `src` | `Frontend Component `strangers-camp-leads.astro`` | End User (Browser) | 64.86% |
-| `UC-025` | UI Workflow: Strangers Camp | `src` | `Frontend Component `strangers-camp.astro`` | End User (Browser) | 67.57% |
-| `UC-026` | UI Workflow: Themes | `src` | `Frontend Component `themes.astro`` | End User (Browser) | 64.3% |
-| `UC-027` | UI Workflow: Edit | `src` | `Frontend Component `edit.astro`` | End User (Browser) | 63.51% |
-| `UC-028` | UI Workflow: Tours | `src` | `Frontend Component `tours.astro`` | End User (Browser) | 65.35% |
-| `UC-029` | UI Workflow: Users | `src` | `Frontend Component `users.astro`` | End User (Browser) | 62.35% |
-| `UC-030` | UI Workflow: Verify 2fa | `src` | `Frontend Component `verify-2fa.astro`` | End User (Browser) | 57.82% |
-| `UC-031` | Get / List Admin Content | `src` | `GET /api/admin/content` | External Client / System Caller | 96.27% |
-| `UC-032` | Create / Submit Admin Content | `src` | `POST /api/admin/content` | External Client / System Caller | 96.27% |
-| `UC-033` | Get / List Admin Currencies | `src` | `GET /api/admin/currencies/index` | External Client / System Caller | 96.2% |
-| `UC-034` | Create / Submit Admin Currencies | `src` | `POST /api/admin/currencies/index` | External Client / System Caller | 96.2% |
-| `UC-035` | Update Admin Currencies | `src` | `PUT /api/admin/currencies/index` | External Client / System Caller | 96.2% |
-| `UC-036` | Delete Admin Currencies | `src` | `DELETE /api/admin/currencies/index` | External Client / System Caller | 96.2% |
-| `UC-037` | Get / List Admin Designers | `src` | `GET /api/admin/designers` | External Client / System Caller | 96.43% |
-| `UC-038` | Create / Submit Admin Designers | `src` | `POST /api/admin/designers` | External Client / System Caller | 96.43% |
-| `UC-039` | Update Admin Designers | `src` | `PUT /api/admin/designers` | External Client / System Caller | 96.43% |
-| `UC-040` | Delete Admin Designers | `src` | `DELETE /api/admin/designers` | External Client / System Caller | 96.43% |
-| `UC-041` | Get / List Admin Destinations | `src` | `GET /api/admin/destinations` | External Client / System Caller | 96.95% |
-| `UC-042` | Create / Submit Admin Destinations | `src` | `POST /api/admin/destinations` | External Client / System Caller | 96.95% |
-| `UC-043` | Update Admin Destinations | `src` | `PUT /api/admin/destinations` | External Client / System Caller | 96.95% |
-| `UC-044` | Delete Admin Destinations | `src` | `DELETE /api/admin/destinations` | External Client / System Caller | 96.95% |
-| `UC-045` | Modify Admin Destinations | `src` | `PATCH /api/admin/destinations` | External Client / System Caller | 96.95% |
-| `UC-046` | Get / List Admin Export | `src` | `GET /api/admin/export` | External Client / System Caller | 76.88% |
-| `UC-047` | Create / Submit Admin Retention | `src` | `POST /api/admin/retention` | External Client / System Caller | 93.4% |
-| `UC-048` | Get / List Admin Reviews | `src` | `GET /api/admin/reviews` | External Client / System Caller | 97.13% |
-| `UC-049` | Create / Submit Admin Reviews | `src` | `POST /api/admin/reviews` | External Client / System Caller | 97.13% |
-| `UC-050` | Update Admin Reviews | `src` | `PUT /api/admin/reviews` | External Client / System Caller | 97.13% |
-| `UC-051` | Delete Admin Reviews | `src` | `DELETE /api/admin/reviews` | External Client / System Caller | 97.13% |
-| `UC-052` | Get / List Admin Setup 2fa | `src` | `GET /api/admin/setup-2fa` | External Client / System Caller | 97.52% |
-| `UC-053` | Create / Submit Admin Setup 2fa | `src` | `POST /api/admin/setup-2fa` | External Client / System Caller | 97.52% |
-| `UC-054` | Get / List Admin Strangers Camp | `src` | `GET /api/admin/strangers-camp/index` | External Client / System Caller | 96.06% |
-| `UC-055` | Create / Submit Admin Strangers Camp | `src` | `POST /api/admin/strangers-camp/index` | External Client / System Caller | 96.06% |
-| `UC-056` | Update Admin Strangers Camp | `src` | `PUT /api/admin/strangers-camp/index` | External Client / System Caller | 96.06% |
-| `UC-057` | Delete Admin Strangers Camp | `src` | `DELETE /api/admin/strangers-camp/index` | External Client / System Caller | 96.06% |
-| `UC-058` | Modify Admin Strangers Camp | `src` | `PATCH /api/admin/strangers-camp/index` | External Client / System Caller | 96.06% |
-| `UC-059` | Create / Submit Admin Strangers Camp Update Status | `src` | `POST /api/admin/strangers-camp/update-status` | External Client / System Caller | 94.44% |
-| `UC-060` | Get / List Admin Themes | `src` | `GET /api/admin/themes` | External Client / System Caller | 95.17% |
-| `UC-061` | Create / Submit Admin Themes | `src` | `POST /api/admin/themes` | External Client / System Caller | 95.17% |
-| `UC-062` | Update Admin Themes | `src` | `PUT /api/admin/themes` | External Client / System Caller | 95.17% |
-| `UC-063` | Delete Admin Themes | `src` | `DELETE /api/admin/themes` | External Client / System Caller | 95.17% |
-| `UC-064` | Get / List Admin Tours | `src` | `GET /api/admin/tours` | External Client / System Caller | 97.08% |
-| `UC-065` | Create / Submit Admin Tours | `src` | `POST /api/admin/tours` | External Client / System Caller | 97.08% |
-| `UC-066` | Update Admin Tours | `src` | `PUT /api/admin/tours` | External Client / System Caller | 97.08% |
-| `UC-067` | Delete Admin Tours | `src` | `DELETE /api/admin/tours` | External Client / System Caller | 97.08% |
-| `UC-068` | Modify Admin Tours | `src` | `PATCH /api/admin/tours` | External Client / System Caller | 97.08% |
-| `UC-069` | Create / Submit Admin Update Status | `src` | `POST /api/admin/update-status` | External Client / System Caller | 97.1% |
-| `UC-070` | Create / Submit Admin Upload | `src` | `POST /api/admin/upload` | External Client / System Caller | 96.04% |
-| `UC-071` | Update Admin Users By Id | `src` | `PUT /api/admin/users/[id]` | External Client / System Caller | 98.63% |
-| `UC-072` | Delete Admin Users By Id | `src` | `DELETE /api/admin/users/[id]` | External Client / System Caller | 98.63% |
-| `UC-073` | Modify Admin Users By Id | `src` | `PATCH /api/admin/users/[id]` | External Client / System Caller | 98.63% |
-| `UC-074` | Get / List Admin Users | `src` | `GET /api/admin/users/index` | External Client / System Caller | 97.77% |
-| `UC-075` | Create / Submit Admin Users | `src` | `POST /api/admin/users/index` | External Client / System Caller | 97.77% |
-| `UC-076` | Create / Submit Admin Users Reset Password | `src` | `POST /api/admin/users/reset-password` | External Client / System Caller | 96.66% |
-| `UC-077` | Create / Submit Auth Change Password | `src` | `POST /api/auth/change-password` | External Client / System Caller | 98.34% |
-| `UC-078` | Create / Submit Auth Login | `src` | `POST /api/auth/login` | External Client / System Caller | 98.59% |
-| `UC-079` | Create / Submit Auth Verify Totp | `src` | `POST /api/auth/verify-totp` | External Client / System Caller | 97.97% |
-| `UC-080` | Create / Submit Strangers Camp Inquire | `src` | `POST /api/strangers-camp/inquire` | External Client / System Caller | 96.56% |
-| `UC-081` | Create / Submit Submit Form | `src` | `POST /api/submit-form` | External Client / System Caller | 98.38% |
-| `UC-082` | UI Workflow: Contact | `src` | `Frontend Component `contact.astro`` | End User (Browser) | 50.36% |
-| `UC-083` | UI Workflow: [slug] | `src` | `Frontend Component `[slug].astro`` | End User (Browser) | 51.5% |
-| `UC-084` | UI Workflow: Health | `src` | `Frontend Component `health.ts`` | End User (Browser) | 92.65% |
-| `UC-085` | UI Workflow: [...path] | `src` | `Frontend Component `[...path].ts`` | End User (Browser) | 83.34% |
-| `UC-086` | UI Workflow: Index | `src` | `Frontend Component `index.astro`` | End User (Browser) | 61.02% |
-| `UC-087` | UI Workflow: Privacy Policy | `src` | `Frontend Component `privacy-policy.astro`` | End User (Browser) | 59.55% |
-| `UC-088` | UI Workflow: Responsible Travel | `src` | `Frontend Component `responsible-travel.astro`` | End User (Browser) | 53.3% |
-| `UC-089` | UI Workflow: [slug] | `src` | `Frontend Component `[slug].astro`` | End User (Browser) | 55.42% |
-| `UC-090` | UI Workflow: Index | `src` | `Frontend Component `index.astro`` | End User (Browser) | 58.23% |
-| `UC-091` | UI Workflow: [slug] | `src` | `Frontend Component `[slug].astro`` | End User (Browser) | 53.77% |
-| `UC-092` | UI Workflow: Index | `src` | `Frontend Component `index.astro`` | End User (Browser) | 71.51% |
-| `UC-093` | Container Runtime: Root | `root` | `Docker ENTRYPOINT/CMD `["/sbin/tini", "--"]`` | Container Orchestrator / Runtime | 100.0% |
+| `UC-001` | UI Workflow: Destination Card | `src` | `Frontend Component `DestinationCard.astro`` | End User (Browser) | 94.16% |
+| `UC-002` | UI Workflow: Destination Grid | `src` | `Frontend Component `DestinationGrid.astro`` | End User (Browser) | 95.58% |
+| `UC-003` | UI Workflow: Header | `src` | `Frontend Component `Header.astro`` | End User (Browser) | 93.72% |
+| `UC-004` | UI Workflow: Journey Wizard | `src` | `Frontend Component `JourneyWizard.astro`` | End User (Browser) | 95.2% |
+| `UC-005` | UI Workflow: Reviews Section | `src` | `Frontend Component `ReviewsSection.astro`` | End User (Browser) | 90.19% |
+| `UC-006` | UI Workflow: Themed Tours Section | `src` | `Frontend Component `ThemedToursSection.astro`` | End User (Browser) | 86.8% |
+| `UC-007` | UI Workflow: Travel Advisor Section | `src` | `Frontend Component `TravelAdvisorSection.astro`` | End User (Browser) | 92.39% |
+| `UC-008` | UI Workflow: Trust Grid | `src` | `Frontend Component `TrustGrid.astro`` | End User (Browser) | 89.28% |
+| `UC-009` | UI Workflow: Tours | `src` | `Frontend Component `tours.ts`` | End User (Browser) | 52.12% |
+| `UC-010` | UI Workflow: Admin Layout | `src` | `Frontend Component `AdminLayout.astro`` | End User (Browser) | 96.03% |
+| `UC-011` | UI Workflow: Middleware | `src` | `Frontend Component `middleware.ts`` | End User (Browser) | 100.0% |
+| `UC-012` | UI Workflow: About Us | `src` | `Frontend Component `about-us.astro`` | End User (Browser) | 92.42% |
+| `UC-013` | UI Workflow: Content | `src` | `Frontend Component `content.astro`` | End User (Browser) | 82.81% |
+| `UC-014` | UI Workflow: Currencies | `src` | `Frontend Component `currencies.astro`` | End User (Browser) | 94.95% |
+| `UC-015` | UI Workflow: Dashboard | `src` | `Frontend Component `dashboard.astro`` | End User (Browser) | 90.91% |
+| `UC-016` | UI Workflow: Designers | `src` | `Frontend Component `designers.astro`` | End User (Browser) | 93.17% |
+| `UC-017` | UI Workflow: Edit | `src` | `Frontend Component `edit.astro`` | End User (Browser) | 90.52% |
+| `UC-018` | UI Workflow: Destinations | `src` | `Frontend Component `destinations.astro`` | End User (Browser) | 96.37% |
+| `UC-019` | UI Workflow: Force Password Reset | `src` | `Frontend Component `force-password-reset.astro`` | End User (Browser) | 91.94% |
+| `UC-020` | UI Workflow: Login | `src` | `Frontend Component `login.astro`` | End User (Browser) | 91.95% |
+| `UC-021` | UI Workflow: Reviews | `src` | `Frontend Component `reviews.astro`` | End User (Browser) | 95.87% |
+| `UC-022` | UI Workflow: Setup 2fa | `src` | `Frontend Component `setup-2fa.astro`` | End User (Browser) | 88.56% |
+| `UC-023` | UI Workflow: Edit | `src` | `Frontend Component `edit.astro`` | End User (Browser) | 91.27% |
+| `UC-024` | UI Workflow: Strangers Camp Leads | `src` | `Frontend Component `strangers-camp-leads.astro`` | End User (Browser) | 88.92% |
+| `UC-025` | UI Workflow: Strangers Camp | `src` | `Frontend Component `strangers-camp.astro`` | End User (Browser) | 89.78% |
+| `UC-026` | UI Workflow: Themes | `src` | `Frontend Component `themes.astro`` | End User (Browser) | 96.72% |
+| `UC-027` | UI Workflow: Edit | `src` | `Frontend Component `edit.astro`` | End User (Browser) | 92.12% |
+| `UC-028` | UI Workflow: Tours | `src` | `Frontend Component `tours.astro`` | End User (Browser) | 96.64% |
+| `UC-029` | UI Workflow: Users | `src` | `Frontend Component `users.astro`` | End User (Browser) | 94.75% |
+| `UC-030` | UI Workflow: Verify 2fa | `src` | `Frontend Component `verify-2fa.astro`` | End User (Browser) | 94.18% |
+| `UC-031` | Get / List Admin Content | `src` | `GET /api/admin/content` | External Client / System Caller | 100.0% |
+| `UC-032` | Create / Submit Admin Content | `src` | `POST /api/admin/content` | External Client / System Caller | 100.0% |
+| `UC-033` | Get / List Admin Currencies | `src` | `GET /api/admin/currencies/index` | External Client / System Caller | 98.44% |
+| `UC-034` | Create / Submit Admin Currencies | `src` | `POST /api/admin/currencies/index` | External Client / System Caller | 98.44% |
+| `UC-035` | Update Admin Currencies | `src` | `PUT /api/admin/currencies/index` | External Client / System Caller | 98.44% |
+| `UC-036` | Delete Admin Currencies | `src` | `DELETE /api/admin/currencies/index` | External Client / System Caller | 98.44% |
+| `UC-037` | Get / List Admin Designers | `src` | `GET /api/admin/designers` | External Client / System Caller | 98.22% |
+| `UC-038` | Create / Submit Admin Designers | `src` | `POST /api/admin/designers` | External Client / System Caller | 98.22% |
+| `UC-039` | Update Admin Designers | `src` | `PUT /api/admin/designers` | External Client / System Caller | 98.22% |
+| `UC-040` | Delete Admin Designers | `src` | `DELETE /api/admin/designers` | External Client / System Caller | 98.22% |
+| `UC-041` | Get / List Admin Destinations | `src` | `GET /api/admin/destinations` | External Client / System Caller | 98.47% |
+| `UC-042` | Create / Submit Admin Destinations | `src` | `POST /api/admin/destinations` | External Client / System Caller | 98.47% |
+| `UC-043` | Update Admin Destinations | `src` | `PUT /api/admin/destinations` | External Client / System Caller | 98.47% |
+| `UC-044` | Delete Admin Destinations | `src` | `DELETE /api/admin/destinations` | External Client / System Caller | 98.47% |
+| `UC-045` | Modify Admin Destinations | `src` | `PATCH /api/admin/destinations` | External Client / System Caller | 98.47% |
+| `UC-046` | Get / List Admin Export | `src` | `GET /api/admin/export` | External Client / System Caller | 79.57% |
+| `UC-047` | Create / Submit Admin Retention | `src` | `POST /api/admin/retention` | External Client / System Caller | 100.0% |
+| `UC-048` | Get / List Admin Reviews | `src` | `GET /api/admin/reviews` | External Client / System Caller | 98.65% |
+| `UC-049` | Create / Submit Admin Reviews | `src` | `POST /api/admin/reviews` | External Client / System Caller | 98.65% |
+| `UC-050` | Update Admin Reviews | `src` | `PUT /api/admin/reviews` | External Client / System Caller | 98.65% |
+| `UC-051` | Delete Admin Reviews | `src` | `DELETE /api/admin/reviews` | External Client / System Caller | 98.65% |
+| `UC-052` | Get / List Admin Setup 2fa | `src` | `GET /api/admin/setup-2fa` | External Client / System Caller | 100.0% |
+| `UC-053` | Create / Submit Admin Setup 2fa | `src` | `POST /api/admin/setup-2fa` | External Client / System Caller | 100.0% |
+| `UC-054` | Get / List Admin Strangers Camp | `src` | `GET /api/admin/strangers-camp/index` | External Client / System Caller | 98.34% |
+| `UC-055` | Create / Submit Admin Strangers Camp | `src` | `POST /api/admin/strangers-camp/index` | External Client / System Caller | 98.34% |
+| `UC-056` | Update Admin Strangers Camp | `src` | `PUT /api/admin/strangers-camp/index` | External Client / System Caller | 98.34% |
+| `UC-057` | Delete Admin Strangers Camp | `src` | `DELETE /api/admin/strangers-camp/index` | External Client / System Caller | 98.34% |
+| `UC-058` | Modify Admin Strangers Camp | `src` | `PATCH /api/admin/strangers-camp/index` | External Client / System Caller | 98.34% |
+| `UC-059` | Create / Submit Admin Strangers Camp Update Status | `src` | `POST /api/admin/strangers-camp/update-status` | External Client / System Caller | 100.0% |
+| `UC-060` | Get / List Admin Themes | `src` | `GET /api/admin/themes` | External Client / System Caller | 97.72% |
+| `UC-061` | Create / Submit Admin Themes | `src` | `POST /api/admin/themes` | External Client / System Caller | 97.72% |
+| `UC-062` | Update Admin Themes | `src` | `PUT /api/admin/themes` | External Client / System Caller | 97.72% |
+| `UC-063` | Delete Admin Themes | `src` | `DELETE /api/admin/themes` | External Client / System Caller | 97.72% |
+| `UC-064` | Get / List Admin Tours | `src` | `GET /api/admin/tours` | External Client / System Caller | 98.54% |
+| `UC-065` | Create / Submit Admin Tours | `src` | `POST /api/admin/tours` | External Client / System Caller | 98.54% |
+| `UC-066` | Update Admin Tours | `src` | `PUT /api/admin/tours` | External Client / System Caller | 98.54% |
+| `UC-067` | Delete Admin Tours | `src` | `DELETE /api/admin/tours` | External Client / System Caller | 98.54% |
+| `UC-068` | Modify Admin Tours | `src` | `PATCH /api/admin/tours` | External Client / System Caller | 98.54% |
+| `UC-069` | Create / Submit Admin Update Status | `src` | `POST /api/admin/update-status` | External Client / System Caller | 100.0% |
+| `UC-070` | Create / Submit Admin Upload | `src` | `POST /api/admin/upload` | External Client / System Caller | 97.77% |
+| `UC-071` | Update Admin Users By Id | `src` | `PUT /api/admin/users/[id]` | External Client / System Caller | 100.0% |
+| `UC-072` | Delete Admin Users By Id | `src` | `DELETE /api/admin/users/[id]` | External Client / System Caller | 100.0% |
+| `UC-073` | Modify Admin Users By Id | `src` | `PATCH /api/admin/users/[id]` | External Client / System Caller | 100.0% |
+| `UC-074` | Get / List Admin Users | `src` | `GET /api/admin/users/index` | External Client / System Caller | 100.0% |
+| `UC-075` | Create / Submit Admin Users | `src` | `POST /api/admin/users/index` | External Client / System Caller | 100.0% |
+| `UC-076` | Create / Submit Admin Users Reset Password | `src` | `POST /api/admin/users/reset-password` | External Client / System Caller | 100.0% |
+| `UC-077` | Create / Submit Auth Change Password | `src` | `POST /api/auth/change-password` | External Client / System Caller | 100.0% |
+| `UC-078` | Create / Submit Auth Login | `src` | `POST /api/auth/login` | External Client / System Caller | 100.0% |
+| `UC-079` | Create / Submit Strangers Camp Inquire | `src` | `POST /api/strangers-camp/inquire` | External Client / System Caller | 100.0% |
+| `UC-080` | Create / Submit Submit Form | `src` | `POST /api/submit-form` | External Client / System Caller | 100.0% |
+| `UC-081` | UI Workflow: Contact | `src` | `Frontend Component `contact.astro`` | End User (Browser) | 91.58% |
+| `UC-082` | UI Workflow: [slug] | `src` | `Frontend Component `[slug].astro`` | End User (Browser) | 86.75% |
+| `UC-083` | UI Workflow: Health | `src` | `Frontend Component `health.ts`` | End User (Browser) | 100.0% |
+| `UC-084` | UI Workflow: [...path] | `src` | `Frontend Component `[...path].ts`` | End User (Browser) | 90.74% |
+| `UC-085` | UI Workflow: Index | `src` | `Frontend Component `index.astro`` | End User (Browser) | 95.28% |
+| `UC-086` | UI Workflow: Privacy Policy | `src` | `Frontend Component `privacy-policy.astro`` | End User (Browser) | 96.3% |
+| `UC-087` | UI Workflow: Responsible Travel | `src` | `Frontend Component `responsible-travel.astro`` | End User (Browser) | 89.21% |
+| `UC-088` | UI Workflow: [slug] | `src` | `Frontend Component `[slug].astro`` | End User (Browser) | 94.4% |
+| `UC-089` | UI Workflow: Index | `src` | `Frontend Component `index.astro`` | End User (Browser) | 93.22% |
+| `UC-090` | UI Workflow: [slug] | `src` | `Frontend Component `[slug].astro`` | End User (Browser) | 90.13% |
+| `UC-091` | UI Workflow: Index | `src` | `Frontend Component `index.astro`` | End User (Browser) | 96.32% |
+| `UC-092` | Container Runtime: Root | `root` | `Docker ENTRYPOINT/CMD `["/sbin/tini", "--"]`` | Container Orchestrator / Runtime | 100.0% |
 
 ---
 
@@ -850,26 +836,26 @@ flowchart TD
 ### Top PageRank Centrality Nodes
 | Node ID | PageRank Score |
 | :--- | :---: |
-| `hierarchy:Data` | 0.00364 |
-| `layer:Data_Persistence` | 0.00364 |
-| `fn:ref:setTimeout` | 0.00234 |
-| `hierarchy:Business` | 0.0023 |
-| `db:users` | 0.00165 |
-| `db:destinations` | 0.00154 |
-| `db:tours` | 0.00111 |
-| `db:advisors` | 0.001 |
-| `layer:Business_Service` | 0.00095 |
-| `hierarchy:Configuration` | 0.00082 |
-| `fn:ref:String` | 0.00078 |
-| `fn:src/lib/sanitize.ts:sanitizeString:6` | 0.00075 |
-| `db:curated` | 0.00073 |
-| `db:currency_rates` | 0.00071 |
-| `fn:ref:window.location.reload` | 0.00066 |
+| `hierarchy:Data` | 0.00387 |
+| `layer:Data_Persistence` | 0.00387 |
+| `hierarchy:Business` | 0.00242 |
+| `db:users` | 0.00168 |
+| `db:destinations` | 0.00166 |
+| `db:tours` | 0.0012 |
+| `layer:Business_Service` | 0.00113 |
+| `db:advisors` | 0.00108 |
+| `fn:ref:String` | 0.00084 |
+| `hierarchy:Configuration` | 0.00084 |
+| `fn:src/lib/sanitize.ts:sanitizeString:6` | 0.00081 |
+| `db:curated` | 0.00079 |
+| `db:currency_rates` | 0.00077 |
+| `fn:ref:window.location.reload` | 0.00072 |
+| `fn:ref:btn.addEventListener` | 0.00068 |
 
 ### Module Blast Radius & Average Complexity
 | Module | Blast Radius (Nodes) | Avg Max Cyclomatic Complexity |
 | :--- | :---: | :---: |
-| `root` | 229 | 2.38 |
+| `root` | 152 | 2.38 |
 | `schema` | 53 | 1.0 |
-| `scripts` | 1252 | 4.86 |
-| `src` | 8593 | 11.8 |
+| `scripts` | 538 | 3.83 |
+| `src` | 8474 | 11.7 |

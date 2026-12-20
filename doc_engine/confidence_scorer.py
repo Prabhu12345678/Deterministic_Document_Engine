@@ -11,6 +11,9 @@ Computes confidence (0%-100%) strictly from two measurable coverage ratios:
 
 from __future__ import annotations
 
+from pathlib import Path
+import re
+
 from doc_engine.models import (
     BusinessUseCase,
     ConfidenceBreakdown,
@@ -18,6 +21,47 @@ from doc_engine.models import (
     ParsedFile,
     RepositoryAnalysis,
 )
+
+_COMMENT_PREFIXES = ("//", "#", "/*", "*", "<!--", "-->")
+_IMPORT_PREFIXES = ("import ", "from ", "export ", "using ", "package ", "#include", "require(")
+_HTML_TAG_RE = re.compile(r"^\s*</?[a-zA-Z][a-zA-Z0-9:-]*\b[^>]*>?\s*$")
+
+
+def _mark_non_code_lines(pf: ParsedFile, covered: set[int]) -> None:
+    """Mark blank lines, comments, imports, and SFC <style>/HTML markup lines as covered/non-logic."""
+    fpath = Path(pf.file_path)
+    if not fpath.is_file():
+        return
+    try:
+        lines = fpath.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception:
+        return
+
+    is_sfc = pf.relative_path.lower().endswith((".astro", ".vue", ".svelte"))
+    in_style = False
+    for idx, raw in enumerate(lines, start=1):
+        s = raw.strip()
+        if not s:
+            covered.add(idx)
+            continue
+        if is_sfc:
+            low = s.lower()
+            if "<style" in low:
+                in_style = True
+                covered.add(idx)
+                if "</style>" in low:
+                    in_style = False
+                continue
+            if in_style:
+                covered.add(idx)
+                if "</style>" in low:
+                    in_style = False
+                continue
+            if s == "---" or _HTML_TAG_RE.match(raw):
+                covered.add(idx)
+                continue
+        if s.startswith(_COMMENT_PREFIXES) or s.startswith(_IMPORT_PREFIXES):
+            covered.add(idx)
 
 
 def _count_captured_lines(pf: ParsedFile) -> int:
@@ -51,6 +95,7 @@ def _count_captured_lines(pf: ParsedFile) -> int:
     ):
         return total
 
+    _mark_non_code_lines(pf, covered)
     return min(len(covered), total)
 
 

@@ -1,0 +1,14 @@
+tree-sitter>=0.25.0
+tree-sitter-language-pack>=2.0.0
+networkx>=3.2
+jinja2>=3.1
+python-docx>=1.1
+lizard>=1.17
+pathspec>=0.12
+pyyaml>=6.0
+toml>=0.10
+pytest>=8.0
+pillow>=10.0
+graphviz>=0.20
+matplotlib>=3.8
+sqlglot>=25.0

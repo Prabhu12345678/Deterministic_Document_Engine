@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Documentation Portal: ThailandHolidays_Codex</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 36px 44px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 28px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; background: #f8fafc; text-decoration: none; color: #0f172a; display: block; }
+.card:hover { border-color: #2563eb; background: #eff6ff; }
+.card h3 { margin: 0 0 6px 0; color: #1d4ed8; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 9px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+details { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; color: #1e293b; }
+.badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Documentation Portal: ThailandHolidays_Codex</h1>
+  <p>
+    Generated deterministically from pure source code.
+    <span class="badge">4 Modules</span>
+    <span class="badge">138 Files</span>
+    <span class="badge">Coverage Confidence: 65.98%</span>
+  </p>
+
+  <div class="cards">
+    <a class="card" href="HLD.html"><h3>High-Level Design (HLD)</h3><p>Executive overview, architecture, UML Use Case, ER/Table, State &amp; Deployment diagrams.</p></a>
+    <a class="card" href="LLD.html"><h3>Low-Level Design (LLD)</h3><p>Consolidated module deep dives, call traces to leaf statements, Class &amp; Sequence diagrams.</p></a>
+    <a class="card" href="USER_MANUAL.html"><h3>End-User Manual</h3><p>Roles, permissions, step-by-step workflows, validation messages, and troubleshooting FAQ.</p></a>
+    <a class="card" href="TRAINING_GUIDE.html"><h3>Training &amp; Onboarding Guide</h3><p>Role-based tracks, guided call-trace labs, business rules, hotspots, and self-check quiz.</p></a>
+    <a class="card" href="traceability.html"><h3>Traceability Explorer</h3><p>Searchable Use Case &rarr; Endpoint &rarr; Call Depth &rarr; Table &rarr; Rule &rarr; Leaf Outcome matrix.</p></a>
+  </div>
+
+  <h2>Per-Module Low-Level Designs</h2>
+  <input id="modSearch" type="text" placeholder="Search modules, languages, or frameworks..." oninput="filterMods()" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; margin:8px 0 12px 0; box-sizing:border-box;" />
+  <table id="modTable">
+    <tr><th>Module</th><th>Languages</th><th>Frameworks</th><th>Files</th><th>Links</th></tr>
+    
+    <tr>
+      <td><code>root</code></td>
+      <td>docker_compose, dockerfile, env, javascript, json, python</td>
+      <td>Astro, Config (ENV), Config (JSON), Docker, Docker Compose</td>
+      <td>8</td>
+      <td><a href="modules/LLD_root.html">HTML</a> | <a href="modules/LLD_root.md">Markdown</a></td>
+    </tr>
+    
+    <tr>
+      <td><code>schema</code></td>
+      <td>sql</td>
+      <td>Standard</td>
+      <td>1</td>
+      <td><a href="modules/LLD_schema.html">HTML</a> | <a href="modules/LLD_schema.md">Markdown</a></td>
+    </tr>
+    
+    <tr>
+      <td><code>scripts</code></td>
+      <td>bash, javascript</td>
+      <td>Astro, Auth/Security (JWT/OTP/SMTP), React/Next.js, SQLite (better-sqlite3)</td>
+      <td>35</td>
+      <td><a href="modules/LLD_scripts.html">HTML</a> | <a href="modules/LLD_scripts.md">Markdown</a></td>
+    </tr>
+    
+    <tr>
+      <td><code>src</code></td>
+      <td>json, tsx, typescript</td>
+      <td>Astro, Auth/Security (JWT/OTP/SMTP), Config (JSON), SQLite (better-sqlite3), Zod Validation</td>
+      <td>94</td>
+      <td><a href="modules/LLD_src.html">HTML</a> | <a href="modules/LLD_src.md">Markdown</a></td>
+    </tr>
+    
+  </table>
+</div>
+<script>
+function filterMods() {
+  var q = document.getElementById('modSearch').value.toLowerCase();
+  var rows = document.querySelectorAll('#modTable tr');
+  for (var i = 1; i < rows.length; i++) {
+    rows[i].style.display = rows[i].innerText.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+  }
+}
+</script>
+</body>
+</html>

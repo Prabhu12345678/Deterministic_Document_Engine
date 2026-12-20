@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Training Guide: Route26</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 36px 44px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 28px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; background: #f8fafc; text-decoration: none; color: #0f172a; display: block; }
+.card:hover { border-color: #2563eb; background: #eff6ff; }
+.card h3 { margin: 0 0 6px 0; color: #1d4ed8; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 9px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+details { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; color: #1e293b; }
+.badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Developer Training &amp; Onboarding Guide: Route26</h1>
+  <p>
+    <span class="badge">5 Modules</span>
+    <span class="badge">60 Source Files</span>
+    <span class="badge">24 Use Cases</span>
+    <span class="badge">Confidence: 72.84%</span>
+  </p>
+
+  <h2>1. Recommended Day-1 Reading Order</h2>
+  <ol>
+    <li><strong>Architecture Big Picture:</strong> Start with <a href="HLD.html">HLD.html</a> for the business overview, UML Use Case, ER/Table, and Component diagrams.</li>
+    <li><strong>Core Services &amp; Entry Points (by Blast Radius):</strong>
+      <ul>
+        
+        <li><strong><code>src</code></strong> &mdash; json, tsx, typescript (Astro, Config (JSON), React/Next.js, 39 files, Blast Radius: 638)</li>
+        
+        <li><strong><code>workers</code></strong> &mdash; env, json, toml, typescript (Astro, Auth/Security (JWT/OTP/SMTP), Config (ENV), Config (JSON), Config (TOML), Zod Validation, 11 files, Blast Radius: 484)</li>
+        
+        <li><strong><code>root</code></strong> &mdash; env, javascript, json, toml (Astro, Config (ENV), Config (JSON), Config (TOML), 7 files, Blast Radius: 17)</li>
+        
+        <li><strong><code>public</code></strong> &mdash; yaml (Standard, 2 files, Blast Radius: 4)</li>
+        
+        <li><strong><code>.claude</code></strong> &mdash; json (Config (JSON), 1 files, Blast Radius: 3)</li>
+        
+      </ul>
+    </li>
+    <li><strong>Data Model:</strong> admin_users, form_configs, form_submissions, rate_limits.</li>
+    <li><strong>Module Deep Dives:</strong> Use the <a href="index.html">Documentation Portal</a> to jump into each module LLD.</li>
+  </ol>
+
+  <h2>2. Core Business Rules Every Engineer Must Know</h2>
+  
+  <p>No explicit guard/threshold rules were extracted from this snapshot.</p>
+  
+
+  <h2>3. Complexity &amp; Risk Hotspots</h2>
+  
+  <ul><li>High complexity in `src.submitForm` (`src/lib/form-providers.ts:257`, CC=20).</li><li>High complexity in `workers.post_api_forms_formType` (`workers/form-handler/src/index.ts:105`, CC=24).</li></ul>
+  
+
+  <h2>4. Role-Based Onboarding Tracks</h2>
+  
+  <h3>Backend / API Engineer</h3>
+  <ul><li>Start with API module(s): workers.</li><li>Review 0 lifted business rule(s) and data entities: admin_users, form_configs, form_submissions, rate_limits.</li><li>Walk the Guided Call-Trace Labs below from HTTP trigger to leaf DB/return statements.</li></ul>
+  
+  <h3>Frontend / UI Engineer</h3>
+  <ul><li>Inspect UI module(s): src.</li><li>Review USER_MANUAL.html for user-facing workflows, form rules, and validation messages.</li></ul>
+  
+  <h3>DevOps / SRE</h3>
+  <ul><li>Review 0 Dockerfile(s) and 0 Compose file(s) in HLD.html.</li><li>Verify required environment variables: ADMIN_API_KEY, ALLOWED_ORIGINS, CUSTOM_FORM_API_KEY, CUSTOM_FORM_ENDPOINT, DATABASE_URL, DEV, FORMSPREE_ID_1, FORMSPREE_ID_2.</li><li>Address 0 container/supply-chain finding(s) listed in Hotspots.</li></ul>
+  
+  <h3>QA &amp; Support</h3>
+  <ul><li>Use USER_MANUAL.html Section 6 for exact validation error messages and FAQs.</li><li>Prioritize regression tests around high-complexity functions listed in Section 3.</li></ul>
+  
+
+  
+  <h2>5. Guided Call-Trace Labs (Entry &rarr; Leaf Statement)</h2>
+  
+  <details>
+    <summary>Lab 1: UC-001: UI Workflow: Camps Section (<code>Frontend Component `CampsSection.astro`</code>)</summary>
+    <ol>
+      <li><code>src.c (UI / Presentation Layer, src/components/CampsSection.astro:34–34)</code></li>
+    </ol>
+    
+  </details>
+  
+  <details>
+    <summary>Lab 2: UC-002: UI Workflow: Step1 Destination (<code>Frontend Component `Step1Destination.astro`</code>)</summary>
+    <ol>
+      <li><code>src.dest (UI / Presentation Layer, src/components/Step1Destination.astro:38–63)</code></li>
+    </ol>
+    
+  </details>
+  
+  <details>
+    <summary>Lab 3: UC-003: UI Workflow: Step2 Dates (<code>Frontend Component `Step2Dates.astro`</code>)</summary>
+    <ol>
+      <li><code>src.option (UI / Presentation Layer, src/components/Step2Dates.astro:25–63)</code></li>
+    </ol>
+    
+  </details>
+  
+  <details>
+    <summary>Lab 4: UC-004: UI Workflow: Step3 Travelers (<code>Frontend Component `Step3Travelers.astro`</code>)</summary>
+    <ol>
+      <li><code>src.Counter (UI / Presentation Layer, src/components/Step3Travelers.astro:38–68)</code></li>
+    </ol>
+    <p><strong>Terminal outcome:</strong> `src.Counter` L39 [return]: Returns result to caller: return (</p>
+  </details>
+  
+  <details>
+    <summary>Lab 5: UC-005: UI Workflow: Step4 Accommodation (<code>Frontend Component `Step4Accommodation.astro`</code>)</summary>
+    <ol>
+      <li><code>src.acc (UI / Presentation Layer, src/components/Step4Accommodation.astro:50–100)</code></li>
+    </ol>
+    
+  </details>
+  
+  
+
+  <h2>6. Self-Check Training Quiz (Click to Reveal Answers)</h2>
+  
+  <details>
+    <summary>Q1. Which language(s) and framework(s) power module `.claude`?</summary>
+    <p><strong>Answer:</strong> Languages: json; Frameworks: Config (JSON).</p>
+  </details>
+  
+</div>
+</body>
+</html>

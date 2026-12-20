@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Low-Level Design (LLD): ThailandHolidays_Codex (root)</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1120px; margin: 0 auto; background: #ffffff; padding: 40px 48px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 32px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+h3, h4 { color: #334155; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #0f172a; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 0.85em; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 10px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.badge-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.badge-warn { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.warning-box { background: #fef2f2; border-left: 4px solid #dc2626; padding: 10px 16px; margin: 8px 0; border-radius: 4px; }
+.diagram-img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Low-Level Design (LLD): ThailandHolidays_Codex (root)</h1>
+  <p><strong>Git HEAD:</strong> <code>949cf593517648741adc150670a06f44b700d11b</code></p>
+
+  <nav style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:12px 16px; margin:16px 0; position:sticky; top:0; z-index:10;">
+    <strong>Modules:</strong>
+      <a href="#mod-root" style="margin-right:12px; color:#2563eb; text-decoration:none; font-weight:600;">root</a>
+  </nav>
+
+  <h2 id="mod-root">Module: <code>root</code></h2>
+  <p>
+    <strong>Languages:</strong> docker_compose, dockerfile, env, javascript, json, python |
+    <strong>Frameworks:</strong> Astro, Config (ENV), Config (JSON), Docker, Docker Compose |
+    <strong>Confidence Score:</strong> <strong>90.84%</strong>
+  </p>
+
+  <h3>Module Architectural Narrative &amp; Runtime</h3>
+  <p>Module `root` comprises 8 source/configuration file(s) written in docker_compose, dockerfile, env, javascript, json, python using Astro, Config (ENV), Config (JSON), Docker, Docker Compose. It implements 1 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `7c350e30310f6e0f25d3fa15078a28ca50ea1e505176d2c72ead511a715307bf`.</p>
+  <ul>
+    <li><strong>Dependencies:</strong> Declared third-party dependencies (18): `@astrojs/node`, `@types/bcrypt`, `@types/better-sqlite3`, `@types/node`, `@types/nodemailer`, `@types/qrcode`, `@vitest/coverage-v8`, `astro`, `bcrypt`, `better-sqlite3`, `jose`, `nodemailer`, `otplib`, `playwright`, `qrcode`, `typescript`, `vitest`, `zod`</li>
+    <li><strong>Container Stage:</strong> Dockerfile `Dockerfile` stage `builder` builds from `node:22-alpine` (UNPINNED (missing `@sha256:` digest — supply-chain determinism risk)), executes 10 build instruction(s), exposes port(s) `none`, defines healthcheck `none defined`, and starts via `inherited from base image`.</li>
+    <li><strong>Container Stage:</strong> Dockerfile `Dockerfile` stage `runtime` builds from `node:22-alpine` (UNPINNED (missing `@sha256:` digest — supply-chain determinism risk)), executes 17 build instruction(s), exposes port(s) `4321`, defines healthcheck `--interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD curl -f http://localhost:4321/health || exit 1`, and starts via `[&#34;/sbin/tini&#34;, &#34;--&#34;]`.</li>
+  </ul>
+
+
+  <h3>File Inventory</h3>
+  <table>
+    <tr><th>File</th><th>Language</th><th>LOC</th><th>Max CC</th></tr>
+    <tr>
+      <td><code>.env.example</code></td>
+      <td>env</td>
+      <td>33</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>Dockerfile</code></td>
+      <td>dockerfile</td>
+      <td>102</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>astro.config.mjs</code></td>
+      <td>javascript</td>
+      <td>25</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>deploy.py</code></td>
+      <td>python</td>
+      <td>333</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td><code>docker-compose.yml</code></td>
+      <td>docker_compose</td>
+      <td>100</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>ecosystem.config.cjs</code></td>
+      <td>javascript</td>
+      <td>24</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>package.json</code></td>
+      <td>json</td>
+      <td>46</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>tsconfig.json</code></td>
+      <td>json</td>
+      <td>14</td>
+      <td>1</td>
+    </tr>
+  </table>
+
+  <h3>Detailed Business Use Cases</h3>
+  <h4>UC-093: Container Runtime: Root</h4>
+  <ul>
+    <li><strong>Trigger:</strong> <code>Docker ENTRYPOINT/CMD `[&#34;/sbin/tini&#34;, &#34;--&#34;]`</code> (<code>Dockerfile</code>)</li>
+    <li><strong>Actors:</strong> Container Orchestrator / Runtime</li>
+    <li><strong>Pre-Conditions:</strong> Base image `node:22-alpine` built and healthy</li>
+    <li><strong>Main Flow:</strong>
+      <ol>
+<li>Start container `root` with `[&#34;/sbin/tini&#34;, &#34;--&#34;]`</li>      </ol>
+    </li>
+    <li><strong>Alternate / Exception Flows:</strong> Container exits non-zero and triggers orchestrator restart policy</li>
+    <li><strong>Post-Conditions:</strong> Exposes ports 4321</li>
+    <li><strong>Data Entities:</strong> None</li>
+  </ul>
+  <pre>sequenceDiagram
+    participant Actor as Container Orchestrator / Runtime
+    participant Entry as root
+    Actor-&gt;&gt;Entry: Docker ENTRYPOINT/CMD `[&#34;/sbin/tini&#34;, &#34;--&#34;]`
+    Note over Entry: Start container `root` with `[&#34;/sbin/tini&#34;, &#34;--&#34;]`
+    Entry--&gt;&gt;Actor: Response</pre>
+
+### SQL & Data Layer Table Lineage
+| Table | Operation | File | Line |
+| :--- | :--- | :--- | :---: |
+| `pathlib` | `SELECT` | `deploy.py` | 16 |
+### Configuration Inventory (Secrets Redacted)
+| File | Key | Value | Format |
+| :--- | :--- | :--- | :--- |
+| `.env.example` | `NODE_ENV` | `production` | env |
+| `.env.example` | `PORT` | `4321` | env |
+| `.env.example` | `SITE_URL` | `https://route26holidays.com` | env |
+| `.env.example` | `LOG_LEVEL` | `info` | env |
+| `.env.example` | `JWT_SECRET` | `***REDACTED***` | env |
+| `.env.example` | `JWT_EXPIRY` | `24h` | env |
+| `.env.example` | `JWT_REFRESH_EXPIRY` | `7d` | env |
+| `.env.example` | `COOKIE_SECURE` | `true` | env |
+| `.env.example` | `COOKIE_SAME_SITE` | `strict` | env |
+| `.env.example` | `DATABASE_PATH` | `/data/route26.db` | env |
+| `.env.example` | `DATABASE_WAL_MODE` | `true` | env |
+| `.env.example` | `ADMIN_EMAIL` | `admin@route26holidays.com` | env |
+| `.env.example` | `ADMIN_PASSWORD` | `***REDACTED***` | env |
+| `.env.example` | `INITIAL_SETUP` | `false` | env |
+| `.env.example` | `RATE_LIMIT_WINDOW_MS` | `900000` | env |
+| `.env.example` | `RATE_LIMIT_MAX_REQUESTS` | `100` | env |
+| `.env.example` | `SMTP_HOST` | `` | env |
+| `.env.example` | `SMTP_PORT` | `587` | env |
+| `.env.example` | `SMTP_USER` | `` | env |
+| `.env.example` | `SMTP_PASS` | `` | env |
+| `.env.example` | `SMTP_FROM` | `noreply@route26holidays.com` | env |
+| `.env.example` | `SMTP_TO` | `helloroute26@gmail.com` | env |
+| `package.json` | `name` | `route26-holidays` | json |
+| `package.json` | `version` | `1.0.0` | json |
+| `package.json` | `description` | `Route26 Holidays — Personalized Private Experiential Journeys` | json |
+| `package.json` | `type` | `module` | json |
+| `package.json` | `engines.node` | `&gt;=22.0.0` | json |
+| `package.json` | `scripts.dev` | `astro dev` | json |
+| `package.json` | `scripts.build` | `astro build` | json |
+| `package.json` | `scripts.preview` | `astro preview` | json |
+| `package.json` | `scripts.start` | `node --env-file-if-exists=.env dist/server/entry.mjs` | json |
+| `package.json` | `scripts.test` | `vitest run` | json |
+| `package.json` | `scripts.test:watch` | `vitest` | json |
+| `package.json` | `scripts.test:coverage` | `vitest run --coverage` | json |
+| `package.json` | `scripts.test:integration` | `vitest run --config vitest.integration.config.ts` | json |
+| `package.json` | `scripts.typecheck` | `astro check &amp;&amp; tsc --noEmit` | json |
+| `package.json` | `scripts.lint` | `eslint src --ext .ts,.tsx,.astro` | json |
+| `package.json` | `scripts.db:migrate` | `node --experimental-vm-modules scripts/migrate.js` | json |
+| `package.json` | `scripts.db:seed` | `node --experimental-vm-modules scripts/seed.js` | json |
+| `package.json` | `scripts.admin:reset` | `node scripts/reset-admin.js` | json |
+| `package.json` | `dependencies.@astrojs/node` | `11.1.10` | json |
+| `package.json` | `dependencies.astro` | `7.4.7` | json |
+| `package.json` | `dependencies.bcrypt` | `5.1.1` | json |
+| `package.json` | `dependencies.better-sqlite3` | `13.0.3` | json |
+| `package.json` | `dependencies.jose` | `5.9.6` | json |
+| `package.json` | `dependencies.nodemailer` | `^10.6.1` | json |
+| `package.json` | `dependencies.otplib` | `12.0.1` | json |
+| `package.json` | `dependencies.qrcode` | `1.5.4` | json |
+| `package.json` | `dependencies.zod` | `3.24.2` | json |
+| `package.json` | `devDependencies.@types/bcrypt` | `^5.0.2` | json |
+
+  <h3>End-to-End Source Code &amp; Snippet Walkthroughs</h3>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>.env.example</code> (env)</h4>
+    <p>`.env.example` is a 33-line `env` file belonging to module `root`. It uses Config (ENV) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>NODE_ENV = production
+PORT = 4321
+SITE_URL = https://route26holidays.com
+LOG_LEVEL = info
+JWT_SECRET = ***REDACTED***
+JWT_EXPIRY = 24h
+JWT_REFRESH_EXPIRY = 7d
+COOKIE_SECURE = true
+COOKIE_SAME_SITE = strict
+DATABASE_PATH = /data/route26.db
+DATABASE_WAL_MODE = true
+ADMIN_EMAIL = admin@route26holidays.com
+ADMIN_PASSWORD = ***REDACTED***
+INITIAL_SETUP = false
+RATE_LIMIT_WINDOW_MS = 900000
+RATE_LIMIT_MAX_REQUESTS = 100
+SMTP_HOST = 
+SMTP_PORT = 587
+SMTP_USER = 
+SMTP_PASS = 
+SMTP_FROM = noreply@route26holidays.com
+SMTP_TO = helloroute26@gmail.com</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>astro.config.mjs</code> (javascript)</h4>
+    <p>`astro.config.mjs` is a 25-line `javascript` file belonging to module `root`. It uses Astro and fulfills the architectural role(s) of UI_Component. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>Imports/dependencies: `import node from &#39;@astrojs/node&#39;;`, `import { defineConfig } from &#39;astro/config&#39;;`</em></p>
+
+
+    <pre>   1 | import { defineConfig } from &#39;astro/config&#39;;
+   2 | import node from &#39;@astrojs/node&#39;;
+   3 | 
+   4 | export default defineConfig({
+   5 |   output: &#39;server&#39;,
+   6 |   adapter: node({
+   7 |     mode: &#39;standalone&#39;
+   8 |   }),
+   9 |   server: {
+  10 |     port: 4321,
+  11 |     host: true
+  12 |   },
+  13 |   security: {
+  14 |     checkOrigin: process.env.NODE_ENV === &#39;production&#39;
+  15 |   },
+  16 |   vite: {
+  17 |     server: {
+  18 |       allowedHosts: [
+  19 |         &#39;.trycloudflare.com&#39;,
+  20 |         &#39;route26holidays.com&#39;,
+  21 |         &#39;www.route26holidays.com&#39;
+  22 |       ]
+  23 |     }
+  24 |   }
+  25 | });</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>deploy.py</code> (python)</h4>
+    <p>`deploy.py` is a 333-line `python` file belonging to module `root`. It uses standard language runtime and fulfills the architectural role(s) of general source module. It defines 0 class(es)/type(s), 15 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>Imports/dependencies: `from pathlib import Path`, `import argparse`, `import json`, `import os`, `import subprocess`, `import sys`, `import time`, `import urllib.error`, `import urllib.request`</em></p>
+
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.colorize</code> (Lines 44&ndash;46, CC=1)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Colorize** by orchestrating `COLORS.get`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `colorize` (lines 44–46, CC=1) taking `text: str, color: str`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `COLORS.get`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 44&ndash;46)</summary>
+      <pre>  44 | def colorize(text: str, color: str) -&gt; str:
+  45 |     &#34;&#34;&#34;Apply ANSI color to text.&#34;&#34;&#34;
+  46 |     return f&#34;{COLORS.get(color, &#39;&#39;)}{text}{COLORS[&#39;reset&#39;]}&#34;</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.print_banner</code> (Lines 49&ndash;57, CC=1)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Print Banner** by orchestrating `colorize`, `print`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `print_banner` (lines 49–57, CC=1) taking `none`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `colorize`, `print`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 49&ndash;57)</summary>
+      <pre>  49 | def print_banner():
+  50 |     &#34;&#34;&#34;Print deployment banner.&#34;&#34;&#34;
+  51 |     banner = &#34;&#34;&#34;
+  52 | ╔══════════════════════════════════════════════════════╗
+  53 | ║          Route26 Holidays Deployment Tool            ║
+  54 | ║       Where Every Mile Brings You Closer             ║
+  55 | ╚══════════════════════════════════════════════════════╝
+  56 |     &#34;&#34;&#34;
+  57 |     print(colorize(banner, &#34;cyan&#34;))</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.print_step</code> (Lines 60&ndash;62, CC=1)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Print Step** by orchestrating `colorize`, `print`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `print_step` (lines 60–62, CC=1) taking `step: str, description: str`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `colorize`, `print`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 60&ndash;62)</summary>
+      <pre>  60 | def print_step(step: str, description: str):
+  61 |     &#34;&#34;&#34;Print a deployment step.&#34;&#34;&#34;
+  62 |     print(f&#34;\n{colorize(&#39;→&#39;, &#39;blue&#39;)} {colorize(f&#39;[{step}]&#39;, &#39;bold&#39;)} {description}&#34;)</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.print_success</code> (Lines 65&ndash;67, CC=1)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Print Success** by orchestrating `colorize`, `print`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `print_success` (lines 65–67, CC=1) taking `message: str`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `colorize`, `print`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 65&ndash;67)</summary>
+      <pre>  65 | def print_success(message: str):
+  66 |     &#34;&#34;&#34;Print a success message.&#34;&#34;&#34;
+  67 |     print(f&#34;  {colorize(&#39;✓&#39;, &#39;green&#39;)} {message}&#34;)</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.print_warning</code> (Lines 70&ndash;72, CC=1)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Print Warning** by orchestrating `colorize`, `print`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `print_warning` (lines 70–72, CC=1) taking `message: str`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `colorize`, `print`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 70&ndash;72)</summary>
+      <pre>  70 | def print_warning(message: str):
+  71 |     &#34;&#34;&#34;Print a warning message.&#34;&#34;&#34;
+  72 |     print(f&#34;  {colorize(&#39;⚠&#39;, &#39;yellow&#39;)} {message}&#34;)</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.print_error</code> (Lines 75&ndash;77, CC=1)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Print Error** by orchestrating `colorize`, `print`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `print_error` (lines 75–77, CC=1) taking `message: str`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `colorize`, `print`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 75&ndash;77)</summary>
+      <pre>  75 | def print_error(message: str):
+  76 |     &#34;&#34;&#34;Print an error message.&#34;&#34;&#34;
+  77 |     print(f&#34;  {colorize(&#39;✗&#39;, &#39;red&#39;)} {message}&#34;)</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.load_env_file</code> (Lines 80&ndash;96, CC=6)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Load Env File** by orchestrating `Path`, `env_path.exists`, `key.strip`, `line.partition`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `load_env_file` (lines 80–96, CC=6) taking `env_file: str`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Branches on 2 condition(s): `if not env_path.exists():`; `if line and not line.startswith(&#39;#&#39;) and &#39;=&#39; in line:`. Invokes: `Path`, `env_path.exists`, `key.strip`, `line.partition`, `line.startswith`, `line.strip`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 80&ndash;96)</summary>
+      <pre>  80 | def load_env_file(env_file: str) -&gt; dict:
+  81 |     &#34;&#34;&#34;Load environment variables from .env file.&#34;&#34;&#34;
+  82 |     env_vars = {}
+  83 |     env_path = Path(env_file)
+  84 | 
+  85 |     if not env_path.exists():
+  86 |         print_warning(f&#34;Env file not found: {env_file}&#34;)
+  87 |         return env_vars
+  88 | 
+  89 |     with open(env_path) as f:
+  90 |         for line in f:
+  91 |             line = line.strip()
+  92 |             if line and not line.startswith(&#39;#&#39;) and &#39;=&#39; in line:
+  93 |                 key, _, value = line.partition(&#39;=&#39;)
+  94 |                 env_vars[key.strip()] = value.strip().strip(&#39;&#34;&#39;).strip(&#34;&#39;&#34;)
+  95 | 
+  96 |     return env_vars</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.validate_environment</code> (Lines 99&ndash;128, CC=10)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Validate Environment** by orchestrating `env_vars.get`, `len`, `os.environ.get`, `print_error`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `validate_environment` (lines 99–128, CC=10) taking `env_vars: dict`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Branches on 3 condition(s): `if not value:`; `if var == &#34;JWT_SECRET&#34; and len(value) &lt; 32:`; `if value:`. Invokes: `env_vars.get`, `len`, `os.environ.get`, `print_error`, `print_step`, `print_success`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 99&ndash;128)</summary>
+      <pre>  99 | def validate_environment(env_vars: dict) -&gt; bool:
+ 100 |     &#34;&#34;&#34;Validate all required environment variables are set.&#34;&#34;&#34;
+ 101 |     print_step(&#34;1&#34;, &#34;Validating environment variables&#34;)
+ 102 | 
+ 103 |     all_valid = True
+ 104 | 
+ 105 |     # Check required vars
+ 106 |     for var in REQUIRED_ENV_VARS:
+ 107 |         value = env_vars.get(var) or os.environ.get(var)
+ 108 |         if not value:
+ 109 |             print_error(f&#34;Missing required: {var}&#34;)
+ 110 |             all_valid = False
+ 111 |         else:
+ 112 |             # Validate JWT_SECRET length
+ 113 |             if var == &#34;JWT_SECRET&#34; and len(value) &lt; 32:
+ 114 |                 print_error(f&#34;{var} must be at least 32 characters (got {len(value)})&#34;)
+ 115 |                 all_valid = False
+ 116 |             else:
+ 117 |                 masked = value[:4] + &#34;****&#34; if len(value) &gt; 4 else &#34;****&#34;
+ 118 |                 print_success(f&#34;{var} = {masked}&#34;)
+ 119 | 
+ 120 |     # Check optional vars
+ 121 |     for var in OPTIONAL_ENV_VARS:
+ 122 |         value = env_vars.get(var) or os.environ.get(var)
+ 123 |         if value:
+ 124 |             print_success(f&#34;{var} = {value}&#34;)
+ 125 |         else:
+ 126 |             print_warning(f&#34;{var} not set (using default)&#34;)
+ 127 | 
+ 128 |     return all_valid</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.create_directories</code> (Lines 131&ndash;148, CC=2)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Create Directories** by orchestrating `Path`, `directory.chmod`, `directory.mkdir`, `print_step`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `create_directories` (lines 131–148, CC=2) taking `none`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `Path`, `directory.chmod`, `directory.mkdir`, `print_step`, `print_success`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 131&ndash;148)</summary>
+      <pre> 131 | def create_directories() -&gt; bool:
+ 132 |     &#34;&#34;&#34;Create necessary host directories.&#34;&#34;&#34;
+ 133 |     print_step(&#34;2&#34;, &#34;Creating host directories&#34;)
+ 134 | 
+ 135 |     directories = [
+ 136 |         Path(&#34;data&#34;),
+ 137 |         Path(&#34;logs&#34;),
+ 138 |         Path(&#34;caddy/data&#34;),
+ 139 |         Path(&#34;caddy/config&#34;),
+ 140 |     ]
+ 141 | 
+ 142 |     for directory in directories:
+ 143 |         directory.mkdir(parents=True, exist_ok=True)
+ 144 |         # Set appropriate permissions
+ 145 |         directory.chmod(0o755)
+ 146 |         print_success(f&#34;Directory ready: {directory}&#34;)
+ 147 | 
+ 148 |     return True</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.build_docker_images</code> (Lines 151&ndash;170, CC=3)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Build Docker Images** by orchestrating `cmd.append`, `print_error`, `print_step`, `print_success`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `build_docker_images` (lines 151–170, CC=3) taking `no_cache: bool = False`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Branches on 1 condition(s): `if no_cache:`. Invokes: `cmd.append`, `print_error`, `print_step`, `print_success`, `subprocess.run`.</li><li><strong>Error Handling:</strong> Handles errors/exceptions via: `try:`; `except subprocess.CalledProcessError as e:`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 151&ndash;170)</summary>
+      <pre> 151 | def build_docker_images(no_cache: bool = False) -&gt; bool:
+ 152 |     &#34;&#34;&#34;Build Docker images.&#34;&#34;&#34;
+ 153 |     print_step(&#34;3&#34;, &#34;Building Docker images&#34;)
+ 154 | 
+ 155 |     cmd = [&#34;docker&#34;, &#34;compose&#34;, &#34;build&#34;]
+ 156 |     if no_cache:
+ 157 |         cmd.append(&#34;--no-cache&#34;)
+ 158 | 
+ 159 |     try:
+ 160 |         result = subprocess.run(
+ 161 |             cmd,
+ 162 |             check=True,
+ 163 |             capture_output=True,
+ 164 |             text=True
+ 165 |         )
+ 166 |         print_success(&#34;Docker images built successfully&#34;)
+ 167 |         return True
+ 168 |     except subprocess.CalledProcessError as e:
+ 169 |         print_error(f&#34;Docker build failed:\n{e.stderr}&#34;)
+ 170 |         return False</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.start_containers</code> (Lines 173&ndash;190, CC=2)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Start Containers** by orchestrating `print_error`, `print_step`, `print_success`, `subprocess.run`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `start_containers` (lines 173–190, CC=2) taking `env_file: str`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `print_error`, `print_step`, `print_success`, `subprocess.run`.</li><li><strong>Error Handling:</strong> Handles errors/exceptions via: `try:`; `except subprocess.CalledProcessError as e:`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 173&ndash;190)</summary>
+      <pre> 173 | def start_containers(env_file: str) -&gt; bool:
+ 174 |     &#34;&#34;&#34;Start Docker containers.&#34;&#34;&#34;
+ 175 |     print_step(&#34;4&#34;, &#34;Starting containers&#34;)
+ 176 | 
+ 177 |     cmd = [&#34;docker&#34;, &#34;compose&#34;, &#34;--env-file&#34;, env_file, &#34;up&#34;, &#34;-d&#34;]
+ 178 | 
+ 179 |     try:
+ 180 |         result = subprocess.run(
+ 181 |             cmd,
+ 182 |             check=True,
+ 183 |             capture_output=True,
+ 184 |             text=True
+ 185 |         )
+ 186 |         print_success(&#34;Containers started&#34;)
+ 187 |         return True
+ 188 |     except subprocess.CalledProcessError as e:
+ 189 |         print_error(f&#34;Failed to start containers:\n{e.stderr}&#34;)
+ 190 |         return False</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.wait_for_health</code> (Lines 193&ndash;241, CC=12)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Wait For Health** by orchestrating `container.get`, `containers.append`, `json.loads`, `print`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `wait_for_health` (lines 193–241, CC=12) taking `max_attempts: int = 20, delay: int = 10`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Branches on 5 condition(s): `if line:`; `if state != &#34;running&#34;:`; `elif health in [&#34;healthy&#34;, &#34;&#34;]:`; `if all_healthy:`. Invokes: `container.get`, `containers.append`, `json.loads`, `print`, `print_error`, `print_step`.</li><li><strong>Error Handling:</strong> Handles errors/exceptions via: `try:`; `try:`; `except json.JSONDecodeError:`; `except subprocess.CalledProcessError:`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 193&ndash;241)</summary>
+      <pre> 193 | def wait_for_health(max_attempts: int = 20, delay: int = 10) -&gt; bool:
+ 194 |     &#34;&#34;&#34;Wait for containers to become healthy.&#34;&#34;&#34;
+ 195 |     print_step(&#34;5&#34;, f&#34;Waiting for health checks (max {max_attempts * delay}s)&#34;)
+ 196 | 
+ 197 |     for attempt in range(max_attempts):
+ 198 |         try:
+ 199 |             result = subprocess.run(
+ 200 |                 [&#34;docker&#34;, &#34;compose&#34;, &#34;ps&#34;, &#34;--format&#34;, &#34;json&#34;],
+ 201 |                 capture_output=True,
+ 202 |                 text=True,
+ 203 |                 check=True
+ 204 |             )
+ 205 | 
+ 206 |             containers = []
+ 207 |             for line in result.stdout.strip().split(&#39;\n&#39;):
+ 208 |                 if line:
+ 209 |                     try:
+ 210 |                         containers.append(json.loads(line))
+ 211 |                     except json.JSONDecodeError:
+ 212 |                         pass
+ 213 | 
+ 214 |             all_healthy = True
+ 215 |             for container in containers:
+ 216 |                 name = container.get(&#34;Name&#34;, &#34;unknown&#34;)
+ 217 |                 health = container.get(&#34;Health&#34;, &#34;unknown&#34;)
+ 218 |                 state = container.get(&#34;State&#34;, &#34;unknown&#34;)
+ 219 | 
+ 220 |                 if state != &#34;running&#34;:
+ 221 |                     all_healthy = False
+ 222 |                     print_warning(f&#34;  {name}: {state} ({health})&#34;)
+ 223 |                 elif health in [&#34;healthy&#34;, &#34;&#34;]:
+ 224 |                     print_success(f&#34;  {name}: {state} ({health or &#39;no health check&#39;})&#34;)
+ 225 |                 else:
+ 226 |                     all_healthy = False
+ 227 |                     print_warning(f&#34;  {name}: {state} ({health}) - waiting...&#34;)
+ 228 | 
+ 229 |             if all_healthy:
+ 230 |                 print_success(&#34;All containers are healthy!&#34;)
+ 231 |                 return True
+ 232 | 
+ 233 |         except subprocess.CalledProcessError:
+ 234 |             pass
+ 235 | 
+ 236 |         if attempt &lt; max_attempts - 1:
+ 237 |             print(f&#34;  Attempt {attempt + 1}/{max_attempts} - retrying in {delay}s...&#34;)
+ 238 | ... (4 more lines truncated)</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.check_app_response</code> (Lines 244&ndash;266, CC=5)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Check App Response** by orchestrating `json.loads`, `print_error`, `print_step`, `print_success`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `check_app_response` (lines 244–266, CC=5) taking `none`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Branches on 2 condition(s): `if response.status == 200:`; `if attempt &lt; 4:`. Invokes: `json.loads`, `print_error`, `print_step`, `print_success`, `print_warning`, `range`.</li><li><strong>Error Handling:</strong> Handles errors/exceptions via: `try:`; `except (urllib.error.URLError, json.JSONDecodeError, Exception) as e:`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 244&ndash;266)</summary>
+      <pre> 244 | def check_app_response() -&gt; bool:
+ 245 |     &#34;&#34;&#34;Check if the application responds.&#34;&#34;&#34;
+ 246 |     print_step(&#34;6&#34;, &#34;Checking application response&#34;)
+ 247 | 
+ 248 |     import urllib.request
+ 249 |     import urllib.error
+ 250 | 
+ 251 |     url = &#34;http://localhost:4321/health&#34;
+ 252 | 
+ 253 |     for attempt in range(5):
+ 254 |         try:
+ 255 |             with urllib.request.urlopen(url, timeout=5) as response:
+ 256 |                 if response.status == 200:
+ 257 |                     data = json.loads(response.read())
+ 258 |                     print_success(f&#34;Application responding: {data}&#34;)
+ 259 |                     return True
+ 260 |         except (urllib.error.URLError, json.JSONDecodeError, Exception) as e:
+ 261 |             if attempt &lt; 4:
+ 262 |                 print_warning(f&#34;  Attempt {attempt + 1}/5 failed: {e} - retrying...&#34;)
+ 263 |                 time.sleep(5)
+ 264 | 
+ 265 |     print_error(&#34;Application is not responding&#34;)
+ 266 |     return False</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.print_summary</code> (Lines 269&ndash;282, CC=2)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Print Summary** by orchestrating `colorize`, `print`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `print_summary` (lines 269–282, CC=2) taking `success: bool, site_url: str`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Branches on 1 condition(s): `if success:`. Invokes: `colorize`, `print`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 269&ndash;282)</summary>
+      <pre> 269 | def print_summary(success: bool, site_url: str):
+ 270 |     &#34;&#34;&#34;Print deployment summary.&#34;&#34;&#34;
+ 271 |     print(&#34;\n&#34; + &#34;=&#34; * 60)
+ 272 |     if success:
+ 273 |         print(colorize(&#34;🎉 DEPLOYMENT SUCCESSFUL&#34;, &#34;green&#34;))
+ 274 |         print(f&#34;\n  🌏 Application: {colorize(f&#39;https://{site_url}&#39;, &#39;cyan&#39;)}&#34;)
+ 275 |         print(f&#34;  🔧 Admin Panel: {colorize(f&#39;https://{site_url}/admin&#39;, &#39;cyan&#39;)}&#34;)
+ 276 |         print(f&#34;  📊 Portal:      {colorize(f&#39;https://{site_url}/portal&#39;, &#39;cyan&#39;)}&#34;)
+ 277 |         print(f&#34;\n  Logs:  docker compose logs -f&#34;)
+ 278 |         print(f&#34;  Stop:  docker compose down&#34;)
+ 279 |     else:
+ 280 |         print(colorize(&#34;❌ DEPLOYMENT FAILED&#34;, &#34;red&#34;))
+ 281 |         print(&#34;\n  Check logs with: docker compose logs&#34;)
+ 282 |     print(&#34;=&#34; * 60 + &#34;\n&#34;)</pre>
+    </details>
+    </div>
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>root.main</code> (Lines 285&ndash;329, CC=9)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Main** by orchestrating `argparse.ArgumentParser`, `build_docker_images`, `check_app_response`, `env_vars.get`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `python` routine `main` (lines 285–329, CC=9) taking `none`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Branches on 3 condition(s): `if args.health_only:`; `if not args.skip_build:`; `if not success:`. Invokes: `argparse.ArgumentParser`, `build_docker_images`, `check_app_response`, `env_vars.get`, `load_env_file`, `os.environ.get`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 285&ndash;329)</summary>
+      <pre> 285 | def main():
+ 286 |     parser = argparse.ArgumentParser(description=&#34;Route26 Holidays deployment tool&#34;)
+ 287 |     parser.add_argument(&#34;--env-file&#34;, default=&#34;.env&#34;, help=&#34;Path to .env file&#34;)
+ 288 |     parser.add_argument(&#34;--skip-build&#34;, action=&#34;store_true&#34;, help=&#34;Skip Docker build step&#34;)
+ 289 |     parser.add_argument(&#34;--no-cache&#34;, action=&#34;store_true&#34;, help=&#34;Build without cache&#34;)
+ 290 |     parser.add_argument(&#34;--health-only&#34;, action=&#34;store_true&#34;, help=&#34;Only check container health&#34;)
+ 291 |     args = parser.parse_args()
+ 292 | 
+ 293 |     print_banner()
+ 294 | 
+ 295 |     # Load environment variables
+ 296 |     env_vars = load_env_file(args.env_file)
+ 297 |     site_url = env_vars.get(&#34;SITE_URL&#34;) or os.environ.get(&#34;SITE_URL&#34;) or &#34;route26holidays.com&#34;
+ 298 |     # Strip protocol if present
+ 299 |     site_url = site_url.replace(&#34;https://&#34;, &#34;&#34;).replace(&#34;http://&#34;, &#34;&#34;)
+ 300 | 
+ 301 |     if args.health_only:
+ 302 |         success = wait_for_health() and check_app_response()
+ 303 |         print_summary(success, site_url)
+ 304 |         sys.exit(0 if success else 1)
+ 305 | 
+ 306 |     # Full deployment pipeline
+ 307 |     steps = [
+ 308 |         (&#34;Validate env&#34;, lambda: validate_environment(env_vars)),
+ 309 |         (&#34;Create dirs&#34;, create_directories),
+ 310 |     ]
+ 311 | 
+ 312 |     if not args.skip_build:
+ 313 |         steps.append((&#34;Build images&#34;, lambda: build_docker_images(args.no_cache)))
+ 314 | 
+ 315 |     steps.extend([
+ 316 |         (&#34;Start containers&#34;, lambda: start_containers(args.env_file)),
+ 317 |         (&#34;Health checks&#34;, wait_for_health),
+ 318 |         (&#34;App response&#34;, check_app_response),
+ 319 |     ])
+ 320 | 
+ 321 |     for step_name, step_fn in steps:
+ 322 |         success = step_fn()
+ 323 |         if not success:
+ 324 |             print_error(f&#34;\nDeployment failed at step: {step_name}&#34;)
+ 325 |             print_summary(False, site_url)
+ 326 |             sys.exit(1)
+ 327 | 
+ 328 |     print_summary(True, site_url)
+ 329 |     sys.exit(0)</pre>
+    </details>
+    </div>
+
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>ecosystem.config.cjs</code> (javascript)</h4>
+    <p>`ecosystem.config.cjs` is a 24-line `javascript` file belonging to module `root`. It uses standard language runtime and fulfills the architectural role(s) of general source module. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>   1 | module.exports = {
+   2 |   apps: [
+   3 |     {
+   4 |       name: &#39;route26-holidays&#39;,
+   5 |       script: &#39;dist/server/entry.mjs&#39;,
+   6 |       instances: 1,
+   7 |       exec_mode: &#39;fork&#39;,
+   8 |       max_memory_restart: &#39;512M&#39;,
+   9 |       env: {
+  10 |         NODE_ENV: &#39;production&#39;,
+  11 |         PORT: 4321,
+  12 |         HOST: &#39;0.0.0.0&#39;
+  13 |       },
+  14 |       error_file: &#39;/app/logs/error.log&#39;,
+  15 |       out_file: &#39;/app/logs/out.log&#39;,
+  16 |       log_date_format: &#39;YYYY-MM-DD HH:mm:ss Z&#39;,
+  17 |       restart_delay: 1000,
+  18 |       max_restarts: 10,
+  19 |       min_uptime: &#39;10s&#39;,
+  20 |       watch: false,
+  21 |       autorestart: true
+  22 |     }
+  23 |   ]
+  24 | };</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>package.json</code> (json)</h4>
+    <p>`package.json` is a 46-line `json` file belonging to module `root`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>name = route26-holidays
+version = 1.0.0
+description = Route26 Holidays — Personalized Private Experiential Journeys
+type = module
+engines.node = &gt;=22.0.0
+scripts.dev = astro dev
+scripts.build = astro build
+scripts.preview = astro preview
+scripts.start = node --env-file-if-exists=.env dist/server/entry.mjs
+scripts.test = vitest run
+scripts.test:watch = vitest
+scripts.test:coverage = vitest run --coverage
+scripts.test:integration = vitest run --config vitest.integration.config.ts
+scripts.typecheck = astro check &amp;&amp; tsc --noEmit
+scripts.lint = eslint src --ext .ts,.tsx,.astro
+scripts.db:migrate = node --experimental-vm-modules scripts/migrate.js
+scripts.db:seed = node --experimental-vm-modules scripts/seed.js
+scripts.admin:reset = node scripts/reset-admin.js
+dependencies.@astrojs/node = 11.1.10
+dependencies.astro = 7.4.7
+dependencies.bcrypt = 5.1.1
+dependencies.better-sqlite3 = 13.0.3
+dependencies.jose = 5.9.6
+dependencies.nodemailer = ^10.6.1
+dependencies.otplib = 12.0.1
+dependencies.qrcode = 1.5.4
+dependencies.zod = 3.24.2
+devDependencies.@types/bcrypt = ^5.0.2
+devDependencies.@types/better-sqlite3 = ^7.6.12
+devDependencies.@types/node = ^22.0.0
+devDependencies.@types/nodemailer = ^8.0.2
+devDependencies.@types/qrcode = ^1.5.5
+devDependencies.@vitest/coverage-v8 = ^2.1.0
+devDependencies.playwright = ^1.65.1
+devDependencies.typescript = ^5.5.0
+devDependencies.vitest = ^2.1.0</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>tsconfig.json</code> (json)</h4>
+    <p>`tsconfig.json` is a 14-line `json` file belonging to module `root`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>extends = astro/tsconfigs/strict
+compilerOptions.baseUrl = .
+compilerOptions.paths.@/* = src/*
+compilerOptions.paths.@lib/* = src/lib/*
+compilerOptions.paths.@components/* = src/components/*
+compilerOptions.paths.@layouts/* = src/layouts/*
+compilerOptions.types = vitest/globals
+include = src, scripts, tests</pre>
+  </div>
+</div>
+</body>
+</html>

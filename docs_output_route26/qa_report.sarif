@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "message": {
+            "text": "Potential secret pattern detected in LLD.html"
+          },
+          "ruleId": "doc-engine/secret-leak"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "Potential secret pattern detected in LLD.md"
+          },
+          "ruleId": "doc-engine/secret-leak"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "Potential secret pattern detected in modules/LLD_workers.html"
+          },
+          "ruleId": "doc-engine/secret-leak"
+        },
+        {
+          "level": "error",
+          "message": {
+            "text": "Potential secret pattern detected in modules/LLD_workers.md"
+          },
+          "ruleId": "doc-engine/secret-leak"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "doc-engine",
+          "version": "2.0.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

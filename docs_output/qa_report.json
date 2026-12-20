@@ -1,0 +1,25 @@
+{
+  "artifact_count": 14,
+  "broken_links": [],
+  "diagram_png_count": 26,
+  "diagram_svg_count": 3,
+  "empty_artifacts": [],
+  "llm_stats": {
+    "cache_hits": 0,
+    "calls_made": 0,
+    "enhanced": false,
+    "fallback_used": false,
+    "flows_enhanced": 0,
+    "functions_enhanced": 0,
+    "hld_layers_enhanced": false,
+    "model": "",
+    "modules_enhanced": 0,
+    "provider": "none",
+    "rejected_hallucinations": 0,
+    "rules_enhanced": 0
+  },
+  "missing_artifacts": [],
+  "passed": true,
+  "repo_name": "sample_repo",
+  "secret_findings": []
+}

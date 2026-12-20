@@ -1,0 +1,10 @@
+{
+  "name": "doc-engine-astro-exporter",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Official @astrojs/compiler AST exporter for doc-engine",
+  "dependencies": {
+    "@astrojs/compiler": "^2.10.0"
+  }
+}

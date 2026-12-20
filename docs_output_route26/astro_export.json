@@ -1,0 +1,261 @@
+{
+  "analyzer": "astro_compiler",
+  "files": [
+    {
+      "relative_path": "src/components/CampsSection.astro",
+      "is_ssr": null,
+      "imports": [
+        "astro"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/Step1Destination.astro",
+      "is_ssr": null,
+      "imports": [
+        "astro"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/Step2Dates.astro",
+      "is_ssr": null,
+      "imports": [
+        "astro"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/Step3Travelers.astro",
+      "is_ssr": null,
+      "imports": [
+        "astro"
+      ],
+      "components": [
+        "Counter"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/Step4Accommodation.astro",
+      "is_ssr": null,
+      "imports": [
+        "astro"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/Step5Details.astro",
+      "is_ssr": null,
+      "imports": [
+        "astro"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/Step6LeadCapture.astro",
+      "is_ssr": null,
+      "imports": [
+        "astro"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/ThemeProvider.astro",
+      "is_ssr": null,
+      "imports": [
+        "astro"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/TravelForm.astro",
+      "is_ssr": null,
+      "imports": [
+        "./Step1Destination.astro",
+        "./Step2Dates.astro",
+        "./Step3Travelers.astro",
+        "./Step4Accommodation.astro",
+        "./Step5Details.astro",
+        "./Step6LeadCapture.astro"
+      ],
+      "components": [
+        "Step1Destination",
+        "Step2Dates",
+        "Step3Travelers",
+        "Step4Accommodation",
+        "Step5Details",
+        "Step6LeadCapture"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/layouts/Layout.astro",
+      "is_ssr": null,
+      "imports": [
+        "../components/ThemeProvider.astro",
+        "astro"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/about.astro",
+      "is_ssr": null,
+      "imports": [
+        "../layouts/Layout.astro",
+        "fs",
+        "path"
+      ],
+      "components": [
+        "Layout"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/camp.astro",
+      "is_ssr": null,
+      "imports": [
+        "../components/CampsSection.astro",
+        "../components/ThemeProvider.astro",
+        "../layouts/Layout.astro",
+        "fs",
+        "path"
+      ],
+      "components": [
+        "CampsSection",
+        "Layout"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/contact.astro",
+      "is_ssr": null,
+      "imports": [
+        "../layouts/Layout.astro",
+        "../lib/form-providers",
+        "fs",
+        "path"
+      ],
+      "components": [
+        "Layout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/destinations.astro",
+      "is_ssr": null,
+      "imports": [
+        "../components/ThemeProvider.astro",
+        "../layouts/Layout.astro",
+        "fs",
+        "path"
+      ],
+      "components": [
+        "Layout"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/index.astro",
+      "is_ssr": null,
+      "imports": [
+        "../components/CampsSection.astro",
+        "../components/ThemeProvider.astro",
+        "../components/TravelForm.astro",
+        "../layouts/Layout.astro",
+        "../lib/form-providers",
+        "fs",
+        "path"
+      ],
+      "components": [
+        "CampsSection",
+        "Layout",
+        "TravelForm"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/policy.astro",
+      "is_ssr": null,
+      "imports": [
+        "../layouts/Layout.astro",
+        "fs",
+        "path"
+      ],
+      "components": [
+        "Layout"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/privacy.astro",
+      "is_ssr": null,
+      "imports": [
+        "../layouts/Layout.astro",
+        "fs",
+        "path"
+      ],
+      "components": [
+        "Layout"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/terms.astro",
+      "is_ssr": null,
+      "imports": [
+        "../layouts/Layout.astro",
+        "fs",
+        "path"
+      ],
+      "components": [
+        "Layout"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    }
+  ]
+}

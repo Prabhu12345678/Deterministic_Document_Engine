@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Traceability Explorer: ThailandHolidays_Codex</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 36px 44px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 28px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; background: #f8fafc; text-decoration: none; color: #0f172a; display: block; }
+.card:hover { border-color: #2563eb; background: #eff6ff; }
+.card h3 { margin: 0 0 6px 0; color: #1d4ed8; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 9px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+details { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; color: #1e293b; }
+.badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+
+  #searchBox { width: 100%; padding: 10px 14px; font-size: 0.95em; border: 1px solid #cbd5e1; border-radius: 6px; margin: 12px 0; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Traceability Explorer: ThailandHolidays_Codex</h1>
+  <p><a href="index.html">&larr; Back to Documentation Portal</a> &nbsp;|&nbsp; <span class="badge">93 Traceable Use Case(s)</span></p>
+  <input id="searchBox" type="text" placeholder="Filter by use case, module, trigger, table, rule ID, or file..." oninput="filterRows()" />
+  <table id="traceTable">
+    <thead>
+      <tr><th>UC ID</th><th>Use Case</th><th>Module</th><th>Trigger</th><th>Depth</th><th>Tables</th><th>Rules</th><th>Source</th><th>Leaf Outcome</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>UC-001</code></td>
+        <td>UI Workflow: Destination Card</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `DestinationCard.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/DestinationCard.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-002</code></td>
+        <td>UI Workflow: Destination Grid</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `DestinationGrid.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/DestinationGrid.astro</code></td>
+        <td>`src.isStrangersCamp` L26 [return]: Returns result to caller: return (</td>
+      </tr>
+      <tr>
+        <td><code>UC-003</code></td>
+        <td>UI Workflow: Header</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `Header.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/Header.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-004</code></td>
+        <td>UI Workflow: Journey Wizard</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `JourneyWizard.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/JourneyWizard.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-005</code></td>
+        <td>UI Workflow: Reviews Section</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `ReviewsSection.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/ReviewsSection.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-006</code></td>
+        <td>UI Workflow: Themed Tours Section</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `ThemedToursSection.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/ThemedToursSection.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-007</code></td>
+        <td>UI Workflow: Travel Advisor Section</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `TravelAdvisorSection.astro`</code></td>
+        <td>2</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/TravelAdvisorSection.astro</code></td>
+        <td>`src.cleanWhatsappNumber` L149 [return]: Returns result to caller: return &#39;&#39;;</td>
+      </tr>
+      <tr>
+        <td><code>UC-008</code></td>
+        <td>UI Workflow: Trust Grid</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `TrustGrid.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/TrustGrid.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-009</code></td>
+        <td>UI Workflow: Tours</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `tours.ts`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/data/tours.ts</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-010</code></td>
+        <td>UI Workflow: Admin Layout</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `AdminLayout.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/layouts/AdminLayout.astro</code></td>
+        <td>`src.inferBreadcrumbs` L41 [return]: Returns result to caller: return [{ label: &#39;Catalog&#39; }, { label</td>
+      </tr>
+      <tr>
+        <td><code>UC-011</code></td>
+        <td>UI Workflow: Middleware</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `middleware.ts`</code></td>
+        <td>2</td>
+        <td>-</td>
+        <td>BR-014, BR-015, BR-016</td>
+        <td><code>src/middleware.ts</code></td>
+        <td>`src.defineMiddleware_admin` L15 [validation]: Validates input/precondition: const payload = await v</td>
+      </tr>
+      <tr>
+        <td><code>UC-012</code></td>
+        <td>UI Workflow: About Us</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `about-us.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/about-us.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-013</code></td>
+        <td>UI Workflow: Content</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `content.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/content.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-014</code></td>
+        <td>UI Workflow: Currencies</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `currencies.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-017, BR-018</td>
+        <td><code>src/pages/admin/currencies.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-015</code></td>
+        <td>UI Workflow: Dashboard</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `dashboard.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/dashboard.astro</code></td>
+        <td>`src.parseDestinations` L50 [return]: Returns result to caller: return &#39;General Consultation&#39;;</td>
+      </tr>
+      <tr>
+        <td><code>UC-016</code></td>
+        <td>UI Workflow: Designers</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `designers.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-019</td>
+        <td><code>src/pages/admin/designers.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-017</code></td>
+        <td>UI Workflow: Edit</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `edit.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/destinations/edit.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-018</code></td>
+        <td>UI Workflow: Destinations</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `destinations.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/destinations.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-019</code></td>
+        <td>UI Workflow: Force Password Reset</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `force-password-reset.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-020</td>
+        <td><code>src/pages/admin/force-password-reset.astro</code></td>
+        <td>`src.addEventListener_api_auth_change_password` L364 [return]: Returns result to caller: return;</td>
+      </tr>
+      <tr>
+        <td><code>UC-020</code></td>
+        <td>UI Workflow: Login</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `login.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/login.astro</code></td>
+        <td>`src.addEventListener_cb_249` L250 [expression]: Executes statement: forgotBox.style.display = forgo</td>
+      </tr>
+      <tr>
+        <td><code>UC-021</code></td>
+        <td>UI Workflow: Reviews</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `reviews.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-021</td>
+        <td><code>src/pages/admin/reviews.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-022</code></td>
+        <td>UI Workflow: Setup 2fa</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `setup-2fa.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/setup-2fa.astro</code></td>
+        <td>`src.addEventListener_cb_440` L441 [call]: Calls `codeInput.value.replace`</td>
+      </tr>
+      <tr>
+        <td><code>UC-023</code></td>
+        <td>UI Workflow: Edit</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `edit.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/strangers-camp/edit.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-024</code></td>
+        <td>UI Workflow: Strangers Camp Leads</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `strangers-camp-leads.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-022</td>
+        <td><code>src/pages/admin/strangers-camp-leads.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-025</code></td>
+        <td>UI Workflow: Strangers Camp</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `strangers-camp.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-023</td>
+        <td><code>src/pages/admin/strangers-camp.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-026</code></td>
+        <td>UI Workflow: Themes</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `themes.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/themes.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-027</code></td>
+        <td>UI Workflow: Edit</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `edit.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/tours/edit.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-028</code></td>
+        <td>UI Workflow: Tours</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `tours.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/admin/tours.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-029</code></td>
+        <td>UI Workflow: Users</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `users.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-024</td>
+        <td><code>src/pages/admin/users.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-030</code></td>
+        <td>UI Workflow: Verify 2fa</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `verify-2fa.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-025</td>
+        <td><code>src/pages/admin/verify-2fa.astro</code></td>
+        <td>`src.addEventListener_cb_225` L226 [call]: Calls `input.value.replace`</td>
+      </tr>
+      <tr>
+        <td><code>UC-031</code></td>
+        <td>Get / List Admin Content</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/content</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/content.ts</code></td>
+        <td>`src.GET` L7 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-032</code></td>
+        <td>Create / Submit Admin Content</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/content</code></td>
+        <td>2</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/content.ts</code></td>
+        <td>`src.POST` L24 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-033</code></td>
+        <td>Get / List Admin Currencies</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/currencies/index</code></td>
+        <td>2</td>
+        <td>currency_rates</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/currencies/index.ts</code></td>
+        <td>`src.getDbCurrencyRates` L229 [db_query]: Executes database query/operation on table(s) currency_rat</td>
+      </tr>
+      <tr>
+        <td><code>UC-034</code></td>
+        <td>Create / Submit Admin Currencies</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/currencies/index</code></td>
+        <td>2</td>
+        <td>currency_rates</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/currencies/index.ts</code></td>
+        <td>`src.POST` L61 [validation]: Validates input/precondition: const rate = parseFloat(body.rate_to_usd)</td>
+      </tr>
+      <tr>
+        <td><code>UC-035</code></td>
+        <td>Update Admin Currencies</td>
+        <td><code>src</code></td>
+        <td><code>PUT /api/admin/currencies/index</code></td>
+        <td>2</td>
+        <td>currency_rates</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/currencies/index.ts</code></td>
+        <td>`src.PUT` L127 [state_mutation]: Persists/mutates state via `saveDbCurrencyRate`</td>
+      </tr>
+      <tr>
+        <td><code>UC-036</code></td>
+        <td>Delete Admin Currencies</td>
+        <td><code>src</code></td>
+        <td><code>DELETE /api/admin/currencies/index</code></td>
+        <td>2</td>
+        <td>currency_rates</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/currencies/index.ts</code></td>
+        <td>`src.DELETE` L209 [state_mutation]: Persists/mutates state via `deleteDbCurrencyRate`</td>
+      </tr>
+      <tr>
+        <td><code>UC-037</code></td>
+        <td>Get / List Admin Designers</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/designers</code></td>
+        <td>2</td>
+        <td>advisors</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/designers.ts</code></td>
+        <td>`src.GET` L18 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-038</code></td>
+        <td>Create / Submit Admin Designers</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/designers</code></td>
+        <td>5</td>
+        <td>advisors</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/designers.ts</code></td>
+        <td>`src.POST` L49 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-039</code></td>
+        <td>Update Admin Designers</td>
+        <td><code>src</code></td>
+        <td><code>PUT /api/admin/designers</code></td>
+        <td>5</td>
+        <td>advisors</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/designers.ts</code></td>
+        <td>`src.PUT` L163 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-040</code></td>
+        <td>Delete Admin Designers</td>
+        <td><code>src</code></td>
+        <td><code>DELETE /api/admin/designers</code></td>
+        <td>4</td>
+        <td>advisors</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/designers.ts</code></td>
+        <td>`src.DELETE` L213 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-041</code></td>
+        <td>Get / List Admin Destinations</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/destinations</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/destinations.ts</code></td>
+        <td>`src.GET` L19 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-042</code></td>
+        <td>Create / Submit Admin Destinations</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/destinations</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/destinations.ts</code></td>
+        <td>`src.POST` L74 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-043</code></td>
+        <td>Update Admin Destinations</td>
+        <td><code>src</code></td>
+        <td><code>PUT /api/admin/destinations</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/destinations.ts</code></td>
+        <td>`src.PUT` L156 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-044</code></td>
+        <td>Delete Admin Destinations</td>
+        <td><code>src</code></td>
+        <td><code>DELETE /api/admin/destinations</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/destinations.ts</code></td>
+        <td>`src.DELETE` L253 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-045</code></td>
+        <td>Modify Admin Destinations</td>
+        <td><code>src</code></td>
+        <td><code>PATCH /api/admin/destinations</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/destinations.ts</code></td>
+        <td>`src.PATCH` L290 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-046</code></td>
+        <td>Get / List Admin Export</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/export</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/export.ts</code></td>
+        <td>`src.GET` L46 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-047</code></td>
+        <td>Create / Submit Admin Retention</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/retention</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/retention.ts</code></td>
+        <td>`src.POST` L10 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-048</code></td>
+        <td>Get / List Admin Reviews</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/reviews</code></td>
+        <td>4</td>
+        <td>reviews</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/reviews.ts</code></td>
+        <td>`src.GET` L17 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-049</code></td>
+        <td>Create / Submit Admin Reviews</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/reviews</code></td>
+        <td>3</td>
+        <td>reviews</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/reviews.ts</code></td>
+        <td>`src.POST` L64 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-050</code></td>
+        <td>Update Admin Reviews</td>
+        <td><code>src</code></td>
+        <td><code>PUT /api/admin/reviews</code></td>
+        <td>3</td>
+        <td>reviews</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/reviews.ts</code></td>
+        <td>`src.PUT` L142 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-051</code></td>
+        <td>Delete Admin Reviews</td>
+        <td><code>src</code></td>
+        <td><code>DELETE /api/admin/reviews</code></td>
+        <td>3</td>
+        <td>reviews</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/reviews.ts</code></td>
+        <td>`src.DELETE` L261 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-052</code></td>
+        <td>Get / List Admin Setup 2fa</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/setup-2fa</code></td>
+        <td>2</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/setup-2fa.ts</code></td>
+        <td>`src.GET` L9 [validation]: Validates input/precondition: if (!admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-053</code></td>
+        <td>Create / Submit Admin Setup 2fa</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/setup-2fa</code></td>
+        <td>2</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/setup-2fa.ts</code></td>
+        <td>`src.POST` L39 [validation]: Validates input/precondition: if (!admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-054</code></td>
+        <td>Get / List Admin Strangers Camp</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/strangers-camp/index</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/strangers-camp/index.ts</code></td>
+        <td>`src.GET` L29 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-055</code></td>
+        <td>Create / Submit Admin Strangers Camp</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/strangers-camp/index</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/strangers-camp/index.ts</code></td>
+        <td>`src.POST` L72 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-056</code></td>
+        <td>Update Admin Strangers Camp</td>
+        <td><code>src</code></td>
+        <td><code>PUT /api/admin/strangers-camp/index</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/strangers-camp/index.ts</code></td>
+        <td>`src.PUT` L127 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-057</code></td>
+        <td>Delete Admin Strangers Camp</td>
+        <td><code>src</code></td>
+        <td><code>DELETE /api/admin/strangers-camp/index</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/strangers-camp/index.ts</code></td>
+        <td>`src.DELETE` L186 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-058</code></td>
+        <td>Modify Admin Strangers Camp</td>
+        <td><code>src</code></td>
+        <td><code>PATCH /api/admin/strangers-camp/index</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/strangers-camp/index.ts</code></td>
+        <td>`src.PATCH` L214 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-059</code></td>
+        <td>Create / Submit Admin Strangers Camp Update Status</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/strangers-camp/update-status</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/strangers-camp/update-status.ts</code></td>
+        <td>`src.POST` L9 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-060</code></td>
+        <td>Get / List Admin Themes</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/themes</code></td>
+        <td>5</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/themes.ts</code></td>
+        <td>`src.GET` L17 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-061</code></td>
+        <td>Create / Submit Admin Themes</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/themes</code></td>
+        <td>5</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/themes.ts</code></td>
+        <td>`src.POST` L51 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-062</code></td>
+        <td>Update Admin Themes</td>
+        <td><code>src</code></td>
+        <td><code>PUT /api/admin/themes</code></td>
+        <td>5</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/themes.ts</code></td>
+        <td>`src.PUT` L87 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-063</code></td>
+        <td>Delete Admin Themes</td>
+        <td><code>src</code></td>
+        <td><code>DELETE /api/admin/themes</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/themes.ts</code></td>
+        <td>`src.DELETE` L143 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-064</code></td>
+        <td>Get / List Admin Tours</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/tours</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/tours.ts</code></td>
+        <td>`src.GET` L39 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-065</code></td>
+        <td>Create / Submit Admin Tours</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/tours</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/tours.ts</code></td>
+        <td>`src.POST` L94 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-066</code></td>
+        <td>Update Admin Tours</td>
+        <td><code>src</code></td>
+        <td><code>PUT /api/admin/tours</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/tours.ts</code></td>
+        <td>`src.PUT` L192 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-067</code></td>
+        <td>Delete Admin Tours</td>
+        <td><code>src</code></td>
+        <td><code>DELETE /api/admin/tours</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/tours.ts</code></td>
+        <td>`src.DELETE` L302 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-068</code></td>
+        <td>Modify Admin Tours</td>
+        <td><code>src</code></td>
+        <td><code>PATCH /api/admin/tours</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/tours.ts</code></td>
+        <td>`src.PATCH` L339 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-069</code></td>
+        <td>Create / Submit Admin Update Status</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/update-status</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/update-status.ts</code></td>
+        <td>`src.POST` L7 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-070</code></td>
+        <td>Create / Submit Admin Upload</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/upload</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/upload.ts</code></td>
+        <td>`src.POST` L19 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-071</code></td>
+        <td>Update Admin Users By Id</td>
+        <td><code>src</code></td>
+        <td><code>PUT /api/admin/users/[id]</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/users/[id].ts</code></td>
+        <td>`src.PUT` L24 [db_query]: Executes database query/operation on table(s) users: const targetUser = db</td>
+      </tr>
+      <tr>
+        <td><code>UC-072</code></td>
+        <td>Delete Admin Users By Id</td>
+        <td><code>src</code></td>
+        <td><code>DELETE /api/admin/users/[id]</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/users/[id].ts</code></td>
+        <td>`src.DELETE` L134 [db_query]: Executes database query/operation on table(s) users: const targetUser </td>
+      </tr>
+      <tr>
+        <td><code>UC-073</code></td>
+        <td>Modify Admin Users By Id</td>
+        <td><code>src</code></td>
+        <td><code>PATCH /api/admin/users/[id]</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/users/[id].ts</code></td>
+        <td>`src.PATCH` L198 [db_query]: Executes database query/operation on table(s) users: const res = db</td>
+      </tr>
+      <tr>
+        <td><code>UC-074</code></td>
+        <td>Get / List Admin Users</td>
+        <td><code>src</code></td>
+        <td><code>GET /api/admin/users/index</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/users/index.ts</code></td>
+        <td>`src.GET` L16 [db_query]: Executes database query/operation on table(s) users: const users = db.prep</td>
+      </tr>
+      <tr>
+        <td><code>UC-075</code></td>
+        <td>Create / Submit Admin Users</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/users/index</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/users/index.ts</code></td>
+        <td>`src.POST` L49 [state_mutation]: Persists/mutates state via `AdminUserCreateSchema.safeParse`</td>
+      </tr>
+      <tr>
+        <td><code>UC-076</code></td>
+        <td>Create / Submit Admin Users Reset Password</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/admin/users/reset-password</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/admin/users/reset-password.ts</code></td>
+        <td>`src.POST` L16 [validation]: Validates input/precondition: const parsed = AdminPasswordResetSchema.s</td>
+      </tr>
+      <tr>
+        <td><code>UC-077</code></td>
+        <td>Create / Submit Auth Change Password</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/auth/change-password</code></td>
+        <td>2</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/auth/change-password.ts</code></td>
+        <td>`src.POST` L7 [validation]: Validates input/precondition: if (!locals.admin) {</td>
+      </tr>
+      <tr>
+        <td><code>UC-078</code></td>
+        <td>Create / Submit Auth Login</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/auth/login</code></td>
+        <td>2</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/auth/login.ts</code></td>
+        <td>`src.POST` L9 [validation]: Validates input/precondition: const maxLoginReq = parseInt(process.env.L</td>
+      </tr>
+      <tr>
+        <td><code>UC-079</code></td>
+        <td>Create / Submit Auth Verify Totp</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/auth/verify-totp</code></td>
+        <td>2</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/auth/verify-totp.ts</code></td>
+        <td>`src.POST` L18 [validation]: Validates input/precondition: const preAuthPayload = await verifyPreAut</td>
+      </tr>
+      <tr>
+        <td><code>UC-080</code></td>
+        <td>Create / Submit Strangers Camp Inquire</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/strangers-camp/inquire</code></td>
+        <td>3</td>
+        <td>strangers_camp_details, strangers_camp_inquiries</td>
+        <td>-</td>
+        <td><code>src/pages/api/strangers-camp/inquire.ts</code></td>
+        <td>`src.POST` L35 [validation]: Validates input/precondition: rawData = JSON.parse(text);</td>
+      </tr>
+      <tr>
+        <td><code>UC-081</code></td>
+        <td>Create / Submit Submit Form</td>
+        <td><code>src</code></td>
+        <td><code>POST /api/submit-form</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/api/submit-form.ts</code></td>
+        <td>`src.POST` L56 [validation]: Validates input/precondition: rawData = JSON.parse(text);</td>
+      </tr>
+      <tr>
+        <td><code>UC-082</code></td>
+        <td>UI Workflow: Contact</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `contact.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/contact.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-083</code></td>
+        <td>UI Workflow: [slug]</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `[slug].astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/destinations/[slug].astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-084</code></td>
+        <td>UI Workflow: Health</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `health.ts`</code></td>
+        <td>1</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/health.ts</code></td>
+        <td>`src.GET` L9 [db_query]: Executes database query/operation: db.prepare(&#39;SELECT 1&#39;).get();</td>
+      </tr>
+      <tr>
+        <td><code>UC-085</code></td>
+        <td>UI Workflow: [...path]</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `[...path].ts`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-026</td>
+        <td><code>src/pages/images/[...path].ts</code></td>
+        <td>`src.GET` L22 [return]: Returns result to caller: return new Response(&#39;Image not found&#39;, { status: 4</td>
+      </tr>
+      <tr>
+        <td><code>UC-086</code></td>
+        <td>UI Workflow: Index</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `index.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/index.astro</code></td>
+        <td>`src.map_cb_29` L31 [return]: Returns result to caller: return {</td>
+      </tr>
+      <tr>
+        <td><code>UC-087</code></td>
+        <td>UI Workflow: Privacy Policy</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `privacy-policy.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/privacy-policy.astro</code></td>
+        <td>`src.getDef` L16 [return]: Returns result to caller: return content[key] || DEFAULT_CONTENT.find((d)</td>
+      </tr>
+      <tr>
+        <td><code>UC-088</code></td>
+        <td>UI Workflow: Responsible Travel</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `responsible-travel.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/responsible-travel.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-089</code></td>
+        <td>UI Workflow: [slug]</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `[slug].astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>BR-027</td>
+        <td><code>src/pages/strangers-camp/[slug].astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-090</code></td>
+        <td>UI Workflow: Index</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `index.astro`</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/strangers-camp/index.astro</code></td>
+        <td>`src.getDbCurrencyRates` L229 [db_query]: Executes database query/operation on table(s) currency_rat</td>
+      </tr>
+      <tr>
+        <td><code>UC-091</code></td>
+        <td>UI Workflow: [slug]</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `[slug].astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/tours/[slug].astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-092</code></td>
+        <td>UI Workflow: Index</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `index.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/tours/index.astro</code></td>
+        <td>`src.map_cb_23` L25 [return]: Returns result to caller: return {</td>
+      </tr>
+      <tr>
+        <td><code>UC-093</code></td>
+        <td>Container Runtime: Root</td>
+        <td><code>root</code></td>
+        <td><code>Docker ENTRYPOINT/CMD `[&#34;/sbin/tini&#34;, &#34;--&#34;]`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>Dockerfile</code></td>
+        <td>Exposes ports 4321</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<script>
+function filterRows() {
+  var q = document.getElementById('searchBox').value.toLowerCase();
+  var trs = document.querySelectorAll('#traceTable tbody tr');
+  for (var i = 0; i < trs.length; i++) {
+    trs[i].style.display = trs[i].innerText.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+  }
+}
+</script>
+</body>
+</html>

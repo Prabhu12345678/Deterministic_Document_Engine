@@ -1,0 +1,31 @@
+# Example LLM integration configuration for doc-engine
+# Use with: .venv/bin/python -m doc_engine.cli <repo> -o docs_output --llm-config llm_config.example.yaml
+#
+# Supported providers: none | ollama | openai | claude
+# Never commit real API keys; prefer OPENAI_API_KEY / ANTHROPIC_API_KEY env vars.
+
+# --- Option 1: Local Ollama (llama3.2 / deepseek-r1 / deepseek-coder) ---
+provider: ollama
+model: deepseek-coder:1.3b # or codellama:latest
+base_url: http://localhost:11434
+temperature: 0.0
+timeout_seconds: 120
+max_tokens: 800
+seed: 42
+
+# --- Option 2: OpenAI or OpenAI-compatible endpoint (vLLM, LM Studio, Groq, Azure) ---
+# provider: openai
+# model: gpt-4o-mini
+# base_url: https://api.openai.com
+# api_key: ""  # Or export OPENAI_API_KEY
+
+# --- Option 3: Anthropic Claude ---
+# provider: claude
+# model: claude-3-5-haiku-latest
+# base_url: https://api.anthropic.com
+# api_key: ""  # Or export ANTHROPIC_API_KEY
+
+# --- Option 4: Google Antigravity Python SDK (requires: pip install google-antigravity) ---
+# provider: antigravity
+# model: antigravity-default
+# api_key: ""  # Or export GEMINI_API_KEY

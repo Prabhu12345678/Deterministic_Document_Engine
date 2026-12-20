@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>User Manual: Route26</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 36px 44px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 3px solid #0f766e; padding-bottom: 10px; }
+h2 { color: #0f766e; margin-top: 30px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+h3 { color: #1e293b; margin-top: 18px; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+th { background: #0f766e; color: #ffffff; text-align: left; padding: 9px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+.card { border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; border-radius: 6px; padding: 14px 18px; margin: 14px 0; background: #f8fafc; }
+.badge { display: inline-block; background: #ccfbf1; color: #115e59; padding: 2px 8px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>End-User Manual: Route26</h1>
+  <p>
+    <span class="badge">24 User Workflows</span>
+    <span class="badge">2 Roles</span>
+    <span class="badge">0 Validation Rules</span>
+    &nbsp; <a href="index.html">&larr; Back to Documentation Portal</a>
+  </p>
+
+  <h2>1. Welcome &amp; Product Overview</h2>
+  <p>A production-ready, highly configurable, and bulletproof secure lead-generation travel website built with modern Jamstack architecture. 1. Destination Selection - 14 destinations + &#34;Other&#34; with text input Static reverse-analysis of `Route26` reveals a business domain centered on admin_users, form_configs, form_submissions, rate_limits, delivering capabilities including: UI Workflow: Camps Section, UI Workflow: Step1 Destination, UI Workflow: Step2 Dates, UI Workflow: Step3 Travelers, UI Workflow: Step4 Accommodation, UI Workflow: Step5 Details, UI Workflow: Step6 Lead Capture, UI Workflow: Theme Provider, UI Workflow: Travel Form, UI Workflow: Layout.</p>
+
+  <h2>2. User Roles &amp; Permissions</h2>
+  <table>
+    <tr><th>Role / Actor</th><th>Workflows</th><th>Example Actions</th></tr>
+    
+    <tr><td><strong>End User (Browser)</strong></td><td>15</td><td>UI Workflow: Camps Section, UI Workflow: Step1 Destination, UI Workflow: Step2 Dates, UI Workflow: Step3 Travelers</td></tr>
+    
+    <tr><td><strong>External Client / System Caller</strong></td><td>9</td><td>Get Health, Post Api Forms Form Type, Get Api Admin Submissions, Get Api Admin Submissions Id</td></tr>
+    
+  </table>
+
+  <h2>3. Getting Started &amp; Environment Setup</h2>
+  
+  <p><strong>Environment Variables (names only; values managed securely outside docs):</strong></p>
+  <p><code>ADMIN_API_KEY</code> <code>ALLOWED_ORIGINS</code> <code>CUSTOM_FORM_API_KEY</code> <code>CUSTOM_FORM_ENDPOINT</code> <code>DATABASE_URL</code> <code>DEV</code> <code>FORMSPREE_ID_1</code> <code>FORMSPREE_ID_2</code> <code>FORMSPREE_ID_3</code> <code>FROM_EMAIL</code> <code>FROM_NAME</code> <code>GOOGLE_FORMS_WEBHOOK_URL</code> <code>RATE_LIMIT_KV</code> <code>RATE_LIMIT_MAX</code> <code>RESEND_API_KEY</code> <code>WEB3FORMS_KEY_1</code> </p>
+  
+  
+  <p><strong>Health Checks:</strong> <code>GET /health</code> </p>
+  
+
+  <h2>4. Feature &amp; Workflow Guides</h2>
+  
+  <div class="card">
+    <h3>UC-001: UI Workflow: Camps Section</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `CampsSection.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `CampsSection.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-002: UI Workflow: Step1 Destination</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `Step1Destination.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `Step1Destination.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-003: UI Workflow: Step2 Dates</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `Step2Dates.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `Step2Dates.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-004: UI Workflow: Step3 Travelers</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `Step3Travelers.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `Step3Travelers.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-005: UI Workflow: Step4 Accommodation</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `Step4Accommodation.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `Step4Accommodation.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-006: UI Workflow: Step5 Details</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `Step5Details.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `Step5Details.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-007: UI Workflow: Step6 Lead Capture</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `Step6LeadCapture.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `Step6LeadCapture.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-008: UI Workflow: Theme Provider</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `ThemeProvider.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `ThemeProvider.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-009: UI Workflow: Travel Form</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `TravelForm.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `TravelForm.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Invokes outbound API via `fetch`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-010: UI Workflow: Layout</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `Layout.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `Layout.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-011: UI Workflow: About</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `about.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `about.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-012: UI Workflow: Camp</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `camp.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `camp.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-013: UI Workflow: Contact</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `contact.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `contact.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Invokes outbound API via `fetch`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-014: UI Workflow: Destinations</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `destinations.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `destinations.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-015: UI Workflow: Index</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `index.astro`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `index.astro` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Updates client UI state</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-016: Get Health</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>GET /health</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.get_health` (CC=1)</li>
+    </ol>
+    <p><strong>Expected result:</strong> Returns deterministic response to caller</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-017: Post Api Forms Form Type</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/forms/:formType</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.post_api_forms_formType` (CC=24)</li><li>Execute `workers.getClientIdentifier` (CC=5)</li><li>Execute `workers.checkRateLimit` (CC=9)</li><li>Execute `workers.ensureDb` (CC=2)</li><li>Execute `workers.initializeDatabase` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.hashIP` (CC=2)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `db
+    .insert` in `post_api_forms_formType`; State mutation via `db.insert` in `initializeDatabase`; State mutation via `sql`CREATE EXTENSION IF NOT EXISTS &#34;pgcrypto&#34;;`` in `initializeDatabase`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-018: Get Api Admin Submissions</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>GET /api/admin/submissions</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.get_api_admin_submissions` (CC=10)</li><li>Execute `workers.ensureDb` (CC=2)</li><li>Execute `workers.initializeDatabase` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `db.insert` in `initializeDatabase`; State mutation via `sql`${formSubmissions.createdAt} &lt;= ${new Date` in `get_api_admin_submissions`; State mutation via `sql`${formSubmissions.createdAt} &gt;= ${new Date` in `get_api_admin_submissions`; State mutation via `sql`CREATE EXTENSION IF NOT EXISTS &#34;pgcrypto&#34;;`` in `initializeDatabase`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-019: Get Api Admin Submissions Id</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>GET /api/admin/submissions/:id</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.get_api_admin_submissions_id` (CC=2)</li><li>Execute `workers.ensureDb` (CC=2)</li><li>Execute `workers.initializeDatabase` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `db.insert` in `initializeDatabase`; State mutation via `sql`CREATE EXTENSION IF NOT EXISTS &#34;pgcrypto&#34;;`` in `initializeDatabase`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-020: Patch Api Admin Submissions Id</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>PATCH /api/admin/submissions/:id</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.patch_api_admin_submissions_id` (CC=4)</li><li>Execute `workers.ensureDb` (CC=2)</li><li>Execute `workers.initializeDatabase` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `db
+    .update` in `patch_api_admin_submissions_id`; State mutation via `db.insert` in `initializeDatabase`; State mutation via `sql`CREATE EXTENSION IF NOT EXISTS &#34;pgcrypto&#34;;`` in `initializeDatabase`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-021: Get Api Admin Forms</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>GET /api/admin/forms</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.get_api_admin_forms` (CC=1)</li><li>Execute `workers.ensureDb` (CC=2)</li><li>Execute `workers.initializeDatabase` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `db.insert` in `initializeDatabase`; State mutation via `sql`CREATE EXTENSION IF NOT EXISTS &#34;pgcrypto&#34;;`` in `initializeDatabase`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-022: Post Api Admin Forms</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/admin/forms</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.post_api_admin_forms` (CC=7)</li><li>Execute `workers.ensureDb` (CC=2)</li><li>Execute `workers.initializeDatabase` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `db
+    .insert` in `post_api_admin_forms`; State mutation via `db.insert` in `initializeDatabase`; State mutation via `sql`CREATE EXTENSION IF NOT EXISTS &#34;pgcrypto&#34;;`` in `initializeDatabase`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-023: Get Api Admin Stats</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>GET /api/admin/stats</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.get_api_admin_stats` (CC=6)</li><li>Execute `workers.ensureDb` (CC=2)</li><li>Execute `workers.initializeDatabase` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `db.insert` in `initializeDatabase`; State mutation via `sql`CREATE EXTENSION IF NOT EXISTS &#34;pgcrypto&#34;;`` in `initializeDatabase`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-024: Post Api Webhooks Google Forms</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/webhooks/google-forms</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `workers.post_api_webhooks_google_forms` (CC=3)</li><li>Execute `workers.ensureDb` (CC=2)</li><li>Execute `workers.initializeDatabase` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li><li>Execute `workers.getDb` (CC=3)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `db
+      .update` in `post_api_webhooks_google_forms`; State mutation via `db.insert` in `initializeDatabase`; State mutation via `sql`CREATE EXTENSION IF NOT EXISTS &#34;pgcrypto&#34;;`` in `initializeDatabase`</p>
+    
+  </div>
+  
+
+  <h2>5. Status &amp; Lifecycle Guide</h2>
+  
+  <p>No explicit status lifecycle transitions were detected.</p>
+  
+
+  <h2>6. Validation &amp; Error Message Reference</h2>
+  
+  <p>No explicit validation error messages were extracted.</p>
+  
+
+  <h2>7. Troubleshooting &amp; FAQ</h2>
+  
+  <div class="card">
+    <strong>Q: How do I verify the application is up and running?</strong>
+    <p>A: Call the health check endpoint(s): GET /health.</p>
+  </div>
+  
+  <div class="card">
+    <strong>Q: Why might startup or external integrations fail?</strong>
+    <p>A: Verify all required environment variables are configured: ADMIN_API_KEY, ALLOWED_ORIGINS, CUSTOM_FORM_API_KEY, CUSTOM_FORM_ENDPOINT, DATABASE_URL, DEV, FORMSPREE_ID_1, FORMSPREE_ID_2, FORMSPREE_ID_3, FROM_EMAIL.</p>
+  </div>
+  
+</div>
+</body>
+</html>

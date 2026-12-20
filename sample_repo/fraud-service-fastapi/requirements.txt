@@ -1,0 +1,4 @@
+fastapi==0.115.0
+sqlalchemy==2.0.35
+celery==5.4.0
+pydantic==2.9.2

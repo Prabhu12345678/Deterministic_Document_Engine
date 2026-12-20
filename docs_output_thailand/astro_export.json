@@ -1,0 +1,791 @@
+{
+  "analyzer": "astro_compiler",
+  "files": [
+    {
+      "relative_path": "src/components/CareModel.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/content.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/DestinationCard.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/content.js",
+        "../lib/currency.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/DestinationGrid.astro",
+      "is_ssr": null,
+      "imports": [
+        "../data/destinations.ts",
+        "../lib/cms-db.js",
+        "../lib/content.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/FloatingWhatsApp.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/content.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/Footer.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/content.js",
+        "./Icon.astro"
+      ],
+      "components": [
+        "Icon"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/Header.astro",
+      "is_ssr": null,
+      "imports": [
+        "../data/destinations.ts",
+        "../data/tours.ts",
+        "../lib/cms-db.ts",
+        "../lib/content.js",
+        "../lib/currency.js",
+        "../lib/version.js",
+        "./Icon.astro"
+      ],
+      "components": [
+        "Icon"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/Hero.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/content.js",
+        "./Icon.astro"
+      ],
+      "components": [
+        "Icon"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/Icon.astro",
+      "is_ssr": null,
+      "imports": [],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/components/JourneyWizard.astro",
+      "is_ssr": null,
+      "imports": [
+        "../data/destinations.ts",
+        "../lib/cms-db.js",
+        "../lib/content.js",
+        "./Icon.astro"
+      ],
+      "components": [
+        "Icon"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/ReviewsSection.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/content.js",
+        "../lib/reviews.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/ThemedToursSection.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/cms-db.ts",
+        "../lib/content.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/TravelAdvisorSection.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/content.js",
+        "../lib/designers.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/components/TrustGrid.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/content.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/layouts/AdminLayout.astro",
+      "is_ssr": null,
+      "imports": [
+        "../lib/auth.js",
+        "../lib/version.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 2
+    },
+    {
+      "relative_path": "src/layouts/BaseLayout.astro",
+      "is_ssr": null,
+      "imports": [
+        "../components/Footer.astro",
+        "../components/Header.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "Footer",
+        "Header"
+      ],
+      "directives": [],
+      "script_count": 3,
+      "style_count": 2
+    },
+    {
+      "relative_path": "src/pages/404.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/Icon.astro",
+        "../layouts/BaseLayout.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/about-us.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/CareModel.astro",
+        "../components/FloatingWhatsApp.astro",
+        "../components/TravelAdvisorSection.astro",
+        "../layouts/BaseLayout.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "FloatingWhatsApp",
+        "TravelAdvisorSection"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/content.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/content.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/currencies.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/auth.js",
+        "../../lib/currency.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/dashboard.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/auth.js",
+        "../../lib/db.js",
+        "../../lib/retention.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/designers.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/designers.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/destinations.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/cms-db.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/destinations/edit.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../../layouts/AdminLayout.astro",
+        "../../../lib/cms-db.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/force-password-reset.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../lib/version.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/index.astro",
+      "is_ssr": true,
+      "imports": [],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/admin/login.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../lib/version.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/reviews.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/cms-db.js",
+        "../../lib/cms-db.ts",
+        "../../lib/reviews.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/setup-2fa.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/db.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/strangers-camp-leads.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/cms-db.ts"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/strangers-camp.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/cms-db.ts"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/strangers-camp/edit.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../../layouts/AdminLayout.astro",
+        "../../../lib/cms-db.ts"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/themes.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/cms-db.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/tours.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/cms-db.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/tours/edit.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../../layouts/AdminLayout.astro",
+        "../../../lib/cms-db.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/users.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../layouts/AdminLayout.astro",
+        "../../lib/auth.js",
+        "../../lib/db.js"
+      ],
+      "components": [
+        "AdminLayout"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/admin/verify-2fa.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../lib/version.js"
+      ],
+      "components": [],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/contact.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/FloatingWhatsApp.astro",
+        "../components/Icon.astro",
+        "../components/TravelAdvisorSection.astro",
+        "../layouts/BaseLayout.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "FloatingWhatsApp",
+        "Icon",
+        "TravelAdvisorSection"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/destinations/[slug].astro",
+      "is_ssr": true,
+      "imports": [
+        "../../components/DestinationCard.astro",
+        "../../components/FloatingWhatsApp.astro",
+        "../../components/JourneyWizard.astro",
+        "../../data/destinations.ts",
+        "../../layouts/BaseLayout.astro",
+        "../../lib/cms-db.js",
+        "../../lib/db.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "FloatingWhatsApp",
+        "JourneyWizard"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/destinations/index.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../components/DestinationGrid.astro",
+        "../../components/FloatingWhatsApp.astro",
+        "../../layouts/BaseLayout.astro",
+        "../../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "DestinationGrid",
+        "FloatingWhatsApp"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/index.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/CareModel.astro",
+        "../components/DestinationCard.astro",
+        "../components/DestinationGrid.astro",
+        "../components/FloatingWhatsApp.astro",
+        "../components/Hero.astro",
+        "../components/JourneyWizard.astro",
+        "../components/ReviewsSection.astro",
+        "../components/ThemedToursSection.astro",
+        "../components/TravelAdvisorSection.astro",
+        "../components/TrustGrid.astro",
+        "../data/tours.ts",
+        "../layouts/BaseLayout.astro",
+        "../lib/cms-db.js",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "DestinationCard",
+        "DestinationGrid",
+        "FloatingWhatsApp",
+        "Hero",
+        "JourneyWizard",
+        "ReviewsSection",
+        "ThemedToursSection",
+        "TravelAdvisorSection",
+        "TrustGrid"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/journey.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/FloatingWhatsApp.astro",
+        "../components/JourneyWizard.astro",
+        "../layouts/BaseLayout.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "FloatingWhatsApp",
+        "JourneyWizard"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/privacy-policy.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/CareModel.astro",
+        "../components/FloatingWhatsApp.astro",
+        "../components/Icon.astro",
+        "../layouts/BaseLayout.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "FloatingWhatsApp",
+        "Icon"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/privacy.astro",
+      "is_ssr": true,
+      "imports": [],
+      "components": [],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 0
+    },
+    {
+      "relative_path": "src/pages/responsible-travel.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/CareModel.astro",
+        "../components/FloatingWhatsApp.astro",
+        "../components/Icon.astro",
+        "../layouts/BaseLayout.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "FloatingWhatsApp",
+        "Icon"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/reviews.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/FloatingWhatsApp.astro",
+        "../components/ReviewsSection.astro",
+        "../components/TrustGrid.astro",
+        "../layouts/BaseLayout.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "FloatingWhatsApp",
+        "ReviewsSection",
+        "TrustGrid"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/strangers-camp/[slug].astro",
+      "is_ssr": true,
+      "imports": [
+        "../../components/CareModel.astro",
+        "../../components/FloatingWhatsApp.astro",
+        "../../components/Icon.astro",
+        "../../components/TravelAdvisorSection.astro",
+        "../../layouts/BaseLayout.astro",
+        "../../lib/cms-db.ts",
+        "../../lib/content.js",
+        "../../lib/currency.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "FloatingWhatsApp",
+        "Icon",
+        "TravelAdvisorSection"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/strangers-camp/index.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../components/CareModel.astro",
+        "../../components/FloatingWhatsApp.astro",
+        "../../components/Icon.astro",
+        "../../components/TravelAdvisorSection.astro",
+        "../../layouts/BaseLayout.astro",
+        "../../lib/cms-db.ts",
+        "../../lib/content.js",
+        "../../lib/currency.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "FloatingWhatsApp",
+        "Icon",
+        "TravelAdvisorSection"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/terms-and-conditions.astro",
+      "is_ssr": true,
+      "imports": [
+        "../components/CareModel.astro",
+        "../components/FloatingWhatsApp.astro",
+        "../components/Icon.astro",
+        "../layouts/BaseLayout.astro",
+        "../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "FloatingWhatsApp",
+        "Icon"
+      ],
+      "directives": [],
+      "script_count": 0,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/tours/[slug].astro",
+      "is_ssr": true,
+      "imports": [
+        "../../components/CareModel.astro",
+        "../../components/FloatingWhatsApp.astro",
+        "../../components/Icon.astro",
+        "../../components/TravelAdvisorSection.astro",
+        "../../data/tours.ts",
+        "../../layouts/BaseLayout.astro",
+        "../../lib/cms-db.js",
+        "../../lib/content.js",
+        "../../lib/currency.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "FloatingWhatsApp",
+        "Icon",
+        "TravelAdvisorSection"
+      ],
+      "directives": [],
+      "script_count": 2,
+      "style_count": 1
+    },
+    {
+      "relative_path": "src/pages/tours/index.astro",
+      "is_ssr": true,
+      "imports": [
+        "../../components/CareModel.astro",
+        "../../components/DestinationCard.astro",
+        "../../components/FloatingWhatsApp.astro",
+        "../../components/TravelAdvisorSection.astro",
+        "../../data/tours.ts",
+        "../../layouts/BaseLayout.astro",
+        "../../lib/cms-db.js",
+        "../../lib/content.js"
+      ],
+      "components": [
+        "BaseLayout",
+        "CareModel",
+        "DestinationCard",
+        "FloatingWhatsApp",
+        "TravelAdvisorSection"
+      ],
+      "directives": [],
+      "script_count": 1,
+      "style_count": 1
+    }
+  ]
+}

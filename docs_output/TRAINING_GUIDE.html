@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Training Guide: sample_repo</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 36px 44px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 28px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; background: #f8fafc; text-decoration: none; color: #0f172a; display: block; }
+.card:hover { border-color: #2563eb; background: #eff6ff; }
+.card h3 { margin: 0 0 6px 0; color: #1d4ed8; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 9px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+details { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; color: #1e293b; }
+.badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Developer Training &amp; Onboarding Guide: sample_repo</h1>
+  <p>
+    <span class="badge">7 Modules</span>
+    <span class="badge">21 Source Files</span>
+    <span class="badge">13 Use Cases</span>
+    <span class="badge">Confidence: 92.09%</span>
+  </p>
+
+  <h2>1. Recommended Day-1 Reading Order</h2>
+  <ol>
+    <li><strong>Architecture Big Picture:</strong> Start with <a href="HLD.html">HLD.html</a> for the business overview, UML Use Case, ER/Table, and Component diagrams.</li>
+    <li><strong>Core Services &amp; Entry Points (by Blast Radius):</strong>
+      <ul>
+        
+        <li><strong><code>order-service-spring</code></strong> &mdash; dockerfile, java, xml (Apache Kafka, Config (XML), Docker, Hibernate/JPA, Spring Boot, 4 files, Blast Radius: 67)</li>
+        
+        <li><strong><code>fraud-service-fastapi</code></strong> &mdash; dockerfile, python (Celery, Docker, FastAPI, SQLAlchemy, 2 files, Blast Radius: 63)</li>
+        
+        <li><strong><code>gateway-go</code></strong> &mdash; dockerfile, go (Docker, GORM, Gin, 2 files, Blast Radius: 50)</li>
+        
+        <li><strong><code>web-portal-nextjs</code></strong> &mdash; dockerfile, json, tsx (Config (JSON), Docker, React/Next.js, 3 files, Blast Radius: 44)</li>
+        
+        <li><strong><code>billing-service-dotnet</code></strong> &mdash; csharp, dockerfile, xml (ASP.NET Core, Config (XML), Docker, Entity Framework Core, 3 files, Blast Radius: 41)</li>
+        
+        <li><strong><code>infra</code></strong> &mdash; bash, hcl, json, sql, yaml (Config (JSON), Kubernetes, SQLGlot, Terraform, 5 files, Blast Radius: 21)</li>
+        
+        <li><strong><code>root</code></strong> &mdash; docker_compose, yaml (Docker Compose, 2 files, Blast Radius: 4)</li>
+        
+      </ul>
+    </li>
+    <li><strong>Data Model:</strong> BillingController, BillingDbContext, Class_9, FraudCheckRequest, OrderEntity, RouteAudit, archive_settled_orders, fraud_assessments, orders.</li>
+    <li><strong>Module Deep Dives:</strong> Use the <a href="index.html">Documentation Portal</a> to jump into each module LLD.</li>
+  </ol>
+
+  <h2>2. Core Business Rules Every Engineer Must Know</h2>
+  
+  <table>
+    <tr><th>Rule ID</th><th>Module</th><th>Plain-English Policy</th><th>Source</th></tr>
+    
+    <tr>
+      <td><code>BR-001</code></td>
+      <td><code>billing-service-dotnet</code></td>
+      <td>Reject request when amount is zero or negative — Error: &#34;Invoice amount must be positive&#34;.</td>
+      <td><code>billing-service-dotnet/BillingController.cs:29</code></td>
+    </tr>
+    
+    <tr>
+      <td><code>BR-002</code></td>
+      <td><code>fraud-service-fastapi</code></td>
+      <td>Reject request when payload.amount exceeds 100000 — Error: &#34;Exceeds single-transaction threshold&#34;.</td>
+      <td><code>fraud-service-fastapi/main.py:30</code></td>
+    </tr>
+    
+    <tr>
+      <td><code>BR-003</code></td>
+      <td><code>fraud-service-fastapi</code></td>
+      <td>Input field `order_id` (str) must satisfy `min_length=4`.</td>
+      <td><code>fraud-service-fastapi/main.py:11</code></td>
+    </tr>
+    
+    <tr>
+      <td><code>BR-004</code></td>
+      <td><code>fraud-service-fastapi</code></td>
+      <td>Input field `amount` (float) must satisfy `gt=0`.</td>
+      <td><code>fraud-service-fastapi/main.py:12</code></td>
+    </tr>
+    
+    <tr>
+      <td><code>BR-005</code></td>
+      <td><code>fraud-service-fastapi</code></td>
+      <td>Input field `country_code` (str) must satisfy `max_length=2`.</td>
+      <td><code>fraud-service-fastapi/main.py:13</code></td>
+    </tr>
+    
+    <tr>
+      <td><code>BR-006</code></td>
+      <td><code>order-service-spring</code></td>
+      <td>Reject request when request.amount is zero or negative — Error: &#34;Order amount must be positive&#34;.</td>
+      <td><code>order-service-spring/src/main/java/com/fintech/order/OrderController.java:27</code></td>
+    </tr>
+    
+  </table>
+  
+
+  <h2>3. Complexity &amp; Risk Hotspots</h2>
+  
+  <ul><li>Container/supply-chain risk: Unpinned Docker base image &#39;python:3.11-slim&#39; without &#39;@sha256:&#39; digest in fraud-service-fastapi/Dockerfile</li></ul>
+  
+
+  <h2>4. Role-Based Onboarding Tracks</h2>
+  
+  <h3>Backend / API Engineer</h3>
+  <ul><li>Start with API module(s): billing-service-dotnet, fraud-service-fastapi, gateway-go, order-service-spring.</li><li>Review 6 lifted business rule(s) and data entities: BillingController, BillingDbContext, Class_9, FraudCheckRequest, OrderEntity, RouteAudit, archive_settled_orders, fraud_assessments.</li><li>Walk the Guided Call-Trace Labs below from HTTP trigger to leaf DB/return statements.</li></ul>
+  
+  <h3>Frontend / UI Engineer</h3>
+  <ul><li>Inspect UI module(s): web-portal-nextjs.</li><li>Review USER_MANUAL.html for user-facing workflows, form rules, and validation messages.</li></ul>
+  
+  <h3>DevOps / SRE</h3>
+  <ul><li>Review 5 Dockerfile(s) and 1 Compose file(s) in HLD.html.</li><li>Verify required environment variables: none explicitly referenced.</li><li>Address 1 container/supply-chain finding(s) listed in Hotspots.</li></ul>
+  
+  <h3>QA &amp; Support</h3>
+  <ul><li>Use USER_MANUAL.html Section 6 for exact validation error messages and FAQs.</li><li>Prioritize regression tests around high-complexity functions listed in Section 3.</li></ul>
+  
+
+  
+  <h2>5. Guided Call-Trace Labs (Entry &rarr; Leaf Statement)</h2>
+  
+  <details>
+    <summary>Lab 1: UC-001: Generate Invoice (<code>POST /api/billing/invoice</code>)</summary>
+    <ol>
+      <li><code>billing-service-dotnet.BillingController.GenerateInvoice (Controller / API Layer, billing-service-dotnet/BillingController.cs:25–35)</code></li>
+    </ol>
+    <p><strong>Terminal outcome:</strong> `billing-service-dotnet.BillingController.GenerateInvoice` L29 [validation]: Validates input/precondition: if (amount &lt;= 0)</p>
+  </details>
+  
+  <details>
+    <summary>Lab 2: UC-002: Evaluate Transaction (<code>POST /v1/fraud/evaluate</code>)</summary>
+    <ol>
+      <li><code>fraud-service-fastapi.evaluate_transaction (Controller / API Layer, fraud-service-fastapi/main.py:28–35)</code></li><li><code>fraud-service-fastapi.compute_risk_score (Controller / API Layer, fraud-service-fastapi/main.py:38–42)</code></li>
+    </ol>
+    <p><strong>Terminal outcome:</strong> `fraud-service-fastapi.evaluate_transaction` L30 [validation]: Validates input/precondition: if payload.amount &gt; 100000:</p>
+  </details>
+  
+  <details>
+    <summary>Lab 3: UC-003: Process Celery.publish Verdict Task (<code>RABBITMQ topic `celery.publish_verdict_task`</code>)</summary>
+    <ol>
+      <li><code>fraud-service-fastapi.publish_verdict_task (Controller / API Layer, fraud-service-fastapi/main.py:46–49)</code></li>
+    </ol>
+    <p><strong>Terminal outcome:</strong> `fraud-service-fastapi.publish_verdict_task` L49 [return]: Returns result to caller: return True</p>
+  </details>
+  
+  <details>
+    <summary>Lab 4: UC-004: Health Check (<code>GET /health</code>)</summary>
+    <ol>
+      <li><code>gateway-go.HealthCheck (Controller / API Layer, gateway-go/main.go:15–17)</code></li>
+    </ol>
+    
+  </details>
+  
+  <details>
+    <summary>Lab 5: UC-005: Route Checkout (<code>POST /v1/checkout</code>)</summary>
+    <ol>
+      <li><code>gateway-go.RouteCheckout (Controller / API Layer, gateway-go/main.go:20–23)</code></li>
+    </ol>
+    
+  </details>
+  
+  
+
+  <h2>6. Self-Check Training Quiz (Click to Reveal Answers)</h2>
+  
+  <details>
+    <summary>Q1. Which HTTP endpoint triggers the &#39;Generate Invoice&#39; use case in `billing-service-dotnet`?</summary>
+    <p><strong>Answer:</strong> `POST /api/billing/invoice` implemented in `billing-service-dotnet/BillingController.cs` (Actors: Authenticated Actor (BillingAdmin)).</p>
+  </details>
+  
+  <details>
+    <summary>Q2. Which HTTP endpoint triggers the &#39;Evaluate Transaction&#39; use case in `fraud-service-fastapi`?</summary>
+    <p><strong>Answer:</strong> `POST /v1/fraud/evaluate` implemented in `fraud-service-fastapi/main.py` (Actors: Authenticated Actor (get_current_user)).</p>
+  </details>
+  
+  <details>
+    <summary>Q3. What condition triggers business rule `BR-001` in `billing-service-dotnet`?</summary>
+    <p><strong>Answer:</strong> Reject request when amount is zero or negative — Error: &#34;Invoice amount must be positive&#34;. (Source: `billing-service-dotnet/BillingController.cs:29`).</p>
+  </details>
+  
+  <details>
+    <summary>Q4. What condition triggers business rule `BR-002` in `fraud-service-fastapi`?</summary>
+    <p><strong>Answer:</strong> Reject request when payload.amount exceeds 100000 — Error: &#34;Exceeds single-transaction threshold&#34;. (Source: `fraud-service-fastapi/main.py:30`).</p>
+  </details>
+  
+  <details>
+    <summary>Q5. What condition triggers business rule `BR-003` in `fraud-service-fastapi`?</summary>
+    <p><strong>Answer:</strong> Input field `order_id` (str) must satisfy `min_length=4`. (Source: `fraud-service-fastapi/main.py:11`).</p>
+  </details>
+  
+  <details>
+    <summary>Q6. What state transition is defined for entity `orders`?</summary>
+    <p><strong>Answer:</strong> `SETTLED` → `ARCHIVED` triggered by `SQL UPDATE in infra/schema.sql`.</p>
+  </details>
+  
+  <details>
+    <summary>Q7. What is the primary business capability of module `order-service-spring`?</summary>
+    <p><strong>Answer:</strong> Order Capture &amp; Settlement Orchestration.</p>
+  </details>
+  
+  <details>
+    <summary>Q8. What is the primary business capability of module `fraud-service-fastapi`?</summary>
+    <p><strong>Answer:</strong> Automated Fraud Scoring &amp; Risk Verdicting.</p>
+  </details>
+  
+</div>
+</body>
+</html>

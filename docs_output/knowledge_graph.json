@@ -1,0 +1,3578 @@
+{
+  "affected_modules": [
+    "billing-service-dotnet",
+    "fraud-service-fastapi",
+    "gateway-go",
+    "infra",
+    "order-service-spring",
+    "root",
+    "web-portal-nextjs"
+  ],
+  "commit_sequence": [],
+  "commit_time_iso": "1970-01-01T00:00:00Z",
+  "edges": [
+    {
+      "edge_type": "INHERITS_FROM",
+      "resolved": false,
+      "source": "class:billing-service-dotnet/BillingController.cs:BillingController",
+      "target": "class:ref:ControllerBase"
+    },
+    {
+      "edge_type": "INHERITS_FROM",
+      "resolved": false,
+      "source": "class:billing-service-dotnet/BillingController.cs:BillingDbContext",
+      "target": "class:ref:DbContext"
+    },
+    {
+      "edge_type": "INHERITS_FROM",
+      "resolved": false,
+      "source": "class:fraud-service-fastapi/main.py:FraudCheckRequest",
+      "target": "class:ref:BaseModel"
+    },
+    {
+      "edge_type": "INHERITS_FROM",
+      "resolved": false,
+      "source": "class:gateway-go/main.go:Class_9",
+      "target": "class:ref:gorm.Model"
+    },
+    {
+      "edge_type": "INHERITS_FROM",
+      "resolved": false,
+      "source": "class:gateway-go/main.go:RouteAudit",
+      "target": "class:ref:gorm.Model"
+    },
+    {
+      "edge_type": "DEPENDS_ON_CONTAINER",
+      "source": "container:billing-service-dotnet",
+      "target": "container:postgres"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "container:billing-service-dotnet",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BUILT_FROM_IMAGE",
+      "image_sha256": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "source": "container:billing-service-dotnet",
+      "stage": "stage_0",
+      "target": "image:mcr.microsoft.com/dotnet/aspnet:8.0@sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "container:billing-service-dotnet",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "DEPENDS_ON_CONTAINER",
+      "source": "container:fraud-service-fastapi",
+      "target": "container:kafka"
+    },
+    {
+      "edge_type": "DEPENDS_ON_CONTAINER",
+      "source": "container:fraud-service-fastapi",
+      "target": "container:postgres"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "container:fraud-service-fastapi",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BUILT_FROM_IMAGE",
+      "image_sha256": "",
+      "source": "container:fraud-service-fastapi",
+      "stage": "stage_0",
+      "target": "image:python:3.11-slim"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "container:fraud-service-fastapi",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "DEPENDS_ON_CONTAINER",
+      "source": "container:gateway-go",
+      "target": "container:fraud-service-fastapi"
+    },
+    {
+      "edge_type": "DEPENDS_ON_CONTAINER",
+      "source": "container:gateway-go",
+      "target": "container:order-service-spring"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "container:gateway-go",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BUILT_FROM_IMAGE",
+      "image_sha256": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "source": "container:gateway-go",
+      "stage": "stage_0",
+      "target": "image:golang:1.22-alpine@sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "container:gateway-go",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "BUILT_FROM_IMAGE",
+      "image_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": "container:kafka",
+      "target": "image:bitnami/kafka:3.7@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "edge_type": "DEPENDS_ON_CONTAINER",
+      "source": "container:order-service-spring",
+      "target": "container:kafka"
+    },
+    {
+      "edge_type": "DEPENDS_ON_CONTAINER",
+      "source": "container:order-service-spring",
+      "target": "container:postgres"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "container:order-service-spring",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BUILT_FROM_IMAGE",
+      "image_sha256": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "source": "container:order-service-spring",
+      "stage": "runtime",
+      "target": "image:eclipse-temurin:21-jre-alpine@sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "edge_type": "BUILT_FROM_IMAGE",
+      "image_sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "source": "container:order-service-spring",
+      "stage": "builder",
+      "target": "image:maven:3.9-eclipse-temurin-21@sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "container:order-service-spring",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "BUILT_FROM_IMAGE",
+      "image_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "container:postgres",
+      "target": "image:postgres:16-alpine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "edge_type": "DEPENDS_ON_CONTAINER",
+      "source": "container:web-portal-nextjs",
+      "target": "container:gateway-go"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "container:web-portal-nextjs",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BUILT_FROM_IMAGE",
+      "image_sha256": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "source": "container:web-portal-nextjs",
+      "stage": "stage_0",
+      "target": "image:node:20-alpine@sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "container:web-portal-nextjs",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:BillingController",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:BillingController",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:BillingDbContext",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:BillingDbContext",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:Class_9",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:Class_9",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:FraudCheckRequest",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:FraudCheckRequest",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:OrderEntity",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:OrderEntity",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:RouteAudit",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:RouteAudit",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:archive_settled_orders",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:archive_settled_orders",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:fraud_assessments",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:fraud_assessments",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "db:orders",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "db:orders",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "HANDLES_ROUTE",
+      "source": "endpoint:GET:/health",
+      "target": "fn:gateway-go/main.go:HealthCheck:15"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "endpoint:GET:/health",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "endpoint:GET:/health",
+      "target": "layer:Middle_Tier_API"
+    },
+    {
+      "edge_type": "HANDLES_ROUTE",
+      "source": "endpoint:POST:/api/billing/invoice",
+      "target": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "endpoint:POST:/api/billing/invoice",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "endpoint:POST:/api/billing/invoice",
+      "target": "layer:Middle_Tier_API"
+    },
+    {
+      "edge_type": "HANDLES_ROUTE",
+      "source": "endpoint:POST:/v1/checkout",
+      "target": "fn:gateway-go/main.go:RouteCheckout:20"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "endpoint:POST:/v1/checkout",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "endpoint:POST:/v1/checkout",
+      "target": "layer:Middle_Tier_API"
+    },
+    {
+      "edge_type": "HANDLES_ROUTE",
+      "source": "endpoint:POST:/v1/fraud/evaluate",
+      "target": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "endpoint:POST:/v1/fraud/evaluate",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "endpoint:POST:/v1/fraud/evaluate",
+      "target": "layer:Middle_Tier_API"
+    },
+    {
+      "edge_type": "HANDLES_ROUTE",
+      "source": "endpoint:POST:/v1/orders/submit",
+      "target": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:24"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "endpoint:POST:/v1/orders/submit",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "endpoint:POST:/v1/orders/submit",
+      "target": "layer:Middle_Tier_API"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:dotnet:MassTransit",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:dotnet:Microsoft.EntityFrameworkCore",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:go:github.com/gin-gonic/gin",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:go:gorm.io/gorm",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:maven:org.springframework.boot:spring-boot-starter-web",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:maven:org.springframework.kafka:spring-kafka",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:npm:axios",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:npm:next",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:npm:react",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:pip:celery==5.4.0",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:pip:fastapi==0.115.0",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:pip:pydantic==2.9.2",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "ext:pip:sqlalchemy==2.0.35",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "class:billing-service-dotnet/BillingController.cs:BillingController"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "class:billing-service-dotnet/BillingController.cs:BillingDbContext"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "ext:import:using Microsoft.AspNetCore.Authorization;"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "ext:import:using Microsoft.AspNetCore.Mvc;"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "ext:import:using Microsoft.EntityFrameworkCore;"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "fn:billing-service-dotnet/BillingController.cs:BillingController:20"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "file:billing-service-dotnet/BillingController.cs",
+      "target": "rule:BR-001"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:billing-service-dotnet/BillingService.csproj",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:billing-service-dotnet/BillingService.csproj",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:domain_glossary.yaml",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:domain_glossary.yaml",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "class:fraud-service-fastapi/main.py:FraudAssessment"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "class:fraud-service-fastapi/main.py:FraudCheckRequest"
+    },
+    {
+      "edge_type": "READS_TABLE",
+      "line": 5,
+      "operation": "SELECT",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "db:celery"
+    },
+    {
+      "edge_type": "READS_TABLE",
+      "line": 3,
+      "operation": "SELECT",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "db:fastapi"
+    },
+    {
+      "edge_type": "READS_TABLE",
+      "line": 4,
+      "operation": "SELECT",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "db:pydantic"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "ext:import:from celery import shared_task"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "ext:import:from fastapi import FastAPI, Depends, HTTPException"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "ext:import:from pydantic import BaseModel, Field"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "fn:fraud-service-fastapi/main.py:compute_risk_score:38"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "fn:fraud-service-fastapi/main.py:get_current_user:23"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "fn:fraud-service-fastapi/main.py:publish_verdict_task:46"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "rule:BR-002"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "rule:BR-003"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "rule:BR-004"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "file:fraud-service-fastapi/main.py",
+      "target": "rule:BR-005"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:gateway-go/main.go",
+      "target": "class:gateway-go/main.go:Class_9"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:gateway-go/main.go",
+      "target": "class:gateway-go/main.go:RouteAudit"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:gateway-go/main.go",
+      "target": "ext:import:\"github.com/gin-gonic/gin\""
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:gateway-go/main.go",
+      "target": "ext:import:\"gorm.io/gorm\""
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:gateway-go/main.go",
+      "target": "ext:import:\"net/http\""
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:gateway-go/main.go",
+      "target": "ext:import:import (\n\t\"net/http\"\n\t\"github.com/gin-gonic/gin\"\n\t\"gorm.io/gorm\"\n)"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:gateway-go/main.go",
+      "target": "fn:gateway-go/main.go:HealthCheck:15"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:gateway-go/main.go",
+      "target": "fn:gateway-go/main.go:RouteCheckout:20"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:gateway-go/main.go",
+      "target": "fn:gateway-go/main.go:main:25"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:gateway-go/main.go",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:gateway-go/main.go",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:infra/deploy.sh",
+      "target": "fn:infra/deploy.sh:deploy_stack:4"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:infra/oci_export/manifest.json",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:infra/oci_export/manifest.json",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:infra/schema.sql",
+      "target": "class:infra/schema.sql:Class_1"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:infra/schema.sql",
+      "target": "class:infra/schema.sql:Class_8"
+    },
+    {
+      "edge_type": "WRITES_TABLE",
+      "line": 16,
+      "operation": "UPDATE",
+      "source": "file:infra/schema.sql",
+      "target": "db:orders"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:infra/schema.sql",
+      "target": "fn:infra/schema.sql:anon_14:14"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:infra/schema.sql",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:infra/schema.sql",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:order-service-spring/pom.xml",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:order-service-spring/pom.xml",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "class:order-service-spring/src/main/java/com/fintech/order/OrderController.java:OrderController"
+    },
+    {
+      "edge_type": "READS_TABLE",
+      "line": 34,
+      "operation": "SELECT",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "db:Kafka."
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "ext:import:import jakarta.validation.Valid;"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "ext:import:import org.springframework.kafka.annotation.KafkaListener;"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "ext:import:import org.springframework.security.access.prepost.PreAuthorize;"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "ext:import:import org.springframework.web.bind.annotation.*;"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:OrderController:17"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:onFraudVerdict:36"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:24"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "target": "rule:BR-006"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "class:order-service-spring/src/main/java/com/fintech/order/OrderService.java:OrderEntity"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "class:order-service-spring/src/main/java/com/fintech/order/OrderService.java:OrderService"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "ext:import:import jakarta.persistence.Entity;"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "ext:import:import jakarta.persistence.Table;"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "ext:import:import org.springframework.stereotype.Service;"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:27"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:web-portal-nextjs/package.json",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:web-portal-nextjs/package.json",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "resolved": false,
+      "source": "file:web-portal-nextjs/src/CheckoutPage.tsx",
+      "target": "ext:import:import React, { useState } from \"react\";"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:web-portal-nextjs/src/CheckoutPage.tsx",
+      "target": "fn:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:3"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "file:web-portal-nextjs/src/CheckoutPage.tsx",
+      "target": "fn:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:6"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "file:web-portal-nextjs/src/CheckoutPage.tsx",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "file:web-portal-nextjs/src/CheckoutPage.tsx",
+      "target": "layer:Frontend"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:billing-service-dotnet/BillingController.cs:BillingController:20",
+      "target": "stmt:billing-service-dotnet/BillingController.cs:BillingController:22:1"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25",
+      "target": "fn:ref:BadRequest"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 3,
+      "resolved": false,
+      "source": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25",
+      "target": "fn:ref:Ok"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 2,
+      "resolved": false,
+      "source": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25",
+      "target": "fn:ref:_db.SaveChanges"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25",
+      "target": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:29:1"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 2,
+      "source": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25",
+      "target": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:31:2"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 3,
+      "source": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25",
+      "target": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:33:3"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 4,
+      "source": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25",
+      "target": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:34:4"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:fraud-service-fastapi/main.py:compute_risk_score:38",
+      "target": "stmt:fraud-service-fastapi/main.py:compute_risk_score:40:1"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 2,
+      "source": "fn:fraud-service-fastapi/main.py:compute_risk_score:38",
+      "target": "stmt:fraud-service-fastapi/main.py:compute_risk_score:41:2"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 3,
+      "source": "fn:fraud-service-fastapi/main.py:compute_risk_score:38",
+      "target": "stmt:fraud-service-fastapi/main.py:compute_risk_score:42:3"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 2,
+      "resolved": true,
+      "source": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28",
+      "target": "fn:fraud-service-fastapi/main.py:compute_risk_score:38"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28",
+      "target": "fn:ref:HTTPException"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28",
+      "target": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:30:1"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 2,
+      "source": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28",
+      "target": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:31:2"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 3,
+      "source": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28",
+      "target": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:32:3"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 4,
+      "source": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28",
+      "target": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:35:4"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:fraud-service-fastapi/main.py:get_current_user:23",
+      "target": "stmt:fraud-service-fastapi/main.py:get_current_user:24:1"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:fraud-service-fastapi/main.py:publish_verdict_task:46",
+      "target": "fn:ref:kafka_producer.publish"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:fraud-service-fastapi/main.py:publish_verdict_task:46",
+      "target": "stmt:fraud-service-fastapi/main.py:publish_verdict_task:49:1"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:gateway-go/main.go:HealthCheck:15",
+      "target": "fn:ref:c.JSON"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 2,
+      "resolved": false,
+      "source": "fn:gateway-go/main.go:RouteCheckout:20",
+      "target": "fn:ref:c.JSON"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:gateway-go/main.go:RouteCheckout:20",
+      "target": "fn:ref:http.Post"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:gateway-go/main.go:main:25",
+      "target": "fn:ref:gin.Default"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 2,
+      "resolved": false,
+      "source": "fn:gateway-go/main.go:main:25",
+      "target": "fn:ref:r.GET"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 3,
+      "resolved": false,
+      "source": "fn:gateway-go/main.go:main:25",
+      "target": "fn:ref:r.POST"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 4,
+      "resolved": false,
+      "source": "fn:gateway-go/main.go:main:25",
+      "target": "fn:ref:r.Run"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:infra/deploy.sh:deploy_stack:4",
+      "target": "fn:ref:docker compose up -d --build"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:OrderController:17",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:OrderController:18:1"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": true,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:onFraudVerdict:36",
+      "target": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:27"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:onFraudVerdict:36",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:onFraudVerdict:38:1"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": true,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:24",
+      "target": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:24",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:27:1"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 2,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:24",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:28:2"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 3,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:24",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:30:3"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 2,
+      "resolved": false,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19",
+      "target": "fn:ref:kafkaTemplate.send"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19",
+      "target": "fn:ref:orderRepository.save"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:20:1"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 2,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:21:2"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 3,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:22:3"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 4,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:23:4"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 5,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:24:5"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:27",
+      "target": "fn:ref:orderRepository.updateStatus"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:27",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:28:1"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 2,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:27",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:29:2"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 3,
+      "source": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:27",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:31:3"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:3",
+      "target": "fn:ref:useState"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 2,
+      "source": "fn:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:3",
+      "target": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:14:2"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:3",
+      "target": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:4:1"
+    },
+    {
+      "edge_type": "CALLS_ENDPOINT",
+      "line": 7,
+      "source": "fn:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:6",
+      "target": "endpoint:POST:/v1/checkout"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 1,
+      "resolved": false,
+      "source": "fn:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:6",
+      "target": "fn:ref:fetch"
+    },
+    {
+      "edge_type": "CALLS",
+      "order": 2,
+      "resolved": false,
+      "source": "fn:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:6",
+      "target": "fn:ref:res.json"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 2,
+      "source": "fn:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:6",
+      "target": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:11:2"
+    },
+    {
+      "edge_type": "HAS_STATEMENT",
+      "order": 1,
+      "source": "fn:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:6",
+      "target": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:7:1"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "infra:kubernetes:Deployment:order-service-deployment",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "infra:kubernetes:Deployment:order-service-deployment",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "infra:kubernetes:Service:order-service-svc",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "infra:kubernetes:Service:order-service-svc",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "infra:terraform:aws_db_instance:fintech_postgres",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "infra:terraform:aws_db_instance:fintech_postgres",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "infra:terraform:aws_eks_cluster:fintech_cluster",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "infra:terraform:aws_eks_cluster:fintech_cluster",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "PACKAGED_IN_CONTAINER",
+      "source": "module:billing-service-dotnet",
+      "target": "container:billing-service-dotnet"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:billing-service-dotnet",
+      "target": "db:BillingController"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:billing-service-dotnet",
+      "target": "db:BillingDbContext"
+    },
+    {
+      "edge_type": "EXPOSES_ENDPOINT",
+      "source": "module:billing-service-dotnet",
+      "target": "endpoint:POST:/api/billing/invoice"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:billing-service-dotnet",
+      "target": "ext:dotnet:MassTransit"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:billing-service-dotnet",
+      "target": "ext:dotnet:Microsoft.EntityFrameworkCore"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:billing-service-dotnet",
+      "target": "file:billing-service-dotnet/BillingController.cs"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:billing-service-dotnet",
+      "target": "file:billing-service-dotnet/BillingService.csproj"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:billing-service-dotnet",
+      "target": "file:billing-service-dotnet/Dockerfile"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:billing-service-dotnet",
+      "target": "uc:UC-001"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:billing-service-dotnet",
+      "target": "uc:UC-009"
+    },
+    {
+      "edge_type": "PACKAGED_IN_CONTAINER",
+      "source": "module:fraud-service-fastapi",
+      "target": "container:fraud-service-fastapi"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:fraud-service-fastapi",
+      "target": "db:FraudCheckRequest"
+    },
+    {
+      "edge_type": "EXPOSES_ENDPOINT",
+      "source": "module:fraud-service-fastapi",
+      "target": "endpoint:POST:/v1/fraud/evaluate"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:fraud-service-fastapi",
+      "target": "ext:pip:celery==5.4.0"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:fraud-service-fastapi",
+      "target": "ext:pip:fastapi==0.115.0"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:fraud-service-fastapi",
+      "target": "ext:pip:pydantic==2.9.2"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:fraud-service-fastapi",
+      "target": "ext:pip:sqlalchemy==2.0.35"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:fraud-service-fastapi",
+      "target": "file:fraud-service-fastapi/Dockerfile"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:fraud-service-fastapi",
+      "target": "file:fraud-service-fastapi/main.py"
+    },
+    {
+      "edge_type": "CONSUMES_EVENT",
+      "source": "module:fraud-service-fastapi",
+      "target": "topic:celery.publish_verdict_task"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:fraud-service-fastapi",
+      "target": "uc:UC-002"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:fraud-service-fastapi",
+      "target": "uc:UC-003"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:fraud-service-fastapi",
+      "target": "uc:UC-010"
+    },
+    {
+      "edge_type": "PACKAGED_IN_CONTAINER",
+      "source": "module:gateway-go",
+      "target": "container:gateway-go"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:gateway-go",
+      "target": "db:Class_9"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:gateway-go",
+      "target": "db:RouteAudit"
+    },
+    {
+      "edge_type": "EXPOSES_ENDPOINT",
+      "source": "module:gateway-go",
+      "target": "endpoint:GET:/health"
+    },
+    {
+      "edge_type": "EXPOSES_ENDPOINT",
+      "source": "module:gateway-go",
+      "target": "endpoint:POST:/v1/checkout"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:gateway-go",
+      "target": "ext:go:github.com/gin-gonic/gin"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:gateway-go",
+      "target": "ext:go:gorm.io/gorm"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:gateway-go",
+      "target": "file:gateway-go/Dockerfile"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:gateway-go",
+      "target": "file:gateway-go/main.go"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:gateway-go",
+      "target": "uc:UC-004"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:gateway-go",
+      "target": "uc:UC-005"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:gateway-go",
+      "target": "uc:UC-011"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:infra",
+      "target": "db:archive_settled_orders"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:infra",
+      "target": "db:fraud_assessments"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:infra",
+      "target": "db:orders"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:infra",
+      "target": "file:infra/deploy.sh"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:infra",
+      "target": "file:infra/deployment.yaml"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:infra",
+      "target": "file:infra/main.tf"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:infra",
+      "target": "file:infra/oci_export/manifest.json"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:infra",
+      "target": "file:infra/schema.sql"
+    },
+    {
+      "edge_type": "PROVISIONS_INFRA",
+      "source": "module:infra",
+      "target": "infra:kubernetes:Deployment:order-service-deployment"
+    },
+    {
+      "edge_type": "PROVISIONS_INFRA",
+      "source": "module:infra",
+      "target": "infra:kubernetes:Service:order-service-svc"
+    },
+    {
+      "edge_type": "PROVISIONS_INFRA",
+      "source": "module:infra",
+      "target": "infra:terraform:aws_db_instance:fintech_postgres"
+    },
+    {
+      "edge_type": "PROVISIONS_INFRA",
+      "source": "module:infra",
+      "target": "infra:terraform:aws_eks_cluster:fintech_cluster"
+    },
+    {
+      "edge_type": "PACKAGED_IN_CONTAINER",
+      "source": "module:order-service-spring",
+      "target": "container:order-service-spring"
+    },
+    {
+      "edge_type": "MAPS_TO_TABLE",
+      "source": "module:order-service-spring",
+      "target": "db:OrderEntity"
+    },
+    {
+      "edge_type": "EXPOSES_ENDPOINT",
+      "source": "module:order-service-spring",
+      "target": "endpoint:POST:/v1/orders/submit"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:order-service-spring",
+      "target": "ext:maven:org.springframework.boot:spring-boot-starter-web"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:order-service-spring",
+      "target": "ext:maven:org.springframework.kafka:spring-kafka"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:order-service-spring",
+      "target": "file:order-service-spring/Dockerfile"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:order-service-spring",
+      "target": "file:order-service-spring/pom.xml"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:order-service-spring",
+      "target": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:order-service-spring",
+      "target": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java"
+    },
+    {
+      "edge_type": "CONSUMES_EVENT",
+      "source": "module:order-service-spring",
+      "target": "topic:fraud.verdicts"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:order-service-spring",
+      "target": "uc:UC-006"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:order-service-spring",
+      "target": "uc:UC-007"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:order-service-spring",
+      "target": "uc:UC-012"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:root",
+      "target": "file:docker-compose.yml"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:root",
+      "target": "file:domain_glossary.yaml"
+    },
+    {
+      "edge_type": "PACKAGED_IN_CONTAINER",
+      "source": "module:web-portal-nextjs",
+      "target": "container:web-portal-nextjs"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:web-portal-nextjs",
+      "target": "ext:npm:axios"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:web-portal-nextjs",
+      "target": "ext:npm:next"
+    },
+    {
+      "edge_type": "IMPORTS",
+      "source": "module:web-portal-nextjs",
+      "target": "ext:npm:react"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:web-portal-nextjs",
+      "target": "file:web-portal-nextjs/Dockerfile"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:web-portal-nextjs",
+      "target": "file:web-portal-nextjs/package.json"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "module:web-portal-nextjs",
+      "target": "file:web-portal-nextjs/src/CheckoutPage.tsx"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:web-portal-nextjs",
+      "target": "uc:UC-008"
+    },
+    {
+      "edge_type": "IMPLEMENTS_USE_CASE",
+      "source": "module:web-portal-nextjs",
+      "target": "uc:UC-013"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "hierarchy:Configuration"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "layer:Configuration_Infra"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "layer:Data_Persistence"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "layer:Enterprise_Messaging"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "layer:Frontend"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "layer:Middle_Tier_API"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "module:billing-service-dotnet"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "module:fraud-service-fastapi"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "module:gateway-go"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "module:infra"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "module:order-service-spring"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "module:root"
+    },
+    {
+      "edge_type": "CONTAINS",
+      "source": "repo:sample_repo",
+      "target": "module:web-portal-nextjs"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "rule:BR-001",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "rule:BR-002",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "rule:BR-003",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "rule:BR-004",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "rule:BR-005",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "rule:BR-006",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:29:1",
+      "target": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:31:2"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:31:2",
+      "target": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:33:3"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:33:3",
+      "target": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:34:4"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:fraud-service-fastapi/main.py:compute_risk_score:40:1",
+      "target": "stmt:fraud-service-fastapi/main.py:compute_risk_score:41:2"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:fraud-service-fastapi/main.py:compute_risk_score:41:2",
+      "target": "stmt:fraud-service-fastapi/main.py:compute_risk_score:42:3"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:30:1",
+      "target": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:31:2"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:31:2",
+      "target": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:32:3"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:32:3",
+      "target": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:35:4"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:27:1",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:28:2"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:28:2",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:30:3"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:20:1",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:21:2"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:21:2",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:22:3"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:22:3",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:23:4"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:23:4",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:24:5"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:28:1",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:29:2"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:29:2",
+      "target": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:31:3"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:4:1",
+      "target": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:14:2"
+    },
+    {
+      "edge_type": "NEXT_STATEMENT",
+      "source": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:7:1",
+      "target": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:11:2"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "topic:celery.publish_verdict_task",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "topic:celery.publish_verdict_task",
+      "target": "layer:Enterprise_Messaging"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "topic:fraud.verdicts",
+      "target": "hierarchy:Data"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "topic:fraud.verdicts",
+      "target": "layer:Enterprise_Messaging"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-001",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-001",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "uc:UC-001",
+      "target": "rule:BR-001"
+    },
+    {
+      "edge_type": "CALLS_API",
+      "source": "uc:UC-002",
+      "target": "ext:api:HTTPException"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-002",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-002",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "uc:UC-002",
+      "target": "rule:BR-002"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "uc:UC-002",
+      "target": "rule:BR-003"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "uc:UC-002",
+      "target": "rule:BR-004"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "uc:UC-002",
+      "target": "rule:BR-005"
+    },
+    {
+      "edge_type": "PUBLISHES_EVENT",
+      "source": "uc:UC-002",
+      "target": "topic:publish_verdict_task.delay"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-003",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-003",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "PUBLISHES_EVENT",
+      "source": "uc:UC-003",
+      "target": "topic:kafka_producer.publish"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-004",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-004",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "CALLS_API",
+      "source": "uc:UC-005",
+      "target": "ext:api:http.Post"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-005",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-005",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-006",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-006",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "ENFORCES_RULE",
+      "source": "uc:UC-006",
+      "target": "rule:BR-006"
+    },
+    {
+      "edge_type": "PUBLISHES_EVENT",
+      "source": "uc:UC-006",
+      "target": "topic:kafkaTemplate.send"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-007",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-007",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "CALLS_API",
+      "source": "uc:UC-008",
+      "target": "ext:api:fetch"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-008",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-008",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-009",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-009",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-010",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-010",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-011",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-011",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-012",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-012",
+      "target": "layer:Business_Service"
+    },
+    {
+      "edge_type": "IN_HIERARCHY",
+      "source": "uc:UC-013",
+      "target": "hierarchy:Business"
+    },
+    {
+      "edge_type": "BELONGS_TO_LAYER",
+      "source": "uc:UC-013",
+      "target": "layer:Business_Service"
+    }
+  ],
+  "git_head_sha": "UNTRACKED_OR_NO_GIT",
+  "master_sha256": "31e2db86dafb214a75c442df1f33968e048e4af6a17f45a03bdb8d8f444e5608",
+  "nodes": [
+    {
+      "id": "class:billing-service-dotnet/BillingController.cs:BillingController",
+      "kind": "class",
+      "label": "BillingController",
+      "node_type": "ClassOrComponent",
+      "stereotypes": [
+        "ORM_Entity"
+      ]
+    },
+    {
+      "id": "class:billing-service-dotnet/BillingController.cs:BillingDbContext",
+      "kind": "class",
+      "label": "BillingDbContext",
+      "node_type": "ClassOrComponent",
+      "stereotypes": [
+        "ORM_Entity"
+      ]
+    },
+    {
+      "id": "class:fraud-service-fastapi/main.py:FraudAssessment",
+      "kind": "class",
+      "label": "FraudAssessment",
+      "node_type": "ClassOrComponent",
+      "stereotypes": []
+    },
+    {
+      "id": "class:fraud-service-fastapi/main.py:FraudCheckRequest",
+      "kind": "class",
+      "label": "FraudCheckRequest",
+      "node_type": "ClassOrComponent",
+      "stereotypes": [
+        "ORM_Entity"
+      ]
+    },
+    {
+      "id": "class:gateway-go/main.go:Class_9",
+      "kind": "class",
+      "label": "Class_9",
+      "node_type": "ClassOrComponent",
+      "stereotypes": [
+        "ORM_Entity"
+      ]
+    },
+    {
+      "id": "class:gateway-go/main.go:RouteAudit",
+      "kind": "class",
+      "label": "RouteAudit",
+      "node_type": "ClassOrComponent",
+      "stereotypes": [
+        "ORM_Entity"
+      ]
+    },
+    {
+      "id": "class:infra/schema.sql:Class_1",
+      "kind": "class",
+      "label": "Class_1",
+      "node_type": "ClassOrComponent",
+      "stereotypes": []
+    },
+    {
+      "id": "class:infra/schema.sql:Class_8",
+      "kind": "class",
+      "label": "Class_8",
+      "node_type": "ClassOrComponent",
+      "stereotypes": []
+    },
+    {
+      "id": "class:order-service-spring/src/main/java/com/fintech/order/OrderController.java:OrderController",
+      "kind": "class",
+      "label": "OrderController",
+      "node_type": "ClassOrComponent",
+      "stereotypes": [
+        "API_Controller"
+      ]
+    },
+    {
+      "id": "class:order-service-spring/src/main/java/com/fintech/order/OrderService.java:OrderEntity",
+      "kind": "class",
+      "label": "OrderEntity",
+      "node_type": "ClassOrComponent",
+      "stereotypes": [
+        "ORM_Entity"
+      ]
+    },
+    {
+      "id": "class:order-service-spring/src/main/java/com/fintech/order/OrderService.java:OrderService",
+      "kind": "class",
+      "label": "OrderService",
+      "node_type": "ClassOrComponent",
+      "stereotypes": [
+        "Service_Layer"
+      ]
+    },
+    {
+      "id": "class:ref:BaseModel",
+      "label": "BaseModel",
+      "node_type": "ClassOrComponent"
+    },
+    {
+      "id": "class:ref:ControllerBase",
+      "label": "ControllerBase",
+      "node_type": "ClassOrComponent"
+    },
+    {
+      "id": "class:ref:DbContext",
+      "label": "DbContext",
+      "node_type": "ClassOrComponent"
+    },
+    {
+      "id": "class:ref:gorm.Model",
+      "label": "gorm.Model",
+      "node_type": "ClassOrComponent"
+    },
+    {
+      "dockerfile": "billing-service-dotnet/Dockerfile",
+      "id": "container:billing-service-dotnet",
+      "label": "billing-service-dotnet",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "DockerContainer",
+      "sha256": "6d3636cc6bf5ce419b57a614668eb6b6bee1a751587d8384474e1d408ea07fb8"
+    },
+    {
+      "dockerfile": "fraud-service-fastapi/Dockerfile",
+      "id": "container:fraud-service-fastapi",
+      "label": "fraud-service-fastapi",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "DockerContainer",
+      "sha256": "4494f1b2225c8e7bb48cb6d87a65437ee0137eacd96f12fc9dd1ee496f30ddbb"
+    },
+    {
+      "dockerfile": "gateway-go/Dockerfile",
+      "id": "container:gateway-go",
+      "label": "gateway-go",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "DockerContainer",
+      "sha256": "440d1e63d4066167a7274619aea9f580091c09b3b40a75764f0ad586969e0a45"
+    },
+    {
+      "id": "container:kafka",
+      "label": "kafka",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "DockerContainer"
+    },
+    {
+      "dockerfile": "order-service-spring/Dockerfile",
+      "id": "container:order-service-spring",
+      "label": "order-service-spring",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "DockerContainer",
+      "sha256": "6a07629ceea84d1145224e00862c14a99e4126bce6b394f9d1a6ce916e26649c"
+    },
+    {
+      "id": "container:postgres",
+      "label": "postgres",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "DockerContainer"
+    },
+    {
+      "dockerfile": "web-portal-nextjs/Dockerfile",
+      "id": "container:web-portal-nextjs",
+      "label": "web-portal-nextjs",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "DockerContainer",
+      "sha256": "91f8f9fd71b37514b32bce2c2a5ecdaa145f7d70d6d1878cf6d08b6dd374326c"
+    },
+    {
+      "id": "db:BillingController",
+      "kind": "entity",
+      "label": "BillingController",
+      "node_type": "DatabaseEntity",
+      "table_name": "billingcontroller"
+    },
+    {
+      "id": "db:BillingDbContext",
+      "kind": "entity",
+      "label": "BillingDbContext",
+      "node_type": "DatabaseEntity",
+      "table_name": "billingdbcontext"
+    },
+    {
+      "id": "db:Class_9",
+      "kind": "entity",
+      "label": "Class_9",
+      "node_type": "DatabaseEntity",
+      "table_name": "class_9"
+    },
+    {
+      "id": "db:FraudCheckRequest",
+      "kind": "entity",
+      "label": "FraudCheckRequest",
+      "node_type": "DatabaseEntity",
+      "table_name": "fraudcheckrequest"
+    },
+    {
+      "id": "db:Kafka.",
+      "kind": "table",
+      "label": "Kafka.",
+      "node_type": "DatabaseEntity",
+      "table_name": "Kafka."
+    },
+    {
+      "id": "db:OrderEntity",
+      "kind": "entity",
+      "label": "OrderEntity",
+      "node_type": "DatabaseEntity",
+      "table_name": "orderentity"
+    },
+    {
+      "id": "db:RouteAudit",
+      "kind": "entity",
+      "label": "RouteAudit",
+      "node_type": "DatabaseEntity",
+      "table_name": "routeaudit"
+    },
+    {
+      "id": "db:archive_settled_orders",
+      "kind": "procedure",
+      "label": "archive_settled_orders",
+      "node_type": "DatabaseEntity",
+      "table_name": "archive_settled_orders"
+    },
+    {
+      "id": "db:celery",
+      "kind": "table",
+      "label": "celery",
+      "node_type": "DatabaseEntity",
+      "table_name": "celery"
+    },
+    {
+      "id": "db:fastapi",
+      "kind": "table",
+      "label": "fastapi",
+      "node_type": "DatabaseEntity",
+      "table_name": "fastapi"
+    },
+    {
+      "id": "db:fraud_assessments",
+      "kind": "table",
+      "label": "fraud_assessments",
+      "node_type": "DatabaseEntity",
+      "table_name": "fraud_assessments"
+    },
+    {
+      "id": "db:orders",
+      "kind": "table",
+      "label": "orders",
+      "node_type": "DatabaseEntity",
+      "table_name": "orders"
+    },
+    {
+      "id": "db:pydantic",
+      "kind": "table",
+      "label": "pydantic",
+      "node_type": "DatabaseEntity",
+      "table_name": "pydantic"
+    },
+    {
+      "framework": "Gin",
+      "id": "endpoint:GET:/health",
+      "label": "GET /health",
+      "node_type": "APIEndpoint"
+    },
+    {
+      "framework": "ASP.NET Core",
+      "id": "endpoint:POST:/api/billing/invoice",
+      "label": "POST /api/billing/invoice",
+      "node_type": "APIEndpoint"
+    },
+    {
+      "framework": "Gin",
+      "id": "endpoint:POST:/v1/checkout",
+      "label": "POST /v1/checkout",
+      "node_type": "APIEndpoint"
+    },
+    {
+      "framework": "FastAPI",
+      "id": "endpoint:POST:/v1/fraud/evaluate",
+      "label": "POST /v1/fraud/evaluate",
+      "node_type": "APIEndpoint"
+    },
+    {
+      "framework": "Spring Boot",
+      "id": "endpoint:POST:/v1/orders/submit",
+      "label": "POST /v1/orders/submit",
+      "node_type": "APIEndpoint"
+    },
+    {
+      "id": "ext:api:HTTPException",
+      "label": "HTTPException",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:api:fetch",
+      "label": "fetch",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:api:http.Post",
+      "label": "http.Post",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "dotnet",
+      "id": "ext:dotnet:MassTransit",
+      "label": "MassTransit",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "dotnet",
+      "id": "ext:dotnet:Microsoft.EntityFrameworkCore",
+      "label": "Microsoft.EntityFrameworkCore",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "go",
+      "id": "ext:go:github.com/gin-gonic/gin",
+      "label": "github.com/gin-gonic/gin",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "go",
+      "id": "ext:go:gorm.io/gorm",
+      "label": "gorm.io/gorm",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:\"github.com/gin-gonic/gin\"",
+      "label": "\"github.com/gin-gonic/gin\"",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:\"gorm.io/gorm\"",
+      "label": "\"gorm.io/gorm\"",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:\"net/http\"",
+      "label": "\"net/http\"",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:from celery import shared_task",
+      "label": "from celery import shared_task",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:from fastapi import FastAPI, Depends, HTTPException",
+      "label": "from fastapi import FastAPI, Depends, HTTPException",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:from pydantic import BaseModel, Field",
+      "label": "from pydantic import BaseModel, Field",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import (\n\t\"net/http\"\n\t\"github.com/gin-gonic/gin\"\n\t\"gorm.io/gorm\"\n)",
+      "label": "import (\n\t\"net/http\"\n\t\"github.com/gin-gonic/gin\"\n\t\"gorm.io/gorm\"\n)",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import React, { useState } from \"react\";",
+      "label": "import React, { useState } from \"react\";",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import jakarta.persistence.Entity;",
+      "label": "import jakarta.persistence.Entity;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import jakarta.persistence.Table;",
+      "label": "import jakarta.persistence.Table;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import jakarta.validation.Valid;",
+      "label": "import jakarta.validation.Valid;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import org.springframework.kafka.annotation.KafkaListener;",
+      "label": "import org.springframework.kafka.annotation.KafkaListener;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import org.springframework.security.access.prepost.PreAuthorize;",
+      "label": "import org.springframework.security.access.prepost.PreAuthorize;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import org.springframework.stereotype.Service;",
+      "label": "import org.springframework.stereotype.Service;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:import org.springframework.web.bind.annotation.*;",
+      "label": "import org.springframework.web.bind.annotation.*;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:using Microsoft.AspNetCore.Authorization;",
+      "label": "using Microsoft.AspNetCore.Authorization;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:using Microsoft.AspNetCore.Mvc;",
+      "label": "using Microsoft.AspNetCore.Mvc;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "ext:import:using Microsoft.EntityFrameworkCore;",
+      "label": "using Microsoft.EntityFrameworkCore;",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "maven",
+      "id": "ext:maven:org.springframework.boot:spring-boot-starter-web",
+      "label": "org.springframework.boot:spring-boot-starter-web",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "maven",
+      "id": "ext:maven:org.springframework.kafka:spring-kafka",
+      "label": "org.springframework.kafka:spring-kafka",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "npm",
+      "id": "ext:npm:axios",
+      "label": "axios",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "npm",
+      "id": "ext:npm:next",
+      "label": "next",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "npm",
+      "id": "ext:npm:react",
+      "label": "react",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "pip",
+      "id": "ext:pip:celery==5.4.0",
+      "label": "celery==5.4.0",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "pip",
+      "id": "ext:pip:fastapi==0.115.0",
+      "label": "fastapi==0.115.0",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "pip",
+      "id": "ext:pip:pydantic==2.9.2",
+      "label": "pydantic==2.9.2",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "ecosystem": "pip",
+      "id": "ext:pip:sqlalchemy==2.0.35",
+      "label": "sqlalchemy==2.0.35",
+      "node_type": "ExternalDependency"
+    },
+    {
+      "id": "file:billing-service-dotnet/BillingController.cs",
+      "label": "billing-service-dotnet/BillingController.cs",
+      "language": "csharp",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "7b3c1df8e089783f6c76d0238db1917ead2e455d513519ca5755091e1ca34eb7"
+    },
+    {
+      "id": "file:billing-service-dotnet/BillingService.csproj",
+      "label": "billing-service-dotnet/BillingService.csproj",
+      "language": "xml",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "6de60f1177336e785551bed35185cdcd8ae0f1b1a0a65818c0f48bc70e890c9f"
+    },
+    {
+      "id": "file:billing-service-dotnet/Dockerfile",
+      "label": "billing-service-dotnet/Dockerfile",
+      "language": "dockerfile",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "6d3636cc6bf5ce419b57a614668eb6b6bee1a751587d8384474e1d408ea07fb8"
+    },
+    {
+      "id": "file:docker-compose.yml",
+      "label": "docker-compose.yml",
+      "language": "docker_compose",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "ca05637584012070a18e4e4f7840763cc8274e63c7bf543e7e6b629436f95dcc"
+    },
+    {
+      "id": "file:domain_glossary.yaml",
+      "label": "domain_glossary.yaml",
+      "language": "yaml",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "66cdfcbb9835684b3e03574fa5d9a8d6808b8bb03e08af9fbc18bd90e5e2ec0f"
+    },
+    {
+      "id": "file:fraud-service-fastapi/Dockerfile",
+      "label": "fraud-service-fastapi/Dockerfile",
+      "language": "dockerfile",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "4494f1b2225c8e7bb48cb6d87a65437ee0137eacd96f12fc9dd1ee496f30ddbb"
+    },
+    {
+      "id": "file:fraud-service-fastapi/main.py",
+      "label": "fraud-service-fastapi/main.py",
+      "language": "python",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "20cb014bfa2879a25ca74e7105fe15b099dee8f1944698e85d53e656cf18b015"
+    },
+    {
+      "id": "file:gateway-go/Dockerfile",
+      "label": "gateway-go/Dockerfile",
+      "language": "dockerfile",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "440d1e63d4066167a7274619aea9f580091c09b3b40a75764f0ad586969e0a45"
+    },
+    {
+      "id": "file:gateway-go/main.go",
+      "label": "gateway-go/main.go",
+      "language": "go",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "a847f82555f69d433a98daa11b0e154825185a163b0110e8ec036a68020bcc1a"
+    },
+    {
+      "id": "file:infra/deploy.sh",
+      "label": "infra/deploy.sh",
+      "language": "bash",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "299ccf43c250eae51613088d51bf42d472c0fb2cfa31be356f72eb51868163db"
+    },
+    {
+      "id": "file:infra/deployment.yaml",
+      "label": "infra/deployment.yaml",
+      "language": "yaml",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "6e05c7a7c92c8dca102b2ab812c6fa5cc075ce8b1d0c6c3a9a5244f04c49d1c1"
+    },
+    {
+      "id": "file:infra/main.tf",
+      "label": "infra/main.tf",
+      "language": "hcl",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "a6c067eaa57339074da78a6607b187d4f1b26fc5d49a11a9fb4e14476ed6cf9a"
+    },
+    {
+      "id": "file:infra/oci_export/manifest.json",
+      "label": "infra/oci_export/manifest.json",
+      "language": "json",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "fcf64975d03485690c710ba069fc795ef774612b73193459b44407e6bae2d85c"
+    },
+    {
+      "id": "file:infra/schema.sql",
+      "label": "infra/schema.sql",
+      "language": "sql",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "c0453ff77c086bd4d4338e393dc509be2d846b7f3c7833c04588dc11dda5e56c"
+    },
+    {
+      "id": "file:order-service-spring/Dockerfile",
+      "label": "order-service-spring/Dockerfile",
+      "language": "dockerfile",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "6a07629ceea84d1145224e00862c14a99e4126bce6b394f9d1a6ce916e26649c"
+    },
+    {
+      "id": "file:order-service-spring/pom.xml",
+      "label": "order-service-spring/pom.xml",
+      "language": "xml",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "5afa8278c500e68541f08675ead4d64696d87f79d8aa779c3294ea6f1118dec0"
+    },
+    {
+      "id": "file:order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "label": "order-service-spring/src/main/java/com/fintech/order/OrderController.java",
+      "language": "java",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "2e193adb9d768659b24c60f0a716e1a56a1d1e8ee5b033c6e688a2b3907d8019"
+    },
+    {
+      "id": "file:order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "label": "order-service-spring/src/main/java/com/fintech/order/OrderService.java",
+      "language": "java",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "f379a29debd698ccda2f6d6b68fd3c6c06be0111a1f5b1ba64ca7b7eab31cca0"
+    },
+    {
+      "id": "file:web-portal-nextjs/Dockerfile",
+      "label": "web-portal-nextjs/Dockerfile",
+      "language": "dockerfile",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "91f8f9fd71b37514b32bce2c2a5ecdaa145f7d70d6d1878cf6d08b6dd374326c"
+    },
+    {
+      "id": "file:web-portal-nextjs/package.json",
+      "label": "web-portal-nextjs/package.json",
+      "language": "json",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "0d49c32f3e560976eb1504e627643b8cd2221a7950b5cb0d44b7ed5f0975159f"
+    },
+    {
+      "id": "file:web-portal-nextjs/src/CheckoutPage.tsx",
+      "label": "web-portal-nextjs/src/CheckoutPage.tsx",
+      "language": "tsx",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "File",
+      "sha256": "1e664697704714bd00ef6e958b579c349bd8bd8adf079e8b56ed95997ab3e1a6"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:billing-service-dotnet/BillingController.cs:BillingController:20",
+      "label": "billing-service-dotnet.BillingController.BillingController",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:billing-service-dotnet/BillingController.cs:GenerateInvoice:25",
+      "label": "billing-service-dotnet.BillingController.GenerateInvoice",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 3,
+      "id": "fn:fraud-service-fastapi/main.py:compute_risk_score:38",
+      "label": "fraud-service-fastapi.compute_risk_score",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 2,
+      "id": "fn:fraud-service-fastapi/main.py:evaluate_transaction:28",
+      "label": "fraud-service-fastapi.evaluate_transaction",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:fraud-service-fastapi/main.py:get_current_user:23",
+      "label": "fraud-service-fastapi.get_current_user",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:fraud-service-fastapi/main.py:publish_verdict_task:46",
+      "label": "fraud-service-fastapi.publish_verdict_task",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:gateway-go/main.go:HealthCheck:15",
+      "label": "gateway-go.HealthCheck",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:gateway-go/main.go:RouteCheckout:20",
+      "label": "gateway-go.RouteCheckout",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:gateway-go/main.go:main:25",
+      "label": "gateway-go.main",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:infra/deploy.sh:deploy_stack:4",
+      "label": "infra.deploy_stack",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:infra/schema.sql:anon_14:14",
+      "label": "infra.anon_14",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:OrderController:17",
+      "label": "order-service-spring.OrderController.OrderController",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:onFraudVerdict:36",
+      "label": "order-service-spring.OrderController.onFraudVerdict",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:24",
+      "label": "order-service-spring.OrderController.submitOrder",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:19",
+      "label": "order-service-spring.OrderService.createOrder",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 2,
+      "id": "fn:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:27",
+      "label": "order-service-spring.OrderService.updateOrderStatus",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:BadRequest",
+      "label": "BadRequest",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:HTTPException",
+      "label": "HTTPException",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:Ok",
+      "label": "Ok",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:_db.SaveChanges",
+      "label": "_db.SaveChanges",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:c.JSON",
+      "label": "c.JSON",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:docker compose up -d --build",
+      "label": "docker compose up -d --build",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:fetch",
+      "label": "fetch",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:gin.Default",
+      "label": "gin.Default",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:http.Post",
+      "label": "http.Post",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:kafkaTemplate.send",
+      "label": "kafkaTemplate.send",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:kafka_producer.publish",
+      "label": "kafka_producer.publish",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:orderRepository.save",
+      "label": "orderRepository.save",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:orderRepository.updateStatus",
+      "label": "orderRepository.updateStatus",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:r.GET",
+      "label": "r.GET",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:r.POST",
+      "label": "r.POST",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:r.Run",
+      "label": "r.Run",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:res.json",
+      "label": "res.json",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "fn:ref:useState",
+      "label": "useState",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:3",
+      "label": "web-portal-nextjs.CheckoutPage",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "cyclomatic_complexity": 1,
+      "id": "fn:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:6",
+      "label": "web-portal-nextjs.submitCheckout",
+      "node_type": "FunctionOrMethod"
+    },
+    {
+      "id": "hierarchy:Business",
+      "label": "Business",
+      "node_type": "KnowledgeHierarchy"
+    },
+    {
+      "id": "hierarchy:Configuration",
+      "label": "Configuration",
+      "node_type": "KnowledgeHierarchy"
+    },
+    {
+      "id": "hierarchy:Data",
+      "label": "Data",
+      "node_type": "KnowledgeHierarchy"
+    },
+    {
+      "id": "image:bitnami/kafka:3.7@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "image_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "is_pinned": true,
+      "label": "bitnami/kafka:3.7@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "node_type": "ContainerImage"
+    },
+    {
+      "id": "image:eclipse-temurin:21-jre-alpine@sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "image_sha256": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "is_pinned": true,
+      "label": "eclipse-temurin:21-jre-alpine@sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "node_type": "ContainerImage"
+    },
+    {
+      "id": "image:golang:1.22-alpine@sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "image_sha256": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "is_pinned": true,
+      "label": "golang:1.22-alpine@sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "node_type": "ContainerImage"
+    },
+    {
+      "id": "image:maven:3.9-eclipse-temurin-21@sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "image_sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "is_pinned": true,
+      "label": "maven:3.9-eclipse-temurin-21@sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "node_type": "ContainerImage"
+    },
+    {
+      "id": "image:mcr.microsoft.com/dotnet/aspnet:8.0@sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "image_sha256": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "is_pinned": true,
+      "label": "mcr.microsoft.com/dotnet/aspnet:8.0@sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "node_type": "ContainerImage"
+    },
+    {
+      "id": "image:node:20-alpine@sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "image_sha256": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "is_pinned": true,
+      "label": "node:20-alpine@sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "node_type": "ContainerImage"
+    },
+    {
+      "id": "image:postgres:16-alpine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "image_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "is_pinned": true,
+      "label": "postgres:16-alpine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "node_type": "ContainerImage"
+    },
+    {
+      "id": "image:python:3.11-slim",
+      "image_sha256": "",
+      "is_pinned": false,
+      "label": "python:3.11-slim",
+      "node_type": "ContainerImage"
+    },
+    {
+      "id": "infra:kubernetes:Deployment:order-service-deployment",
+      "label": "Deployment.order-service-deployment",
+      "node_type": "InfraResource",
+      "provider": "kubernetes"
+    },
+    {
+      "id": "infra:kubernetes:Service:order-service-svc",
+      "label": "Service.order-service-svc",
+      "node_type": "InfraResource",
+      "provider": "kubernetes"
+    },
+    {
+      "id": "infra:terraform:aws_db_instance:fintech_postgres",
+      "label": "aws_db_instance.fintech_postgres",
+      "node_type": "InfraResource",
+      "provider": "terraform"
+    },
+    {
+      "id": "infra:terraform:aws_eks_cluster:fintech_cluster",
+      "label": "aws_eks_cluster.fintech_cluster",
+      "node_type": "InfraResource",
+      "provider": "terraform"
+    },
+    {
+      "id": "layer:Business_Service",
+      "label": "Business_Service",
+      "node_type": "ArchitecturalLayer"
+    },
+    {
+      "id": "layer:Configuration_Infra",
+      "label": "Configuration_Infra",
+      "node_type": "ArchitecturalLayer"
+    },
+    {
+      "id": "layer:Data_Persistence",
+      "label": "Data_Persistence",
+      "node_type": "ArchitecturalLayer"
+    },
+    {
+      "id": "layer:Enterprise_Messaging",
+      "label": "Enterprise_Messaging",
+      "node_type": "ArchitecturalLayer"
+    },
+    {
+      "id": "layer:Frontend",
+      "label": "Frontend",
+      "node_type": "ArchitecturalLayer"
+    },
+    {
+      "id": "layer:Middle_Tier_API",
+      "label": "Middle_Tier_API",
+      "node_type": "ArchitecturalLayer"
+    },
+    {
+      "frameworks": [
+        "ASP.NET Core",
+        "Config (XML)",
+        "Docker",
+        "Entity Framework Core"
+      ],
+      "id": "module:billing-service-dotnet",
+      "label": "billing-service-dotnet",
+      "languages": [
+        "csharp",
+        "dockerfile",
+        "xml"
+      ],
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "merkle_sha256": "15e96c8eaa3ef2c3e733f665f5bbe54fbc9e2e9f406338048d56bc266699f73f",
+      "node_type": "ServiceModule"
+    },
+    {
+      "frameworks": [
+        "Celery",
+        "Docker",
+        "FastAPI",
+        "SQLAlchemy"
+      ],
+      "id": "module:fraud-service-fastapi",
+      "label": "fraud-service-fastapi",
+      "languages": [
+        "dockerfile",
+        "python"
+      ],
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "merkle_sha256": "a87e64082848ac2570f7a14dbfc38a9e5e23f3f5d7e77dce0079490926ead17d",
+      "node_type": "ServiceModule"
+    },
+    {
+      "frameworks": [
+        "Docker",
+        "GORM",
+        "Gin"
+      ],
+      "id": "module:gateway-go",
+      "label": "gateway-go",
+      "languages": [
+        "dockerfile",
+        "go"
+      ],
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "merkle_sha256": "d345f25e33470d4e302528445fce7b854a1a06ede689245847c75120a5b4d7a3",
+      "node_type": "ServiceModule"
+    },
+    {
+      "frameworks": [
+        "Config (JSON)",
+        "Kubernetes",
+        "SQLGlot",
+        "Terraform"
+      ],
+      "id": "module:infra",
+      "label": "infra",
+      "languages": [
+        "bash",
+        "hcl",
+        "json",
+        "sql",
+        "yaml"
+      ],
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "merkle_sha256": "281e941759324e6dc702a3362850be2b7d80112fe32917a456b2f1dcfed615cc",
+      "node_type": "ServiceModule"
+    },
+    {
+      "frameworks": [
+        "Apache Kafka",
+        "Config (XML)",
+        "Docker",
+        "Hibernate/JPA",
+        "Spring Boot"
+      ],
+      "id": "module:order-service-spring",
+      "label": "order-service-spring",
+      "languages": [
+        "dockerfile",
+        "java",
+        "xml"
+      ],
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "merkle_sha256": "bf18b60867826b1629d2ea5c40a8a6bd841ca058ab6eee7f1e7ff98cd96d1a7a",
+      "node_type": "ServiceModule"
+    },
+    {
+      "frameworks": [
+        "Docker Compose"
+      ],
+      "id": "module:root",
+      "label": "root",
+      "languages": [
+        "docker_compose",
+        "yaml"
+      ],
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "merkle_sha256": "dc81be15405da9af3cd10a21ea91658af0ec93a1565cfa258c81a3d740d7b465",
+      "node_type": "ServiceModule"
+    },
+    {
+      "frameworks": [
+        "Config (JSON)",
+        "Docker",
+        "React/Next.js"
+      ],
+      "id": "module:web-portal-nextjs",
+      "label": "web-portal-nextjs",
+      "languages": [
+        "dockerfile",
+        "json",
+        "tsx"
+      ],
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "merkle_sha256": "b1c8d1a8af8dea482b607b3de07ae55def7e39bd0ff5075561a7ae254af21720",
+      "node_type": "ServiceModule"
+    },
+    {
+      "git_head_sha": "UNTRACKED_OR_NO_GIT",
+      "id": "repo:sample_repo",
+      "label": "sample_repo",
+      "master_sha256": "31e2db86dafb214a75c442df1f33968e048e4af6a17f45a03bdb8d8f444e5608",
+      "node_type": "Repository"
+    },
+    {
+      "id": "rule:BR-001",
+      "label": "BR-001: Reject request when amount is zero or negative \u2014 Error: \"Invoice amount must be ",
+      "line": 29,
+      "node_type": "BusinessRule",
+      "rule_type": "threshold",
+      "source_file": "billing-service-dotnet/BillingController.cs"
+    },
+    {
+      "id": "rule:BR-002",
+      "label": "BR-002: Reject request when payload.amount exceeds 100000 \u2014 Error: \"Exceeds single-trans",
+      "line": 30,
+      "node_type": "BusinessRule",
+      "rule_type": "threshold",
+      "source_file": "fraud-service-fastapi/main.py"
+    },
+    {
+      "id": "rule:BR-003",
+      "label": "BR-003: Input field `order_id` (str) must satisfy `min_length=4`.",
+      "line": 11,
+      "node_type": "BusinessRule",
+      "rule_type": "validation",
+      "source_file": "fraud-service-fastapi/main.py"
+    },
+    {
+      "id": "rule:BR-004",
+      "label": "BR-004: Input field `amount` (float) must satisfy `gt=0`.",
+      "line": 12,
+      "node_type": "BusinessRule",
+      "rule_type": "validation",
+      "source_file": "fraud-service-fastapi/main.py"
+    },
+    {
+      "id": "rule:BR-005",
+      "label": "BR-005: Input field `country_code` (str) must satisfy `max_length=2`.",
+      "line": 13,
+      "node_type": "BusinessRule",
+      "rule_type": "validation",
+      "source_file": "fraud-service-fastapi/main.py"
+    },
+    {
+      "id": "rule:BR-006",
+      "label": "BR-006: Reject request when request.amount is zero or negative \u2014 Error: \"Order amount mu",
+      "line": 27,
+      "node_type": "BusinessRule",
+      "rule_type": "threshold",
+      "source_file": "order-service-spring/src/main/java/com/fintech/order/OrderController.java"
+    },
+    {
+      "id": "stmt:billing-service-dotnet/BillingController.cs:BillingController:22:1",
+      "kind": "expression",
+      "label": "L22 [expression] _db = db;",
+      "line": 22,
+      "node_type": "Statement",
+      "summary": "Executes statement: _db = db;"
+    },
+    {
+      "id": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:29:1",
+      "kind": "validation",
+      "label": "L29 [validation] if (amount <= 0)",
+      "line": 29,
+      "node_type": "Statement",
+      "summary": "Validates input/precondition: if (amount <= 0)"
+    },
+    {
+      "id": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:31:2",
+      "kind": "return",
+      "label": "L31 [return] return BadRequest(\"Invoice amount must be positive\");",
+      "line": 31,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return BadRequest(\"Invoice amount must be positive\");"
+    },
+    {
+      "id": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:33:3",
+      "kind": "state_mutation",
+      "label": "L33 [state_mutation] _db.SaveChanges();",
+      "line": 33,
+      "node_type": "Statement",
+      "summary": "Persists/mutates state via `_db.SaveChanges`"
+    },
+    {
+      "id": "stmt:billing-service-dotnet/BillingController.cs:GenerateInvoice:34:4",
+      "kind": "return",
+      "label": "L34 [return] return Ok();",
+      "line": 34,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return Ok();"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:compute_risk_score:40:1",
+      "kind": "conditional",
+      "label": "L40 [conditional] if country_code in (\"XX\", \"YY\"):",
+      "line": 40,
+      "node_type": "Statement",
+      "summary": "Evaluates business branch condition: if country_code in (\"XX\", \"YY\"):"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:compute_risk_score:41:2",
+      "kind": "return",
+      "label": "L41 [return] return 0.95",
+      "line": 41,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return 0.95"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:compute_risk_score:42:3",
+      "kind": "return",
+      "label": "L42 [return] return 0.15 if amount < 5000 else 0.55",
+      "line": 42,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return 0.15 if amount < 5000 else 0.55"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:30:1",
+      "kind": "validation",
+      "label": "L30 [validation] if payload.amount > 100000:",
+      "line": 30,
+      "node_type": "Statement",
+      "summary": "Validates input/precondition: if payload.amount > 100000:"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:31:2",
+      "kind": "throw",
+      "label": "L31 [throw] raise HTTPException(status_code=400, detail=\"Exceeds single-transaction threshol",
+      "line": 31,
+      "node_type": "Statement",
+      "summary": "Raises error/exception to abort flow: raise HTTPException(status_code=400, detail=\"Exceeds single-transaction threshold\")"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:32:3",
+      "kind": "assign",
+      "label": "L32 [assign] score = compute_risk_score(payload.amount, payload.country_code)",
+      "line": 32,
+      "node_type": "Statement",
+      "summary": "Computes/assigns `score` using `compute_risk_score`"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:evaluate_transaction:35:4",
+      "kind": "return",
+      "label": "L35 [return] return {\"order_id\": payload.order_id, \"risk_score\": score}",
+      "line": 35,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return {\"order_id\": payload.order_id, \"risk_score\": score}"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:get_current_user:24:1",
+      "kind": "return",
+      "label": "L24 [return] return {\"role\": \"RISK_ANALYST\"}",
+      "line": 24,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return {\"role\": \"RISK_ANALYST\"}"
+    },
+    {
+      "id": "stmt:fraud-service-fastapi/main.py:publish_verdict_task:49:1",
+      "kind": "return",
+      "label": "L49 [return] return True",
+      "line": 49,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return True"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:OrderController:18:1",
+      "kind": "expression",
+      "label": "L18 [expression] this.orderService = orderService;",
+      "line": 18,
+      "node_type": "Statement",
+      "summary": "Executes statement: this.orderService = orderService;"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:onFraudVerdict:38:1",
+      "kind": "state_mutation",
+      "label": "L38 [state_mutation] orderService.updateOrderStatus(verdictPayload);",
+      "line": 38,
+      "node_type": "Statement",
+      "summary": "Persists/mutates state via `orderService.updateOrderStatus`"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:27:1",
+      "kind": "validation",
+      "label": "L27 [validation] if (request.amount <= 0) {",
+      "line": 27,
+      "node_type": "Statement",
+      "summary": "Validates input/precondition: if (request.amount <= 0) {"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:28:2",
+      "kind": "throw",
+      "label": "L28 [throw] throw new IllegalArgumentException(\"Order amount must be positive\");",
+      "line": 28,
+      "node_type": "Statement",
+      "summary": "Raises error/exception to abort flow: throw new IllegalArgumentException(\"Order amount must be positive\");"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderController.java:submitOrder:30:3",
+      "kind": "return",
+      "label": "L30 [return] return orderService.createOrder(request);",
+      "line": 30,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return orderService.createOrder(request);"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:20:1",
+      "kind": "assign",
+      "label": "L20 [assign] OrderEntity entity = new OrderEntity();",
+      "line": 20,
+      "node_type": "Statement",
+      "summary": "Computes/assigns `OrderEntity entity`"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:21:2",
+      "kind": "expression",
+      "label": "L21 [expression] entity.amount = req.amount;",
+      "line": 21,
+      "node_type": "Statement",
+      "summary": "Executes statement: entity.amount = req.amount;"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:22:3",
+      "kind": "state_mutation",
+      "label": "L22 [state_mutation] orderRepository.save(entity);",
+      "line": 22,
+      "node_type": "Statement",
+      "summary": "Persists/mutates state via `orderRepository.save`"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:23:4",
+      "kind": "event_publish",
+      "label": "L23 [event_publish] kafkaTemplate.send(\"order.created\", entity);",
+      "line": 23,
+      "node_type": "Statement",
+      "summary": "Publishes asynchronous event/message via `kafkaTemplate.send`"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:createOrder:24:5",
+      "kind": "return",
+      "label": "L24 [return] return entity;",
+      "line": 24,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return entity;"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:28:1",
+      "kind": "conditional",
+      "label": "L28 [conditional] if (verdict == null) {",
+      "line": 28,
+      "node_type": "Statement",
+      "summary": "Evaluates business branch condition: if (verdict == null) {"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:29:2",
+      "kind": "return",
+      "label": "L29 [return] return;",
+      "line": 29,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return;"
+    },
+    {
+      "id": "stmt:order-service-spring/src/main/java/com/fintech/order/OrderService.java:updateOrderStatus:31:3",
+      "kind": "state_mutation",
+      "label": "L31 [state_mutation] orderRepository.updateStatus(verdict);",
+      "line": 31,
+      "node_type": "Statement",
+      "summary": "Persists/mutates state via `orderRepository.updateStatus`"
+    },
+    {
+      "id": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:14:2",
+      "kind": "return",
+      "label": "L14 [return] return <button onClick={submitCheckout}>Submit Order</button>;",
+      "line": 14,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return <button onClick={submitCheckout}>Submit Order</button>;"
+    },
+    {
+      "id": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:CheckoutPage:4:1",
+      "kind": "assign",
+      "label": "L4 [assign] const [amount, setAmount] = useState(100);",
+      "line": 4,
+      "node_type": "Statement",
+      "summary": "Computes/assigns `const [amount, setAmount]` using `useState`"
+    },
+    {
+      "id": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:11:2",
+      "kind": "return",
+      "label": "L11 [return] return res.json();",
+      "line": 11,
+      "node_type": "Statement",
+      "summary": "Returns result to caller: return res.json();"
+    },
+    {
+      "id": "stmt:web-portal-nextjs/src/CheckoutPage.tsx:submitCheckout:7:1",
+      "kind": "http_call",
+      "label": "L7 [http_call] const res = await fetch(\"/v1/checkout\", {",
+      "line": 7,
+      "node_type": "Statement",
+      "summary": "Invokes external/downstream HTTP endpoint via `fetch`"
+    },
+    {
+      "broker": "rabbitmq",
+      "id": "topic:celery.publish_verdict_task",
+      "label": "celery.publish_verdict_task",
+      "node_type": "MessageTopic"
+    },
+    {
+      "broker": "kafka",
+      "id": "topic:fraud.verdicts",
+      "label": "fraud.verdicts",
+      "node_type": "MessageTopic"
+    },
+    {
+      "id": "topic:kafkaTemplate.send",
+      "label": "kafkaTemplate.send",
+      "node_type": "MessageTopic"
+    },
+    {
+      "id": "topic:kafka_producer.publish",
+      "label": "kafka_producer.publish",
+      "node_type": "MessageTopic"
+    },
+    {
+      "id": "topic:publish_verdict_task.delay",
+      "label": "publish_verdict_task.delay",
+      "node_type": "MessageTopic"
+    },
+    {
+      "id": "uc:UC-001",
+      "label": "Generate Invoice",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "POST /api/billing/invoice"
+    },
+    {
+      "id": "uc:UC-002",
+      "label": "Evaluate Transaction",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "POST /v1/fraud/evaluate"
+    },
+    {
+      "id": "uc:UC-003",
+      "label": "Process Celery.publish Verdict Task",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "RABBITMQ topic `celery.publish_verdict_task`"
+    },
+    {
+      "id": "uc:UC-004",
+      "label": "Health Check",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "GET /health"
+    },
+    {
+      "id": "uc:UC-005",
+      "label": "Route Checkout",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "POST /v1/checkout"
+    },
+    {
+      "id": "uc:UC-006",
+      "label": "Submit Order",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "POST /v1/orders/submit"
+    },
+    {
+      "id": "uc:UC-007",
+      "label": "Process Fraud.verdicts",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "KAFKA topic `fraud.verdicts`"
+    },
+    {
+      "id": "uc:UC-008",
+      "label": "UI Workflow: Checkout Page",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "Frontend Component `CheckoutPage.tsx`"
+    },
+    {
+      "id": "uc:UC-009",
+      "label": "Container Runtime: Billing Service Dotnet",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "Docker ENTRYPOINT/CMD `[\"dotnet\", \"BillingService.dll\"]`"
+    },
+    {
+      "id": "uc:UC-010",
+      "label": "Container Runtime: Fraud Service Fastapi",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "Docker ENTRYPOINT/CMD `[\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8001\"]`"
+    },
+    {
+      "id": "uc:UC-011",
+      "label": "Container Runtime: Gateway Go",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "Docker ENTRYPOINT/CMD `[\"/app/gateway\"]`"
+    },
+    {
+      "id": "uc:UC-012",
+      "label": "Container Runtime: Order Service Spring",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "Docker ENTRYPOINT/CMD `[\"java\", \"-jar\", \"app.jar\"]`"
+    },
+    {
+      "id": "uc:UC-013",
+      "label": "Container Runtime: Web Portal Nextjs",
+      "last_updated_commit": "UNTRACKED_OR_NO_GIT",
+      "last_updated_time": "1970-01-01T00:00:00Z",
+      "node_type": "BusinessUseCase",
+      "trigger": "Docker ENTRYPOINT/CMD `[\"npm\", \"start\"]`"
+    }
+  ],
+  "update_mode": "FULL_INITIAL_BUILD"
+}

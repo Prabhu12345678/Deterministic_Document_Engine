@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deterministic-doc-engine"
+version = "1.0.0"
+description = "100% deterministic, offline Technical Documentation Engine for polyglot & containerized repositories"
+requires-python = ">=3.11"
+dependencies = [
+    "tree-sitter>=0.25.0",
+    "tree-sitter-language-pack>=2.0.0",
+    "networkx>=3.2",
+    "jinja2>=3.1",
+    "python-docx>=1.1",
+    "lizard>=1.17",
+    "pathspec>=0.12",
+    "pyyaml>=6.0",
+    "toml>=0.10",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+doc-engine = "doc_engine.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

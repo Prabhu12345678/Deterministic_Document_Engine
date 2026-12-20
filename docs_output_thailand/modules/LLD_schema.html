@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Low-Level Design (LLD): ThailandHolidays_Codex (schema)</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1120px; margin: 0 auto; background: #ffffff; padding: 40px 48px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 32px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+h3, h4 { color: #334155; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #0f172a; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 0.85em; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 10px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.badge-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.badge-warn { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.warning-box { background: #fef2f2; border-left: 4px solid #dc2626; padding: 10px 16px; margin: 8px 0; border-radius: 4px; }
+.diagram-img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Low-Level Design (LLD): ThailandHolidays_Codex (schema)</h1>
+  <p><strong>Git HEAD:</strong> <code>949cf593517648741adc150670a06f44b700d11b</code></p>
+
+  <nav style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:12px 16px; margin:16px 0; position:sticky; top:0; z-index:10;">
+    <strong>Modules:</strong>
+      <a href="#mod-schema" style="margin-right:12px; color:#2563eb; text-decoration:none; font-weight:600;">schema</a>
+  </nav>
+
+  <h2 id="mod-schema">Module: <code>schema</code></h2>
+  <p>
+    <strong>Languages:</strong> sql |
+    <strong>Frameworks:</strong> Standard |
+    <strong>Confidence Score:</strong> <strong>90.9%</strong>
+  </p>
+
+  <h3>Module Architectural Narrative &amp; Runtime</h3>
+  <p>Module `schema` comprises 1 source/configuration file(s) written in sql using standard libraries. It implements 0 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `04a58082682d0672a84537ea618ce1244a2a5963f2d765c236036aa686920fef`.</p>
+  <ul>
+    <li><strong>Dependencies:</strong> No external package manifest dependencies declared.</li>
+  </ul>
+
+  <h3>Class Diagram</h3>
+    <img class="diagram-img" src="data:image/png;base64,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AlBzGRFAAkYEUCm8gwQAABClbSncVt17AAAAqBG8gwQAABAJJAAAgEggAQAARAIJAAAgEkgAAACRQAIAAIgEEgAAQCSQAAAAIoEEAAAQCSQAAIBIIAEAAEQCCQAAIBJIAAAAkUACAACIBBIAAEAkkAAAACKBBAAAEAkkAACASCABAABEAgkAACASSAAAAJFAAgAAiAQSAABAJJAAAAAigQQAABAJJAAAgEggAQAARAIJAAAgEkgAAACRQAIAAIgEEgAAQCSQAAAAIoEEAAAQCSQAAIBIIAEAAEQCCQAAIBJIAAAAkUACAACIBBIAAEAkkAAAACKBBAAAEAkkAACASCABAABEAgkAACASSAAAAJFAAgAAiAQSAABAJJAAAAAigQQAABAJJAAAgEggAQAARAIJAAAgEkgAAACRQAIAAIgEEgAAQCSQAAAAIoEEAAAQCSQAAIBIIAEAAEQCCQAAIBJIAAAAkUACAACIBBIAAEAkkAAAACKBBAAAEAkkAACASCABAABEAgkAACASSAAAAJFAAgAAiAQSAABAJJAAAAAigQQAABAJJAAAgEggAQAARAIJAAAg+n8vC2xJxI+G8wAAAABJRU5ErkJggg==" alt="Class Diagram schema" />
+    <pre>classDiagram
+    class Class_10 {
+    }
+    class Class_33 {
+    }
+    class Class_65 {
+    }
+    class Class_79 {
+    }
+    class Class_115 {
+    }
+    class Class_134 {
+    }
+    class Class_158 {
+    }
+    class Class_185 {
+    }
+    class Class_227 {
+    }
+    class Class_237 {
+    }
+    class Class_250 {
+    }
+    class Class_287 {
+    }
+    class Class_299 {
+    }
+    class Class_319 {
+    }
+    class Class_338 {
+    }</pre>
+
+  <h3>File Inventory</h3>
+  <table>
+    <tr><th>File</th><th>Language</th><th>LOC</th><th>Max CC</th></tr>
+    <tr>
+      <td><code>schema/schema.sql</code></td>
+      <td>sql</td>
+      <td>357</td>
+      <td>1</td>
+    </tr>
+  </table>
+
+
+### SQL & Data Layer Table Lineage
+| Table | Operation | File | Line |
+| :--- | :--- | :--- | :---: |
+| `tours` | `REFERENCES` | `schema/schema.sql` | 117 |
+| `tours` | `REFERENCES` | `schema/schema.sql` | 160 |
+| `advisors` | `REFERENCES` | `schema/schema.sql` | 161 |
+| `tours` | `REFERENCES` | `schema/schema.sql` | 197 |
+| `advisors` | `REFERENCES` | `schema/schema.sql` | 257 |
+| `destinations` | `REFERENCES` | `schema/schema.sql` | 302 |
+| `destinations` | `REFERENCES` | `schema/schema.sql` | 321 |
+
+  <h3>End-to-End Source Code &amp; Snippet Walkthroughs</h3>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>schema/schema.sql</code> (sql)</h4>
+    <p>`schema/schema.sql` is a 357-line `sql` file belonging to module `schema`. It uses standard language runtime and fulfills the architectural role(s) of Database_Object. It defines 15 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    <ul>
+<li>**`Class_10`** (lines 10–30): exposes no methods.</li><li>**`Class_33`** (lines 33–62): exposes no methods.</li><li>**`Class_65`** (lines 65–76): exposes no methods.</li><li>**`Class_79`** (lines 79–112): exposes no methods.</li><li>**`Class_115`** (lines 115–131): exposes no methods.</li><li>**`Class_134`** (lines 134–155): exposes no methods.</li><li>**`Class_158`** (lines 158–182): exposes no methods.</li><li>**`Class_185`** (lines 185–224): exposes no methods.</li><li>**`Class_227`** (lines 227–234): exposes no methods.</li><li>**`Class_237`** (lines 237–247): exposes no methods.</li><li>**`Class_250`** (lines 250–268): exposes no methods.</li><li>**`Class_287`** (lines 287–294): exposes no methods.</li><li>**`Class_299`** (lines 299–313): exposes no methods.</li><li>**`Class_319`** (lines 319–333): exposes no methods.</li><li>**`Class_338`** (lines 338–352): exposes no methods.</li><li>Database table `users` mapped to table/object `users` (SQL).</li><li>Database table `destinations` mapped to table/object `destinations` (SQL).</li><li>Database table `travel_themes` mapped to table/object `travel_themes` (SQL).</li><li>Database table `tours` mapped to table/object `tours` (SQL).</li><li>Database table `itinerary_days` mapped to table/object `itinerary_days` (SQL).</li><li>Database table `advisors` mapped to table/object `advisors` (SQL).</li><li>Database table `reviews` mapped to table/object `reviews` (SQL).</li><li>Database table `inquiries` mapped to table/object `inquiries` (SQL).</li><li>Database table `newsletter_subscriptions` mapped to table/object `newsletter_subscriptions` (SQL).</li><li>Database table `seasonal_highlights` mapped to table/object `seasonal_highlights` (SQL).</li><li>Database table `guides` mapped to table/object `guides` (SQL).</li><li>Database table `site_content` mapped to table/object `site_content` (SQL).</li><li>Database table `strangers_camp_inquiries` mapped to table/object `strangers_camp_inquiries` (SQL).</li><li>Database table `strangers_camp_details` mapped to table/object `strangers_camp_details` (SQL).</li><li>Database table `currency_rates` mapped to table/object `currency_rates` (SQL).</li><li>Database index `idx_tours_theme` mapped to table/object `idx_tours_theme` (SQL).</li><li>Database index `idx_tours_featured` mapped to table/object `idx_tours_featured` (SQL).</li><li>Database index `idx_tours_active` mapped to table/object `idx_tours_active` (SQL).</li><li>Database index `idx_tours_duration` mapped to table/object `idx_tours_duration` (SQL).</li><li>Database index `idx_destinations_country` mapped to table/object `idx_destinations_country` (SQL).</li><li>Database index `idx_destinations_region` mapped to table/object `idx_destinations_region` (SQL).</li><li>Database index `idx_destinations_featured` mapped to table/object `idx_destinations_featured` (SQL).</li><li>Database index `idx_inquiries_status` mapped to table/object `idx_inquiries_status` (SQL).</li><li>Database index `idx_inquiries_email` mapped to table/object `idx_inquiries_email` (SQL).</li><li>Database index `idx_inquiries_ref` mapped to table/object `idx_inquiries_ref` (SQL).</li><li>Database index `idx_reviews_tour` mapped to table/object `idx_reviews_tour` (SQL).</li><li>Database index `idx_reviews_featured` mapped to table/object `idx_reviews_featured` (SQL).</li><li>Database index `idx_itinerary_tour` mapped to table/object `idx_itinerary_tour` (SQL).</li><li>Database index `idx_guides_published` mapped to table/object `idx_guides_published` (SQL).</li><li>Database index `idx_site_content_category` mapped to table/object `idx_site_content_category` (SQL).</li><li>Database index `idx_strangers_camp_inquiries_ref` mapped to table/object `idx_strangers_camp_inquiries_ref` (SQL).</li><li>Database index `idx_strangers_camp_inquiries_status` mapped to table/object `idx_strangers_camp_inquiries_status` (SQL).</li><li>Database index `idx_strangers_camp_details_slug` mapped to table/object `idx_strangers_camp_details_slug` (SQL).</li><li>Database index `idx_currency_rates_code` mapped to table/object `idx_currency_rates_code` (SQL).</li><li>Database index `idx_currency_rates_active` mapped to table/object `idx_currency_rates_active` (SQL).</li>    </ul>
+
+
+    <pre>   1 | -- Route26 Holidays Database Schema
+   2 | -- SQLite with WAL mode for high-concurrency
+   3 | 
+   4 | PRAGMA journal_mode = WAL;
+   5 | PRAGMA synchronous = NORMAL;
+   6 | PRAGMA foreign_keys = ON;
+   7 | PRAGMA busy_timeout = 5000;
+   8 | 
+   9 | -- Users table (admin and portal users)
+  10 | CREATE TABLE IF NOT EXISTS users (
+  11 |     id INTEGER PRIMARY KEY AUTOINCREMENT,
+  12 |     email TEXT UNIQUE NOT NULL,
+  13 |     password_hash TEXT NOT NULL,
+  14 |     role TEXT NOT NULL DEFAULT &#39;site_manager&#39; CHECK (role IN (&#39;super_admin&#39;, &#39;site_admin&#39;, &#39;site_manager&#39;, &#39;admin&#39;, &#39;editor&#39;, &#39;user&#39;)),
+  15 |     full_name TEXT,
+  16 |     status TEXT NOT NULL DEFAULT &#39;active&#39; CHECK (status IN (&#39;active&#39;, &#39;suspended&#39;)),
+  17 |     created_by TEXT DEFAULT &#39;system&#39;,
+  18 |     last_password_reset_at TEXT,
+  19 |     force_password_reset INTEGER NOT NULL DEFAULT 1,
+  20 |     totp_secret TEXT,
+  21 |     totp_enabled INTEGER NOT NULL DEFAULT 0,
+  22 |     totp_verified INTEGER NOT NULL DEFAULT 0,
+  23 |     email_verified INTEGER NOT NULL DEFAULT 0,
+  24 |     is_active INTEGER NOT NULL DEFAULT 1,
+  25 |     last_login_at TEXT,
+  26 |     failed_login_attempts INTEGER NOT NULL DEFAULT 0,
+  27 |     locked_until TEXT,
+  28 |     created_at TEXT NOT NULL DEFAULT (datetime(&#39;now&#39;)),
+  29 |     updated_at TEXT NOT NULL DEFAULT (datetime(&#39;now&#39;))
+  30 | );
+  31 | 
+  32 | -- Destinations table
+  33 | CREATE TABLE IF NOT EXISTS destinations (
+  34 |     id INTEGER PRIMARY KEY AUTOINCREMENT,
+  35 |     slug TEXT UNIQUE NOT NULL,
+  36 |     name TEXT NOT NULL,
+  37 |     country TEXT NOT NULL DEFAULT &#39;Thailand&#39;,
+  38 |     region TEXT NOT NULL,
+  39 |     category TEXT NOT NULL DEFAULT &#39;india&#39; CHECK (category IN (&#39;india&#39;, &#39;foreign&#39;, &#39;international&#39;)),
+  40 |     thumbnail_image TEXT,
+  41 |     quote TEXT,
+  42 |     theme_text TEXT,
+  43 |     theme_words TEXT DEFAULT &#39;[]&#39;,
+  44 |     short_description TEXT,
+  45 |     description TEXT,</pre>
+  </div>
+</div>
+</body>
+</html>

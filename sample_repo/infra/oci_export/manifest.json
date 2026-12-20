@@ -1,0 +1,10 @@
+[
+  {
+    "Config": "blobs/sha256/abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+    "RepoTags": ["fintech/order-service:1.2.0"],
+    "Layers": [
+      "blobs/sha256/1111222233334444555566667777888899990000aaaabbbbccccddddeeeeffff",
+      "blobs/sha256/ffff0000eeee1111dddd2222cccc3333bbbb4444aaaa55559999666688887777"
+    ]
+  }
+]

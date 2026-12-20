@@ -1,0 +1,14 @@
+services:
+  doc-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - "${TARGET_REPO:-./sample_repo}:/repo:ro"
+      - "${OUTPUT_DIR:-./docs_output}:/output"
+    command: ["/repo", "-o", "/output"]
+    environment:
+      # For optional local Ollama on host (pass --llm-provider ollama --llm-model <tag>)
+      OLLAMA_HOST: "${OLLAMA_HOST:-http://host.docker.internal:11434}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,19 @@
+terms:
+  orders:
+    business_name: "Customer Payment Order"
+    owner: "Order Fulfillment Squad"
+    sla: "99.95% availability, p99 < 250ms"
+  fraud_assessments:
+    business_name: "Real-Time Transaction Fraud Assessment"
+    owner: "Risk & Trust Team"
+    sla: "p99 < 150ms scoring latency"
+actors:
+  MERCHANT: "Verified Merchant submitting payment orders via portal or API"
+  RISK_ANALYST: "Internal Risk Analyst reviewing flagged transactions"
+  BillingAdmin: "Finance Administrator generating settlement invoices"
+capabilities:
+  order-service-spring: "Order Capture & Settlement Orchestration"
+  fraud-service-fastapi: "Automated Fraud Scoring & Risk Verdicting"
+  billing-service-dotnet: "Merchant Invoicing & Ledger Persistence"
+  gateway-go: "Edge API Gateway & Checkout Routing"
+  web-portal-nextjs: "Customer-Facing Checkout Web Portal"

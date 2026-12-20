@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Low-Level Design (LLD): ThailandHolidays_Codex (evidence)</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1120px; margin: 0 auto; background: #ffffff; padding: 40px 48px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 32px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+h3, h4 { color: #334155; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #0f172a; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 0.85em; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 10px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.badge-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.badge-warn { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.warning-box { background: #fef2f2; border-left: 4px solid #dc2626; padding: 10px 16px; margin: 8px 0; border-radius: 4px; }
+.diagram-img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Low-Level Design (LLD): ThailandHolidays_Codex (evidence)</h1>
+  <p><strong>Git HEAD:</strong> <code>949cf593517648741adc150670a06f44b700d11b</code></p>
+
+  <nav style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:12px 16px; margin:16px 0; position:sticky; top:0; z-index:10;">
+    <strong>Modules:</strong>
+    
+      <a href="#mod-evidence" style="margin-right:12px; color:#2563eb; text-decoration:none; font-weight:600;">evidence</a>
+    
+  </nav>
+
+  
+  
+  <h2 id="mod-evidence">Module: <code>evidence</code></h2>
+  <p>
+    
+    <strong>Languages:</strong> json |
+    <strong>Frameworks:</strong> Config (JSON) |
+    <strong>Confidence Score:</strong> <strong>50.0%</strong>
+  </p>
+
+  
+  <h3>Module Architectural Narrative &amp; Runtime</h3>
+  <p>Module `evidence` comprises 8 source/configuration file(s) written in json using Config (JSON). It implements 0 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `349069c1245eba179df75a4a417ef674703999124bb4e45d65108761716f8390`.</p>
+  <ul>
+    <li><strong>Dependencies:</strong> No external package manifest dependencies declared.</li>
+    
+    
+  </ul>
+  
+
+  
+
+  
+  <h3>File Inventory</h3>
+  <table>
+    <tr><th>File</th><th>Language</th><th>LOC</th><th>Max CC</th></tr>
+    
+    <tr>
+      <td><code>evidence/2fa_e2e_results.json</code></td>
+      <td>json</td>
+      <td>36</td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td><code>evidence/admin_mutations_results.json</code></td>
+      <td>json</td>
+      <td>47</td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td><code>evidence/load_wal_stress_report.json</code></td>
+      <td>json</td>
+      <td>49</td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td><code>evidence/login_2fa_regression_results.json</code></td>
+      <td>json</td>
+      <td>80</td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td><code>evidence/network_dr_results.json</code></td>
+      <td>json</td>
+      <td>20</td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td><code>evidence/points_1_and_4_results.json</code></td>
+      <td>json</td>
+      <td>65</td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td><code>evidence/public_subroutes_results.json</code></td>
+      <td>json</td>
+      <td>101</td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td><code>evidence/regression_results.json</code></td>
+      <td>json</td>
+      <td>200</td>
+      <td>1</td>
+    </tr>
+    
+  </table>
+  
+
+  
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Configuration Inventory (Secrets Redacted)
+| File | Key | Value | Format |
+| :--- | :--- | :--- | :--- |
+| `evidence/2fa_e2e_results.json` | `executedAt` | `2026-11-29T19:48:42.888Z` | json |
+| `evidence/2fa_e2e_results.json` | `total` | `4` | json |
+| `evidence/2fa_e2e_results.json` | `passed` | `4` | json |
+| `evidence/2fa_e2e_results.json` | `failed` | `0` | json |
+| `evidence/2fa_e2e_results.json` | `results` | `[4 items]` | json |
+| `evidence/admin_mutations_results.json` | `` | `[5 items]` | json |
+| `evidence/load_wal_stress_report.json` | `timestamp` | `2026-11-25T16:14:28.939Z` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.total_requests` | `300` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.successful` | `300` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.failed` | `0` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.elapsed_seconds` | `26.43` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.rps` | `11.4` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.latencies_ms.min` | `17` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.latencies_ms.p50` | `2374` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.latencies_ms.p95` | `4839` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.latencies_ms.p99` | `6975` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.latencies_ms.max` | `7144` | json |
+| `evidence/load_wal_stress_report.json` | `read_load_test.latencies_ms.avg` | `2549` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.total_inquiries` | `60` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.successful` | `60` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.failed` | `0` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.elapsed_seconds` | `0.82` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.writes_per_sec` | `72.8` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.latencies_ms.min` | `19` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.latencies_ms.p50` | `43` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.latencies_ms.p95` | `630` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.latencies_ms.p99` | `745` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.latencies_ms.max` | `745` | json |
+| `evidence/load_wal_stress_report.json` | `write_load_test.latencies_ms.avg` | `166` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.passive_checkpoint.busy` | `0` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.passive_checkpoint.log` | `465` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.passive_checkpoint.checkpointed` | `465` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.restart_checkpoint.busy` | `0` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.restart_checkpoint.log` | `465` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.restart_checkpoint.checkpointed` | `465` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.integrity_check` | `ok` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.total_live_inquiries` | `71` | json |
+| `evidence/load_wal_stress_report.json` | `wal_checkpoint_stress.status` | `PASS` | json |
+| `evidence/load_wal_stress_report.json` | `verdict` | `PASS` | json |
+| `evidence/login_2fa_regression_results.json` | `executedAt` | `2026-11-29T20:05:43.180Z` | json |
+| `evidence/login_2fa_regression_results.json` | `total` | `8` | json |
+| `evidence/login_2fa_regression_results.json` | `passed` | `8` | json |
+| `evidence/login_2fa_regression_results.json` | `failed` | `0` | json |
+| `evidence/login_2fa_regression_results.json` | `results` | `[8 items]` | json |
+| `evidence/network_dr_results.json` | `` | `[2 items]` | json |
+| `evidence/points_1_and_4_results.json` | `` | `[7 items]` | json |
+| `evidence/public_subroutes_results.json` | `` | `[11 items]` | json |
+| `evidence/regression_results.json` | `` | `[22 items]` | json |
+
+
+
+
+  <h3>End-to-End Source Code &amp; Snippet Walkthroughs</h3>
+  
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>evidence/2fa_e2e_results.json</code> (json)</h4>
+    <p>`evidence/2fa_e2e_results.json` is a 36-line `json` file belonging to module `evidence`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    
+
+    
+
+    
+    <pre>executedAt = 2026-11-29T19:48:42.888Z
+total = 4
+passed = 4
+failed = 0
+results = [4 items]</pre>
+    
+  </div>
+  
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>evidence/admin_mutations_results.json</code> (json)</h4>
+    <p>`evidence/admin_mutations_results.json` is a 47-line `json` file belonging to module `evidence`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    
+
+    
+
+    
+    <pre> = [5 items]</pre>
+    
+  </div>
+  
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>evidence/load_wal_stress_report.json</code> (json)</h4>
+    <p>`evidence/load_wal_stress_report.json` is a 49-line `json` file belonging to module `evidence`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    
+
+    
+
+    
+    <pre>timestamp = 2026-11-25T16:14:28.939Z
+read_load_test.total_requests = 300
+read_load_test.successful = 300
+read_load_test.failed = 0
+read_load_test.elapsed_seconds = 26.43
+read_load_test.rps = 11.4
+read_load_test.latencies_ms.min = 17
+read_load_test.latencies_ms.p50 = 2374
+read_load_test.latencies_ms.p95 = 4839
+read_load_test.latencies_ms.p99 = 6975
+read_load_test.latencies_ms.max = 7144
+read_load_test.latencies_ms.avg = 2549
+write_load_test.total_inquiries = 60
+write_load_test.successful = 60
+write_load_test.failed = 0
+write_load_test.elapsed_seconds = 0.82
+write_load_test.writes_per_sec = 72.8
+write_load_test.latencies_ms.min = 19
+write_load_test.latencies_ms.p50 = 43
+write_load_test.latencies_ms.p95 = 630
+write_load_test.latencies_ms.p99 = 745
+write_load_test.latencies_ms.max = 745
+write_load_test.latencies_ms.avg = 166
+wal_checkpoint_stress.passive_checkpoint.busy = 0
+wal_checkpoint_stress.passive_checkpoint.log = 465
+wal_checkpoint_stress.passive_checkpoint.checkpointed = 465
+wal_checkpoint_stress.restart_checkpoint.busy = 0
+wal_checkpoint_stress.restart_checkpoint.log = 465
+wal_checkpoint_stress.restart_checkpoint.checkpointed = 465
+wal_checkpoint_stress.integrity_check = ok
+wal_checkpoint_stress.total_live_inquiries = 71
+wal_checkpoint_stress.status = PASS
+verdict = PASS</pre>
+    
+  </div>
+  
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>evidence/login_2fa_regression_results.json</code> (json)</h4>
+    <p>`evidence/login_2fa_regression_results.json` is a 80-line `json` file belonging to module `evidence`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    
+
+    
+
+    
+    <pre>executedAt = 2026-11-29T20:05:43.180Z
+total = 8
+passed = 8
+failed = 0
+results = [8 items]</pre>
+    
+  </div>
+  
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>evidence/network_dr_results.json</code> (json)</h4>
+    <p>`evidence/network_dr_results.json` is a 20-line `json` file belonging to module `evidence`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    
+
+    
+
+    
+    <pre> = [2 items]</pre>
+    
+  </div>
+  
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>evidence/points_1_and_4_results.json</code> (json)</h4>
+    <p>`evidence/points_1_and_4_results.json` is a 65-line `json` file belonging to module `evidence`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    
+
+    
+
+    
+    <pre> = [7 items]</pre>
+    
+  </div>
+  
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>evidence/public_subroutes_results.json</code> (json)</h4>
+    <p>`evidence/public_subroutes_results.json` is a 101-line `json` file belonging to module `evidence`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    
+
+    
+
+    
+    <pre> = [11 items]</pre>
+    
+  </div>
+  
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>evidence/regression_results.json</code> (json)</h4>
+    <p>`evidence/regression_results.json` is a 200-line `json` file belonging to module `evidence`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    
+
+    
+
+    
+    <pre> = [22 items]</pre>
+    
+  </div>
+  
+  
+  
+</div>
+</body>
+</html>

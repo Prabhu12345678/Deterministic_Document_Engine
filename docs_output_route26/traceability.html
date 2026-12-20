@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Traceability Explorer: Route26</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 36px 44px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 28px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; background: #f8fafc; text-decoration: none; color: #0f172a; display: block; }
+.card:hover { border-color: #2563eb; background: #eff6ff; }
+.card h3 { margin: 0 0 6px 0; color: #1d4ed8; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 9px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+details { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; color: #1e293b; }
+.badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+
+  #searchBox { width: 100%; padding: 10px 14px; font-size: 0.95em; border: 1px solid #cbd5e1; border-radius: 6px; margin: 12px 0; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Traceability Explorer: Route26</h1>
+  <p><a href="index.html">&larr; Back to Documentation Portal</a> &nbsp;|&nbsp; <span class="badge">24 Traceable Use Case(s)</span></p>
+  <input id="searchBox" type="text" placeholder="Filter by use case, module, trigger, table, rule ID, or file..." oninput="filterRows()" />
+  <table id="traceTable">
+    <thead>
+      <tr><th>UC ID</th><th>Use Case</th><th>Module</th><th>Trigger</th><th>Depth</th><th>Tables</th><th>Rules</th><th>Source</th><th>Leaf Outcome</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>UC-001</code></td>
+        <td>UI Workflow: Camps Section</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `CampsSection.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/CampsSection.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-002</code></td>
+        <td>UI Workflow: Step1 Destination</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `Step1Destination.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/Step1Destination.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-003</code></td>
+        <td>UI Workflow: Step2 Dates</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `Step2Dates.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/Step2Dates.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-004</code></td>
+        <td>UI Workflow: Step3 Travelers</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `Step3Travelers.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/Step3Travelers.astro</code></td>
+        <td>`src.Counter` L39 [return]: Returns result to caller: return (</td>
+      </tr>
+      <tr>
+        <td><code>UC-005</code></td>
+        <td>UI Workflow: Step4 Accommodation</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `Step4Accommodation.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/Step4Accommodation.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-006</code></td>
+        <td>UI Workflow: Step5 Details</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `Step5Details.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/Step5Details.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-007</code></td>
+        <td>UI Workflow: Step6 Lead Capture</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `Step6LeadCapture.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/Step6LeadCapture.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-008</code></td>
+        <td>UI Workflow: Theme Provider</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `ThemeProvider.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/ThemeProvider.astro</code></td>
+        <td>`src.getThemeScript` L26 [return]: Returns result to caller: return `</td>
+      </tr>
+      <tr>
+        <td><code>UC-009</code></td>
+        <td>UI Workflow: Travel Form</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `TravelForm.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/components/TravelForm.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-010</code></td>
+        <td>UI Workflow: Layout</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `Layout.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/layouts/Layout.astro</code></td>
+        <td>`src.addEventListener_cb_316` L319 [call]: Calls `mobileMenu.classList.toggle`</td>
+      </tr>
+      <tr>
+        <td><code>UC-011</code></td>
+        <td>UI Workflow: About</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `about.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/about.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-012</code></td>
+        <td>UI Workflow: Camp</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `camp.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/camp.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-013</code></td>
+        <td>UI Workflow: Contact</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `contact.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/contact.astro</code></td>
+        <td>Invokes outbound API via `fetch`</td>
+      </tr>
+      <tr>
+        <td><code>UC-014</code></td>
+        <td>UI Workflow: Destinations</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `destinations.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/destinations.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-015</code></td>
+        <td>UI Workflow: Index</td>
+        <td><code>src</code></td>
+        <td><code>Frontend Component `index.astro`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>src/pages/index.astro</code></td>
+        <td>Updates client UI state</td>
+      </tr>
+      <tr>
+        <td><code>UC-016</code></td>
+        <td>Get Health</td>
+        <td><code>workers</code></td>
+        <td><code>GET /health</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>Returns deterministic response to caller</td>
+      </tr>
+      <tr>
+        <td><code>UC-017</code></td>
+        <td>Post Api Forms Form Type</td>
+        <td><code>workers</code></td>
+        <td><code>POST /api/forms/:formType</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>`workers.post_api_forms_formType` L111 [validation]: Validates input/precondition: const rateLimitMa</td>
+      </tr>
+      <tr>
+        <td><code>UC-018</code></td>
+        <td>Get Api Admin Submissions</td>
+        <td><code>workers</code></td>
+        <td><code>GET /api/admin/submissions</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>`workers.get_api_admin_submissions` L287 [validation]: Validates input/precondition: const db = awai</td>
+      </tr>
+      <tr>
+        <td><code>UC-019</code></td>
+        <td>Get Api Admin Submissions Id</td>
+        <td><code>workers</code></td>
+        <td><code>GET /api/admin/submissions/:id</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>`workers.get_api_admin_submissions_id` L330 [validation]: Validates input/precondition: const db = a</td>
+      </tr>
+      <tr>
+        <td><code>UC-020</code></td>
+        <td>Patch Api Admin Submissions Id</td>
+        <td><code>workers</code></td>
+        <td><code>PATCH /api/admin/submissions/:id</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>`workers.patch_api_admin_submissions_id` L348 [validation]: Validates input/precondition: const db =</td>
+      </tr>
+      <tr>
+        <td><code>UC-021</code></td>
+        <td>Get Api Admin Forms</td>
+        <td><code>workers</code></td>
+        <td><code>GET /api/admin/forms</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>`workers.get_api_admin_forms` L375 [validation]: Validates input/precondition: const db = await ensu</td>
+      </tr>
+      <tr>
+        <td><code>UC-022</code></td>
+        <td>Post Api Admin Forms</td>
+        <td><code>workers</code></td>
+        <td><code>POST /api/admin/forms</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>`workers.post_api_admin_forms` L382 [validation]: Validates input/precondition: const db = await ens</td>
+      </tr>
+      <tr>
+        <td><code>UC-023</code></td>
+        <td>Get Api Admin Stats</td>
+        <td><code>workers</code></td>
+        <td><code>GET /api/admin/stats</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>`workers.get_api_admin_stats` L419 [validation]: Validates input/precondition: const db = await ensu</td>
+      </tr>
+      <tr>
+        <td><code>UC-024</code></td>
+        <td>Post Api Webhooks Google Forms</td>
+        <td><code>workers</code></td>
+        <td><code>POST /api/webhooks/google-forms</code></td>
+        <td>3</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>workers/form-handler/src/index.ts</code></td>
+        <td>`workers.post_api_webhooks_google_forms` L466 [validation]: Validates input/precondition: const db =</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<script>
+function filterRows() {
+  var q = document.getElementById('searchBox').value.toLowerCase();
+  var trs = document.querySelectorAll('#traceTable tbody tr');
+  for (var i = 0; i < trs.length; i++) {
+    trs[i].style.display = trs[i].innerText.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+  }
+}
+</script>
+</body>
+</html>

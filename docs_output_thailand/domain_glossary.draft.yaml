@@ -1,0 +1,81 @@
+actors:
+  AUTHENTICATED_USER: Authenticated user interacting with protected routes
+  EXTERNAL_CLIENT: Unauthenticated or external API caller
+capabilities:
+  root: Root Module
+  schema: Schema Module
+  scripts: Scripts Module
+  src: Src Module
+terms:
+  advisors:
+    business_name: Advisors
+    owner: TBD
+    sla: TBD
+  currency_rates:
+    business_name: Currency Rates
+    owner: TBD
+    sla: TBD
+  destinations:
+    business_name: Destinations
+    owner: TBD
+    sla: TBD
+  guides:
+    business_name: Guides
+    owner: TBD
+    sla: TBD
+  inquiries:
+    business_name: Inquiries
+    owner: TBD
+    sla: TBD
+  inquiries_v2:
+    business_name: Inquiries V2
+    owner: TBD
+    sla: TBD
+  itinerary_days:
+    business_name: Itinerary Days
+    owner: TBD
+    sla: TBD
+  newsletter_subscriptions:
+    business_name: Newsletter Subscriptions
+    owner: TBD
+    sla: TBD
+  reviews:
+    business_name: Reviews
+    owner: TBD
+    sla: TBD
+  seasonal_highlights:
+    business_name: Seasonal Highlights
+    owner: TBD
+    sla: TBD
+  site_content:
+    business_name: Site Content
+    owner: TBD
+    sla: TBD
+  strangers_camp_details:
+    business_name: Strangers Camp Details
+    owner: TBD
+    sla: TBD
+  strangers_camp_inquiries:
+    business_name: Strangers Camp Inquiries
+    owner: TBD
+    sla: TBD
+  strangers_camp_inquiries_v2:
+    business_name: Strangers Camp Inquiries V2
+    owner: TBD
+    sla: TBD
+  tours:
+    business_name: Tours
+    owner: TBD
+    sla: TBD
+  tours_new:
+    business_name: Tours New
+    owner: TBD
+    sla: TBD
+  travel_themes:
+    business_name: Travel Themes
+    owner: TBD
+    sla: TBD
+  users:
+    business_name: Users
+    owner: TBD
+    sla: TBD

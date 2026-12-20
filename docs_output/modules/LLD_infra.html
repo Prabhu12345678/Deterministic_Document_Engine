@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Low-Level Design (LLD): sample_repo (infra)</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1120px; margin: 0 auto; background: #ffffff; padding: 40px 48px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 32px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+h3, h4 { color: #334155; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #0f172a; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 0.85em; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 10px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.badge-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.badge-warn { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.warning-box { background: #fef2f2; border-left: 4px solid #dc2626; padding: 10px 16px; margin: 8px 0; border-radius: 4px; }
+.diagram-img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Low-Level Design (LLD): sample_repo (infra)</h1>
+  <p><strong>Git HEAD:</strong> <code>Non-Git Snapshot</code></p>
+
+  <nav style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:12px 16px; margin:16px 0; position:sticky; top:0; z-index:10;">
+    <strong>Modules:</strong>
+      <a href="#mod-infra" style="margin-right:12px; color:#2563eb; text-decoration:none; font-weight:600;">infra</a>
+  </nav>
+
+  <h2 id="mod-infra">Module: <code>infra</code></h2>
+  <p>
+    <strong>Languages:</strong> bash, hcl, json, sql, yaml |
+    <strong>Frameworks:</strong> Config (JSON), Kubernetes, SQLGlot, Terraform |
+    <strong>Confidence Score:</strong> <strong>94.07%</strong>
+  </p>
+
+  <h3>Module Architectural Narrative &amp; Runtime</h3>
+  <p>Module `infra` comprises 5 source/configuration file(s) written in bash, hcl, json, sql, yaml using Config (JSON), Kubernetes, SQLGlot, Terraform. It implements 0 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `281e941759324e6dc702a3362850be2b7d80112fe32917a456b2f1dcfed615cc`.</p>
+  <ul>
+    <li><strong>Dependencies:</strong> No external package manifest dependencies declared.</li>
+  </ul>
+
+  <h3>Class Diagram</h3>
+    <img class="diagram-img" src="data:image/png;base64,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" alt="Class Diagram infra" />
+    <pre>classDiagram
+    class Class_1 {
+    }
+    class Class_8 {
+    }</pre>
+
+  <h3>File Inventory</h3>
+  <table>
+    <tr><th>File</th><th>Language</th><th>LOC</th><th>Max CC</th></tr>
+    <tr>
+      <td><code>infra/deploy.sh</code></td>
+      <td>bash</td>
+      <td>8</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>infra/deployment.yaml</code></td>
+      <td>yaml</td>
+      <td>14</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>infra/main.tf</code></td>
+      <td>hcl</td>
+      <td>9</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>infra/oci_export/manifest.json</code></td>
+      <td>json</td>
+      <td>10</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>infra/schema.sql</code></td>
+      <td>sql</td>
+      <td>18</td>
+      <td>1</td>
+    </tr>
+  </table>
+
+
+### SQL & Data Layer Table Lineage
+| Table | Operation | File | Line |
+| :--- | :--- | :--- | :---: |
+| `orders` | `UPDATE` | `infra/schema.sql` | 16 |
+### Configuration Inventory (Secrets Redacted)
+| File | Key | Value | Format |
+| :--- | :--- | :--- | :--- |
+| `infra/oci_export/manifest.json` | `` | `[1 items]` | json |
+
+  <h3>End-to-End Source Code &amp; Snippet Walkthroughs</h3>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>infra/deploy.sh</code> (bash)</h4>
+    <p>`infra/deploy.sh` is a 8-line `bash` file belonging to module `infra`. It uses standard language runtime and fulfills the architectural role(s) of general source module. It defines 0 class(es)/type(s), 1 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>infra.deploy_stack</code> (Lines 4&ndash;6, CC=1)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Supporting Module / Infrastructure Utility</li>
+        <li><strong>Purpose:</strong> Implements **Deploy Stack** by orchestrating `docker compose up -d --build`.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `bash` routine `deploy_stack` (lines 4–6, CC=1) taking `none`.</li>
+<li><strong>Control Flow &amp; Calls:</strong> Invokes: `docker compose up -d --build`.</li>      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 4&ndash;6)</summary>
+      <pre>   4 | deploy_stack() {
+   5 |   docker compose up -d --build
+   6 | }</pre>
+    </details>
+    </div>
+
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>infra/deployment.yaml</code> (yaml)</h4>
+    <p>`infra/deployment.yaml` is a 14-line `yaml` file belonging to module `infra`. It uses Kubernetes and fulfills the architectural role(s) of Infrastructure_Resource. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    <ul>
+<li>Kubernetes resource `Deployment` named `order-service-deployment`.</li><li>Kubernetes resource `Service` named `order-service-svc`.</li>    </ul>
+
+
+    <pre>   1 | apiVersion: apps/v1
+   2 | kind: Deployment
+   3 | metadata:
+   4 |   name: order-service-deployment
+   5 | spec:
+   6 |   replicas: 3
+   7 | ---
+   8 | apiVersion: v1
+   9 | kind: Service
+  10 | metadata:
+  11 |   name: order-service-svc
+  12 | spec:
+  13 |   ports:
+  14 |     - port: 8080</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>infra/main.tf</code> (hcl)</h4>
+    <p>`infra/main.tf` is a 9-line `hcl` file belonging to module `infra`. It uses Terraform and fulfills the architectural role(s) of Infrastructure_Resource. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    <ul>
+<li>Terraform resource `aws_eks_cluster` named `fintech_cluster`.</li><li>Terraform resource `aws_db_instance` named `fintech_postgres`.</li>    </ul>
+
+
+    <pre>   1 | resource &#34;aws_eks_cluster&#34; &#34;fintech_cluster&#34; {
+   2 |   name     = &#34;fintech-prod-eks&#34;
+   3 |   role_arn = &#34;arn:aws:iam::123456789012:role/eks-role&#34;
+   4 | }
+   5 | 
+   6 | resource &#34;aws_db_instance&#34; &#34;fintech_postgres&#34; {
+   7 |   identifier = &#34;fintech-core-db&#34;
+   8 |   engine     = &#34;postgres&#34;
+   9 | }</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>infra/oci_export/manifest.json</code> (json)</h4>
+    <p>`infra/oci_export/manifest.json` is a 10-line `json` file belonging to module `infra`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre> = [1 items]</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>infra/schema.sql</code> (sql)</h4>
+    <p>`infra/schema.sql` is a 18-line `sql` file belonging to module `infra`. It uses SQLGlot and fulfills the architectural role(s) of Database_Object. It defines 2 class(es)/type(s), 1 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+    <ul>
+<li>**`Class_1`** (lines 1–6): exposes no methods.</li><li>**`Class_8`** (lines 8–12): exposes no methods.</li><li>Database table `orders` mapped to table/object `orders` (SQLGlot (postgres)).</li><li>Database table `fraud_assessments` mapped to table/object `fraud_assessments` (SQLGlot (postgres)).</li><li>Database procedure `archive_settled_orders` mapped to table/object `archive_settled_orders` (SQL).</li>    </ul>
+
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:12px 16px; margin:12px 0;">
+      <h4 style="margin-top:0;"><code>infra.anon_14</code> (Lines 14&ndash;18, CC=1)</h4>
+      <ul>
+        <li><strong>Business &amp; Architectural Role:</strong> Data Persistence / Repository Operation</li>
+        <li><strong>Purpose:</strong> Implements **Anon 14** as a self-contained step.</li>
+        <li><strong>Signature &amp; Contract:</strong> Public `sql` routine `anon_14` (lines 14–18, CC=1) taking `none`.</li>
+      </ul>
+    <details style="margin-top:8px;">
+      <summary style="cursor:pointer; color:#1d4ed8; font-size:0.9em;"><strong>View Source Snippet</strong> (Lines 14&ndash;18)</summary>
+      <pre>  14 | CREATE OR REPLACE FUNCTION archive_settled_orders() RETURNS VOID AS $$
+  15 | BEGIN
+  16 |     UPDATE orders SET status = &#39;ARCHIVED&#39; WHERE status = &#39;SETTLED&#39;;
+  17 | END;
+  18 | $$ LANGUAGE plpgsql;</pre>
+    </details>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

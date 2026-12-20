@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Traceability Explorer: sample_repo</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 36px 44px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 28px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; background: #f8fafc; text-decoration: none; color: #0f172a; display: block; }
+.card:hover { border-color: #2563eb; background: #eff6ff; }
+.card h3 { margin: 0 0 6px 0; color: #1d4ed8; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 9px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+details { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 600; color: #1e293b; }
+.badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+
+  #searchBox { width: 100%; padding: 10px 14px; font-size: 0.95em; border: 1px solid #cbd5e1; border-radius: 6px; margin: 12px 0; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Traceability Explorer: sample_repo</h1>
+  <p><a href="index.html">&larr; Back to Documentation Portal</a> &nbsp;|&nbsp; <span class="badge">13 Traceable Use Case(s)</span></p>
+  <input id="searchBox" type="text" placeholder="Filter by use case, module, trigger, table, rule ID, or file..." oninput="filterRows()" />
+  <table id="traceTable">
+    <thead>
+      <tr><th>UC ID</th><th>Use Case</th><th>Module</th><th>Trigger</th><th>Depth</th><th>Tables</th><th>Rules</th><th>Source</th><th>Leaf Outcome</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>UC-001</code></td>
+        <td>Generate Invoice</td>
+        <td><code>billing-service-dotnet</code></td>
+        <td><code>POST /api/billing/invoice</code></td>
+        <td>0</td>
+        <td>BillingController, BillingDbContext</td>
+        <td>BR-001</td>
+        <td><code>billing-service-dotnet/BillingController.cs</code></td>
+        <td>`billing-service-dotnet.BillingController.GenerateInvoice` L29 [validation]: Validates input/precond</td>
+      </tr>
+      <tr>
+        <td><code>UC-002</code></td>
+        <td>Evaluate Transaction</td>
+        <td><code>fraud-service-fastapi</code></td>
+        <td><code>POST /v1/fraud/evaluate</code></td>
+        <td>1</td>
+        <td>FraudCheckRequest</td>
+        <td>BR-002, BR-003, BR-004, BR-005</td>
+        <td><code>fraud-service-fastapi/main.py</code></td>
+        <td>`fraud-service-fastapi.evaluate_transaction` L30 [validation]: Validates input/precondition: if payl</td>
+      </tr>
+      <tr>
+        <td><code>UC-003</code></td>
+        <td>Process Celery.publish Verdict Task</td>
+        <td><code>fraud-service-fastapi</code></td>
+        <td><code>RABBITMQ topic `celery.publish_verdict_task`</code></td>
+        <td>0</td>
+        <td>FraudCheckRequest</td>
+        <td>-</td>
+        <td><code>fraud-service-fastapi/main.py</code></td>
+        <td>`fraud-service-fastapi.publish_verdict_task` L49 [return]: Returns result to caller: return True</td>
+      </tr>
+      <tr>
+        <td><code>UC-004</code></td>
+        <td>Health Check</td>
+        <td><code>gateway-go</code></td>
+        <td><code>GET /health</code></td>
+        <td>0</td>
+        <td>Class_9, RouteAudit</td>
+        <td>-</td>
+        <td><code>gateway-go/main.go</code></td>
+        <td>Returns deterministic response to caller</td>
+      </tr>
+      <tr>
+        <td><code>UC-005</code></td>
+        <td>Route Checkout</td>
+        <td><code>gateway-go</code></td>
+        <td><code>POST /v1/checkout</code></td>
+        <td>0</td>
+        <td>Class_9, RouteAudit</td>
+        <td>-</td>
+        <td><code>gateway-go/main.go</code></td>
+        <td>Outbound API call `http.Post` from `RouteCheckout`</td>
+      </tr>
+      <tr>
+        <td><code>UC-006</code></td>
+        <td>Submit Order</td>
+        <td><code>order-service-spring</code></td>
+        <td><code>POST /v1/orders/submit</code></td>
+        <td>1</td>
+        <td>OrderEntity</td>
+        <td>BR-006</td>
+        <td><code>order-service-spring/src/main/java/com/fintech/order/OrderController.java</code></td>
+        <td>`order-service-spring.OrderController.submitOrder` L27 [validation]: Validates input/precondition: i</td>
+      </tr>
+      <tr>
+        <td><code>UC-007</code></td>
+        <td>Process Fraud.verdicts</td>
+        <td><code>order-service-spring</code></td>
+        <td><code>KAFKA topic `fraud.verdicts`</code></td>
+        <td>1</td>
+        <td>OrderEntity</td>
+        <td>-</td>
+        <td><code>order-service-spring/src/main/java/com/fintech/order/OrderController.java</code></td>
+        <td>`order-service-spring.OrderController.onFraudVerdict` L38 [state_mutation]: Persists/mutates state v</td>
+      </tr>
+      <tr>
+        <td><code>UC-008</code></td>
+        <td>UI Workflow: Checkout Page</td>
+        <td><code>web-portal-nextjs</code></td>
+        <td><code>Frontend Component `CheckoutPage.tsx`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>web-portal-nextjs/src/CheckoutPage.tsx</code></td>
+        <td>`web-portal-nextjs.CheckoutPage` L14 [return]: Returns result to caller: return &lt;button onClick={sub</td>
+      </tr>
+      <tr>
+        <td><code>UC-009</code></td>
+        <td>Container Runtime: Billing Service Dotnet</td>
+        <td><code>billing-service-dotnet</code></td>
+        <td><code>Docker ENTRYPOINT/CMD `[&#34;dotnet&#34;, &#34;BillingService.dll&#34;]`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>billing-service-dotnet/Dockerfile</code></td>
+        <td>Exposes ports 5000</td>
+      </tr>
+      <tr>
+        <td><code>UC-010</code></td>
+        <td>Container Runtime: Fraud Service Fastapi</td>
+        <td><code>fraud-service-fastapi</code></td>
+        <td><code>Docker ENTRYPOINT/CMD `[&#34;uvicorn&#34;, &#34;main:app&#34;, &#34;--host&#34;, &#34;0.0.0.0&#34;, &#34;--port&#34;, &#34;8001&#34;]`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>fraud-service-fastapi/Dockerfile</code></td>
+        <td>Exposes ports 8001</td>
+      </tr>
+      <tr>
+        <td><code>UC-011</code></td>
+        <td>Container Runtime: Gateway Go</td>
+        <td><code>gateway-go</code></td>
+        <td><code>Docker ENTRYPOINT/CMD `[&#34;/app/gateway&#34;]`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>gateway-go/Dockerfile</code></td>
+        <td>Exposes ports 8088</td>
+      </tr>
+      <tr>
+        <td><code>UC-012</code></td>
+        <td>Container Runtime: Order Service Spring</td>
+        <td><code>order-service-spring</code></td>
+        <td><code>Docker ENTRYPOINT/CMD `[&#34;java&#34;, &#34;-jar&#34;, &#34;app.jar&#34;]`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>order-service-spring/Dockerfile</code></td>
+        <td>Exposes ports 8080</td>
+      </tr>
+      <tr>
+        <td><code>UC-013</code></td>
+        <td>Container Runtime: Web Portal Nextjs</td>
+        <td><code>web-portal-nextjs</code></td>
+        <td><code>Docker ENTRYPOINT/CMD `[&#34;npm&#34;, &#34;start&#34;]`</code></td>
+        <td>0</td>
+        <td>-</td>
+        <td>-</td>
+        <td><code>web-portal-nextjs/Dockerfile</code></td>
+        <td>Exposes ports 3000</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<script>
+function filterRows() {
+  var q = document.getElementById('searchBox').value.toLowerCase();
+  var trs = document.querySelectorAll('#traceTable tbody tr');
+  for (var i = 0; i < trs.length; i++) {
+    trs[i].style.display = trs[i].innerText.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+  }
+}
+</script>
+</body>
+</html>

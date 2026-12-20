@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>User Manual: sample_repo</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; background: #ffffff; padding: 36px 44px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 3px solid #0f766e; padding-bottom: 10px; }
+h2 { color: #0f766e; margin-top: 30px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+h3 { color: #1e293b; margin-top: 18px; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.92em; }
+th { background: #0f766e; color: #ffffff; text-align: left; padding: 9px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+.card { border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; border-radius: 6px; padding: 14px 18px; margin: 14px 0; background: #f8fafc; }
+.badge { display: inline-block; background: #ccfbf1; color: #115e59; padding: 2px 8px; border-radius: 12px; font-size: 0.85em; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>End-User Manual: sample_repo</h1>
+  <p>
+    <span class="badge">8 User Workflows</span>
+    <span class="badge">6 Roles</span>
+    <span class="badge">6 Validation Rules</span>
+    &nbsp; <a href="index.html">&larr; Back to Documentation Portal</a>
+  </p>
+
+  <h2>1. Welcome &amp; Product Overview</h2>
+  <p>Static reverse-analysis of `sample_repo` reveals a business domain centered on BillingController, BillingDbContext, Class_9, FraudCheckRequest, OrderEntity, RouteAudit, archive_settled_orders, fraud_assessments, delivering capabilities including: Generate Invoice, Evaluate Transaction, Process Celery.publish Verdict Task, Health Check, Route Checkout, Submit Order, Process Fraud.verdicts, UI Workflow: Checkout Page, Container Runtime: Billing Service Dotnet, Container Runtime: Fraud Service Fastapi.</p>
+
+  <h2>2. User Roles &amp; Permissions</h2>
+  <table>
+    <tr><th>Role / Actor</th><th>Workflows</th><th>Example Actions</th></tr>
+    
+    <tr><td><strong>External Client / System Caller</strong></td><td>2</td><td>Health Check, Route Checkout</td></tr>
+    
+    <tr><td><strong>Message Broker / Async Producer</strong></td><td>2</td><td>Process Celery.publish Verdict Task, Process Fraud.verdicts</td></tr>
+    
+    <tr><td><strong>Authenticated Actor (BillingAdmin)</strong></td><td>1</td><td>Generate Invoice</td></tr>
+    
+    <tr><td><strong>Authenticated Actor (get_current_user)</strong></td><td>1</td><td>Evaluate Transaction</td></tr>
+    
+    <tr><td><strong>Authenticated Actor (hasRole()</strong></td><td>1</td><td>Submit Order</td></tr>
+    
+    <tr><td><strong>End User (Browser)</strong></td><td>1</td><td>UI Workflow: Checkout Page</td></tr>
+    
+  </table>
+
+  <h2>3. Getting Started &amp; Environment Setup</h2>
+  
+  
+  <p><strong>Health Checks:</strong> <code>GET /health</code> </p>
+  
+
+  <h2>4. Feature &amp; Workflow Guides</h2>
+  
+  <div class="card">
+    <h3>UC-001: Generate Invoice</h3>
+    <p><strong>Role(s):</strong> Authenticated Actor (BillingAdmin) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /api/billing/invoice</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `billing-service-dotnet.BillingController.GenerateInvoice` (CC=1)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `_db.SaveChanges` in `GenerateInvoice`</p>
+    
+    <p><strong>Validation rules:</strong></p>
+    <ul><li>Reject request when amount is zero or negative — Error: &#34;Invoice amount must be positive&#34;.</li></ul>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-002: Evaluate Transaction</h3>
+    <p><strong>Role(s):</strong> Authenticated Actor (get_current_user) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /v1/fraud/evaluate</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `fraud-service-fastapi.evaluate_transaction` (CC=2)</li><li>Execute `fraud-service-fastapi.compute_risk_score` (CC=3)</li>
+    </ol>
+    <p><strong>Expected result:</strong> Domain event published via `publish_verdict_task.delay` in `evaluate_transaction`; Outbound API call `HTTPException` from `evaluate_transaction`; State mutation via `db_session.save` in `evaluate_transaction`</p>
+    
+    <p><strong>Validation rules:</strong></p>
+    <ul><li>Reject request when payload.amount exceeds 100000 — Error: &#34;Exceeds single-transaction threshold&#34;.</li><li>Input field `order_id` (str) must satisfy `min_length=4`.</li><li>Input field `amount` (float) must satisfy `gt=0`.</li><li>Input field `country_code` (str) must satisfy `max_length=2`.</li></ul>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-003: Process Celery.publish Verdict Task</h3>
+    <p><strong>Role(s):</strong> Message Broker / Async Producer &nbsp;|&nbsp; <strong>Trigger:</strong> <code>RABBITMQ topic `celery.publish_verdict_task`</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `fraud-service-fastapi.publish_verdict_task` (CC=1)</li>
+    </ol>
+    <p><strong>Expected result:</strong> Domain event published via `kafka_producer.publish` in `publish_verdict_task`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-004: Health Check</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>GET /health</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `gateway-go.HealthCheck` (CC=1)</li>
+    </ol>
+    <p><strong>Expected result:</strong> Returns deterministic response to caller</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-005: Route Checkout</h3>
+    <p><strong>Role(s):</strong> External Client / System Caller &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /v1/checkout</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `gateway-go.RouteCheckout` (CC=1)</li>
+    </ol>
+    <p><strong>Expected result:</strong> Outbound API call `http.Post` from `RouteCheckout`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-006: Submit Order</h3>
+    <p><strong>Role(s):</strong> Authenticated Actor (hasRole() &nbsp;|&nbsp; <strong>Trigger:</strong> <code>POST /v1/orders/submit</code></p>
+    <p><strong>Before you begin:</strong> Schema/field constraint on parameter: @Valid OrderRequest request</p>
+    <ol>
+      <li>Execute `order-service-spring.OrderController.submitOrder` (CC=1)</li><li>Execute `order-service-spring.OrderService.createOrder` (CC=1)</li>
+    </ol>
+    <p><strong>Expected result:</strong> Domain event published via `kafkaTemplate.send` in `createOrder`; State mutation via `orderRepository.save` in `createOrder`; State mutation via `orderService.createOrder` in `submitOrder`</p>
+    
+    <p><strong>Validation rules:</strong></p>
+    <ul><li>Reject request when request.amount is zero or negative — Error: &#34;Order amount must be positive&#34;.</li></ul>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-007: Process Fraud.verdicts</h3>
+    <p><strong>Role(s):</strong> Message Broker / Async Producer &nbsp;|&nbsp; <strong>Trigger:</strong> <code>KAFKA topic `fraud.verdicts`</code></p>
+    <p><strong>Before you begin:</strong> Caller reaches entry trigger with valid payload/context</p>
+    <ol>
+      <li>Execute `order-service-spring.OrderController.onFraudVerdict` (CC=1)</li><li>Execute `order-service-spring.OrderService.updateOrderStatus` (CC=2)</li>
+    </ol>
+    <p><strong>Expected result:</strong> State mutation via `orderRepository.updateStatus` in `updateOrderStatus`; State mutation via `orderService.updateOrderStatus` in `onFraudVerdict`</p>
+    
+  </div>
+  
+  <div class="card">
+    <h3>UC-008: UI Workflow: Checkout Page</h3>
+    <p><strong>Role(s):</strong> End User (Browser) &nbsp;|&nbsp; <strong>Trigger:</strong> <code>Frontend Component `CheckoutPage.tsx`</code></p>
+    <p><strong>Before you begin:</strong> User session active in Web Portal</p>
+    <ol>
+      <li>Render UI component `CheckoutPage.tsx` and invoke backend APIs</li>
+    </ol>
+    <p><strong>Expected result:</strong> Invokes outbound API via `fetch`</p>
+    
+  </div>
+  
+
+  <h2>5. Status &amp; Lifecycle Guide</h2>
+  
+  <table>
+    <tr><th>Entity</th><th>From</th><th>To</th><th>Trigger</th></tr>
+    
+    <tr><td><code>orders</code></td><td><code>SETTLED</code></td><td><code>ARCHIVED</code></td><td><code>SQL UPDATE in infra/schema.sql</code></td></tr>
+    
+  </table>
+  
+
+  <h2>6. Validation &amp; Error Message Reference</h2>
+  
+  <table>
+    <tr><th>Rule ID</th><th>Rule Description</th><th>Message / Outcome</th><th>Module</th></tr>
+    
+    <tr><td><code>BR-001</code></td><td>Reject request when amount is zero or negative — Error: &#34;Invoice amount must be positive&#34;.</td><td><code>Invoice amount must be positive</code></td><td><code>billing-service-dotnet</code></td></tr>
+    
+    <tr><td><code>BR-002</code></td><td>Reject request when payload.amount exceeds 100000 — Error: &#34;Exceeds single-transaction threshold&#34;.</td><td><code>Exceeds single-transaction threshold</code></td><td><code>fraud-service-fastapi</code></td></tr>
+    
+    <tr><td><code>BR-003</code></td><td>Input field `order_id` (str) must satisfy `min_length=4`.</td><td><code>Schema validation failure (HTTP 422)</code></td><td><code>fraud-service-fastapi</code></td></tr>
+    
+    <tr><td><code>BR-004</code></td><td>Input field `amount` (float) must satisfy `gt=0`.</td><td><code>Schema validation failure (HTTP 422)</code></td><td><code>fraud-service-fastapi</code></td></tr>
+    
+    <tr><td><code>BR-005</code></td><td>Input field `country_code` (str) must satisfy `max_length=2`.</td><td><code>Schema validation failure (HTTP 422)</code></td><td><code>fraud-service-fastapi</code></td></tr>
+    
+    <tr><td><code>BR-006</code></td><td>Reject request when request.amount is zero or negative — Error: &#34;Order amount must be positive&#34;.</td><td><code>Order amount must be positive</code></td><td><code>order-service-spring</code></td></tr>
+    
+  </table>
+  
+
+  <h2>7. Troubleshooting &amp; FAQ</h2>
+  
+  <div class="card">
+    <strong>Q: How do I verify the application is up and running?</strong>
+    <p>A: Call the health check endpoint(s): GET /health.</p>
+  </div>
+  
+  <div class="card">
+    <strong>Q: Why did I receive &#39;Invoice amount must be positive&#39;?</strong>
+    <p>A: This is enforced by business rule BR-001: Reject request when amount is zero or negative — Error: &#34;Invoice amount must be positive&#34;.</p>
+  </div>
+  
+  <div class="card">
+    <strong>Q: Why did I receive &#39;Exceeds single-transaction threshold&#39;?</strong>
+    <p>A: This is enforced by business rule BR-002: Reject request when payload.amount exceeds 100000 — Error: &#34;Exceeds single-transaction threshold&#34;.</p>
+  </div>
+  
+  <div class="card">
+    <strong>Q: Why did I receive &#39;Schema validation failure (HTTP 422)&#39;?</strong>
+    <p>A: This is enforced by business rule BR-003: Input field `order_id` (str) must satisfy `min_length=4`.</p>
+  </div>
+  
+  <div class="card">
+    <strong>Q: Why did I receive &#39;Schema validation failure (HTTP 422)&#39;?</strong>
+    <p>A: This is enforced by business rule BR-004: Input field `amount` (float) must satisfy `gt=0`.</p>
+  </div>
+  
+</div>
+</body>
+</html>

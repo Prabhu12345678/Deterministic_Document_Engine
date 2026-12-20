@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: fintech_core
+    networks:
+      - core-net
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+
+  kafka:
+    image: bitnami/kafka:3.7@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    ports:
+      - "9092:9092"
+    networks:
+      - core-net
+
+  order-service-spring:
+    build:
+      context: ./order-service-spring
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    networks:
+      - core-net
+    depends_on:
+      - postgres
+      - kafka
+
+  fraud-service-fastapi:
+    build:
+      context: ./fraud-service-fastapi
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    networks:
+      - core-net
+    depends_on:
+      - postgres
+      - kafka
+
+  billing-service-dotnet:
+    build:
+      context: ./billing-service-dotnet
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    networks:
+      - core-net
+    depends_on:
+      - postgres
+
+  gateway-go:
+    build:
+      context: ./gateway-go
+      dockerfile: Dockerfile
+    ports:
+      - "8088:8088"
+    networks:
+      - core-net
+    depends_on:
+      - order-service-spring
+      - fraud-service-fastapi
+
+  web-portal-nextjs:
+    build:
+      context: ./web-portal-nextjs
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    networks:
+      - core-net
+    depends_on:
+      - gateway-go
+
+networks:
+  core-net:
+    driver: bridge
+
+volumes:
+  pg_data:

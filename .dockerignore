@@ -1,0 +1,9 @@
+.venv
+.git
+__pycache__
+.pytest_cache
+docs_output
+docs_output_*
+*.pyc
+sample_repo
+tests

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Low-Level Design (LLD): Route26 (root)</title>
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, &#34;Segoe UI&#34;, Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px; line-height: 1.6; }
+.container { max-width: 1120px; margin: 0 auto; background: #ffffff; padding: 40px 48px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08); }
+h1 { color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { color: #1e293b; margin-top: 32px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+h3, h4 { color: #334155; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #0f172a; }
+pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 0.85em; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92em; }
+th { background: #1e293b; color: #ffffff; text-align: left; padding: 10px 12px; }
+td { border: 1px solid #cbd5e1; padding: 8px 12px; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.badge-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.badge-warn { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 0.85em; }
+.warning-box { background: #fef2f2; border-left: 4px solid #dc2626; padding: 10px 16px; margin: 8px 0; border-radius: 4px; }
+.diagram-img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Low-Level Design (LLD): Route26 (root)</h1>
+  <p><strong>Git HEAD:</strong> <code>Non-Git Snapshot</code></p>
+
+  <nav style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:12px 16px; margin:16px 0; position:sticky; top:0; z-index:10;">
+    <strong>Modules:</strong>
+      <a href="#mod-root" style="margin-right:12px; color:#2563eb; text-decoration:none; font-weight:600;">root</a>
+  </nav>
+
+  <h2 id="mod-root">Module: <code>root</code></h2>
+  <p>
+    <strong>Languages:</strong> env, javascript, json, toml |
+    <strong>Frameworks:</strong> Astro, Config (ENV), Config (JSON), Config (TOML) |
+    <strong>Confidence Score:</strong> <strong>42.49%</strong>
+  </p>
+
+  <h3>Module Architectural Narrative &amp; Runtime</h3>
+  <p>Module `root` comprises 7 source/configuration file(s) written in env, javascript, json, toml using Astro, Config (ENV), Config (JSON), Config (TOML). It implements 0 business use case(s), exposes 0 API endpoint(s), and is cryptographically sealed with Module Merkle SHA-256 `3eb22d2f51b3a915d113763c8c910ba2a46782aae6113fe57f1b06494c55a75d`.</p>
+  <ul>
+    <li><strong>Dependencies:</strong> Declared third-party dependencies (3): `@astrojs/tailwind`, `astro`, `tailwindcss`</li>
+  </ul>
+
+
+  <h3>File Inventory</h3>
+  <table>
+    <tr><th>File</th><th>Language</th><th>LOC</th><th>Max CC</th></tr>
+    <tr>
+      <td><code>.env.form-providers.example</code></td>
+      <td>env</td>
+      <td>44</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>astro.config.mjs</code></td>
+      <td>javascript</td>
+      <td>10</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>netlify.toml</code></td>
+      <td>toml</td>
+      <td>90</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>package.json</code></td>
+      <td>json</td>
+      <td>16</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>tailwind.config.mjs</code></td>
+      <td>javascript</td>
+      <td>31</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>tsconfig.json</code></td>
+      <td>json</td>
+      <td>3</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td><code>vercel.json</code></td>
+      <td>json</td>
+      <td>79</td>
+      <td>1</td>
+    </tr>
+  </table>
+
+
+### SQL & Data Layer Table Lineage
+| Table | Operation | File | Line |
+| :--- | :--- | :--- | :---: |
+| `workers` | `SELECT` | `.env.form-providers.example` | 6 |
+### Configuration Inventory (Secrets Redacted)
+| File | Key | Value | Format |
+| :--- | :--- | :--- | :--- |
+| `.env.form-providers.example` | `CUSTOM_FORM_ENDPOINT` | `https://your-worker.your-subdomain.workers.dev/api/forms/travel-inquiry` | env |
+| `.env.form-providers.example` | `CUSTOM_FORM_API_KEY` | `***REDACTED***` | env |
+| `.env.form-providers.example` | `FORMSPREE_ID_1` | `your-first-form-id` | env |
+| `.env.form-providers.example` | `FORMSPREE_ID_2` | `your-second-form-id` | env |
+| `.env.form-providers.example` | `FORMSPREE_ID_3` | `your-third-form-id` | env |
+| `.env.form-providers.example` | `GETFORM_ID_1` | `your-getform-id` | env |
+| `.env.form-providers.example` | `WEB3FORMS_KEY_1` | `your-access-key-1` | env |
+| `.env.form-providers.example` | `WEB3FORMS_KEY_2` | `your-access-key-2` | env |
+| `.env.form-providers.example` | `BASIN_ID_1` | `your-basin-id` | env |
+| `netlify.toml` | `build.command` | `npm run build` | toml |
+| `netlify.toml` | `build.publish` | `dist` | toml |
+| `netlify.toml` | `build.functions` | `netlify/functions` | toml |
+| `netlify.toml` | `build.environment.NODE_VERSION` | `20` | toml |
+| `netlify.toml` | `build.environment.NPM_VERSION` | `10` | toml |
+| `netlify.toml` | `headers` | `[5 items]` | toml |
+| `netlify.toml` | `redirects` | `[3 items]` | toml |
+| `netlify.toml` | `functions.node_bundler` | `esbuild` | toml |
+| `netlify.toml` | `functions.included_files` | `netlify/functions/**/*` | toml |
+| `netlify.toml` | `edge_functions` | `[1 items]` | toml |
+| `netlify.toml` | `context.production.command` | `npm run build` | toml |
+| `netlify.toml` | `context.production.publish` | `dist` | toml |
+| `netlify.toml` | `context.deploy-preview.command` | `npm run build` | toml |
+| `netlify.toml` | `context.deploy-preview.publish` | `dist` | toml |
+| `netlify.toml` | `context.branch-deploy.command` | `npm run build` | toml |
+| `netlify.toml` | `context.branch-deploy.publish` | `dist` | toml |
+| `package.json` | `name` | `route26holidays` | json |
+| `package.json` | `type` | `module` | json |
+| `package.json` | `version` | `1.0.0` | json |
+| `package.json` | `private` | `True` | json |
+| `package.json` | `scripts.dev` | `astro dev` | json |
+| `package.json` | `scripts.build` | `astro build` | json |
+| `package.json` | `scripts.preview` | `astro preview` | json |
+| `package.json` | `dependencies.astro` | `^5.7.10` | json |
+| `package.json` | `dependencies.@astrojs/tailwind` | `^6.0.2` | json |
+| `package.json` | `dependencies.tailwindcss` | `^3.4.17` | json |
+| `tsconfig.json` | `extends` | `astro/tsconfigs/base` | json |
+| `vercel.json` | `buildCommand` | `npm run build` | json |
+| `vercel.json` | `outputDirectory` | `dist` | json |
+| `vercel.json` | `devCommand` | `npm run dev` | json |
+| `vercel.json` | `installCommand` | `npm install` | json |
+| `vercel.json` | `framework` | `astro` | json |
+| `vercel.json` | `headers` | `[3 items]` | json |
+| `vercel.json` | `rewrites` | `[1 items]` | json |
+| `vercel.json` | `redirects` | `[2 items]` | json |
+| `vercel.json` | `github.enabled` | `True` | json |
+| `vercel.json` | `github.autoAlias` | `True` | json |
+| `vercel.json` | `github.silent` | `False` | json |
+
+  <h3>End-to-End Source Code &amp; Snippet Walkthroughs</h3>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>.env.form-providers.example</code> (env)</h4>
+    <p>`.env.form-providers.example` is a 44-line `env` file belonging to module `root`. It uses Config (ENV) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>CUSTOM_FORM_ENDPOINT = https://your-worker.your-subdomain.workers.dev/api/forms/travel-inquiry
+CUSTOM_FORM_API_KEY = ***REDACTED***
+FORMSPREE_ID_1 = your-first-form-id
+FORMSPREE_ID_2 = your-second-form-id
+FORMSPREE_ID_3 = your-third-form-id
+GETFORM_ID_1 = your-getform-id
+WEB3FORMS_KEY_1 = your-access-key-1
+WEB3FORMS_KEY_2 = your-access-key-2
+BASIN_ID_1 = your-basin-id</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>astro.config.mjs</code> (javascript)</h4>
+    <p>`astro.config.mjs` is a 10-line `javascript` file belonging to module `root`. It uses Astro and fulfills the architectural role(s) of UI_Component. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>Imports/dependencies: `import tailwind from &#39;@astrojs/tailwind&#39;;`, `import { defineConfig } from &#39;astro/config&#39;;`</em></p>
+
+
+    <pre>   1 | import { defineConfig } from &#39;astro/config&#39;;
+   2 | import tailwind from &#39;@astrojs/tailwind&#39;;
+   3 | 
+   4 | export default defineConfig({
+   5 |   output: &#39;static&#39;,
+   6 |   integrations: [tailwind()],
+   7 |   build: {
+   8 |     assets: &#39;_assets&#39;
+   9 |   }
+  10 | });</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>netlify.toml</code> (toml)</h4>
+    <p>`netlify.toml` is a 90-line `toml` file belonging to module `root`. It uses Config (TOML) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>build.command = npm run build
+build.publish = dist
+build.functions = netlify/functions
+build.environment.NODE_VERSION = 20
+build.environment.NPM_VERSION = 10
+headers = [5 items]
+redirects = [3 items]
+functions.node_bundler = esbuild
+functions.included_files = netlify/functions/**/*
+edge_functions = [1 items]
+context.production.command = npm run build
+context.production.publish = dist
+context.deploy-preview.command = npm run build
+context.deploy-preview.publish = dist
+context.branch-deploy.command = npm run build
+context.branch-deploy.publish = dist</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>package.json</code> (json)</h4>
+    <p>`package.json` is a 16-line `json` file belonging to module `root`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>name = route26holidays
+type = module
+version = 1.0.0
+private = True
+scripts.dev = astro dev
+scripts.build = astro build
+scripts.preview = astro preview
+dependencies.astro = ^5.7.10
+dependencies.@astrojs/tailwind = ^6.0.2
+dependencies.tailwindcss = ^3.4.17</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>tailwind.config.mjs</code> (javascript)</h4>
+    <p>`tailwind.config.mjs` is a 31-line `javascript` file belonging to module `root`. It uses Astro and fulfills the architectural role(s) of UI_Component. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>   1 | /** @type {import(&#39;tailwindcss&#39;).Config} */
+   2 | export default {
+   3 |   content: [&#39;./src/**/*.{astro,html,js,ts}&#39;],
+   4 |   theme: {
+   5 |     extend: {
+   6 |       fontFamily: {
+   7 |         heading: [&#39;Playfair Display&#39;, &#39;serif&#39;],
+   8 |         body: [&#39;Inter&#39;, &#39;sans-serif&#39;],
+   9 |       },
+  10 |       colors: {
+  11 |         brand: {
+  12 |           50: &#39;#f0f7ff&#39;,
+  13 |           100: &#39;#e0effe&#39;,
+  14 |           200: &#39;#bae0fd&#39;,
+  15 |           300: &#39;#7cc8fb&#39;,
+  16 |           400: &#39;#36adf6&#39;,
+  17 |           500: &#39;#0c93e7&#39;,
+  18 |           600: &#39;#0074c5&#39;,
+  19 |           700: &#39;#015da0&#39;,
+  20 |           800: &#39;#064f84&#39;,
+  21 |           900: &#39;#0b426e&#39;,
+  22 |           950: &#39;#072a49&#39;,
+  23 |         },
+  24 |       },
+  25 |       transitionDuration: {
+  26 |         &#39;700&#39;: &#39;700ms&#39;,
+  27 |       },
+  28 |     },
+  29 |   },
+  30 |   plugins: [],
+  31 | };</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>tsconfig.json</code> (json)</h4>
+    <p>`tsconfig.json` is a 3-line `json` file belonging to module `root`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>extends = astro/tsconfigs/base</pre>
+  </div>
+  <div style="border:1px solid #cbd5e1; border-radius:8px; padding:16px 20px; margin:16px 0; background:#f8fafc;">
+    <h4>File: <code>vercel.json</code> (json)</h4>
+    <p>`vercel.json` is a 79-line `json` file belonging to module `root`. It uses Config (JSON) and fulfills the architectural role(s) of Configuration. It defines 0 class(es)/type(s), 0 function(s)/method(s), 0 HTTP endpoint(s), and 0 messaging binding(s).</p>
+    <p><em>No external imports declared.</em></p>
+
+
+    <pre>buildCommand = npm run build
+outputDirectory = dist
+devCommand = npm run dev
+installCommand = npm install
+framework = astro
+headers = [3 items]
+rewrites = [1 items]
+redirects = [2 items]
+github.enabled = True
+github.autoAlias = True
+github.silent = False</pre>
+  </div>
+</div>
+</body>
+</html>
